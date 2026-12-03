@@ -150,7 +150,7 @@ test('Redis indisponible : message clair, jamais d’erreur brute, sous 10 s', a
     assert.ok(duree < 4000, `${mode} : ${duree} ms`);
 
     const json = await appeler('/api/souvenirs');
-    assert.equal(json.statusCode, 503);
+    assert.equal(json.statusCode, 200);
     assert.equal(JSON.parse(json.corps).disponible, false);
   }
   // Sans configuration du tout

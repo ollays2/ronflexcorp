@@ -47,9 +47,12 @@ Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le mot
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html` | Page unique : bandeau avec la jauge de mémoire, accueil « Le retour » (le guide + les 7 salles), lecteur de pages |
-| `css/style.css` | Direction artistique « Archives de 2046 » (variables, biseaux, effet « le futur s'efface », accessibilité) |
-| `js/app.js` | Le moteur : charge `data/pages.json`, affiche n'importe quelle page, gère l'historique et le bouton Retour |
+| `index.html` | Page unique : bandeau (jauge de mémoire, thème), zone des vues, canal du guide en bas |
+| `css/style.css` | Direction artistique « Archives de 2046 » (variables des deux thèmes, biseaux, effet « le futur s'efface », accessibilité) |
+| `css/composants.css` | Guide, menu à sélecteur, fiche d'archive, plan, porte, fin |
+| `js/app.js` | Le moteur et le routeur : `#accueil`, `#plan`, `#salle=N`, `#page=id`, `#fin` |
+| `js/composants/` | Composants : guide, menu, fiche, jauge, plan, corruption, thème, progression |
+| `escape/`, `info-intox/` | Emplacements des défis Cyber Escape et « Vrai ou faux souvenir ? » |
 | `data/pages.json` | Le contenu du livre-jeu (3 pages d'exemple dans la salle Espace) |
 | `images/` | Illustrations des pages (SVG locaux) |
 | `fonts/` | Polices woff2 hébergées dans le dépôt, avec leurs licences OFL |
@@ -115,8 +118,10 @@ Chaque page de `data/pages.json` suit ce format :
 - `image` : `null` si pas d'image. Le texte alternatif `alt` est obligatoire.
 - `choix` : `vers` contient l'`id` de la page cible, ou `accueil`.
 
-La page d'entrée d'une salle est sa page la plus ancienne. Une salle sans page s'affiche « En restauration ».
-Chaque page a sa propre adresse : `/#page=espace-2012`.
+Champs facultatifs : `titre`, `statut` (`verifie` ou `annonce`), `source` (texte ou `{ "texte", "url" }`). Une page avec `"fin": 40` est une fin, affichée si la jauge atteint 40 % (voir CLAUDE.md).
+
+Chaque salle a 3 portails : « Remonter en 2006 » (sa page la plus ancienne), « Voir 2026 », « Portail vers 2046 » (sa première page après 2026). Une salle sans page s'affiche « En restauration ».
+Chaque page a sa propre adresse : `/#page=espace-2012`. La progression reste dans `sessionStorage` (onglet courant, aucun identifiant).
 
 ## Règles du projet
 

@@ -9,6 +9,7 @@ Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du
 - [x] Étape 1 : site statique de départ (`index.html`, `css/`, `js/app.js`), `data/pages.json` (3 pages d'exemple), `vercel.json`
 - [x] Étape 2 : version terminal (défi 2) : `curl -sL --max-time 10 https://ronflexcorp.vercel.app/` renvoie le musée en texte (`api/terminal.js`, `lib/pages.js`, `lib/terminal/`, `npm test`)
 - [x] Étape 3 : routes terminal `/page/{id}`, `/salle/{nom}`, `/plan`, `/aide` ; action partagée `POST /souvenir` (compteur Redis) ; `GET /api/souvenirs` (JSON pour le web) ; rendu du défi dans `docs/rendu-defi2.md`
+- [x] Étape 5 : interface complète (`js/composants/`, `css/composants.css`) : canal du guide, menu à sélecteur, fiche d'archive, jauge personnelle + collective, plan SVG, salles à 3 portails, fins multiples (`#fin`), thème clair, progression en sessionStorage, emplacements `escape/` et `info-intox/`
 
 ## Organisation
 
@@ -18,14 +19,24 @@ Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du
 - Serveur : fonctions Node.js Vercel dans `api/` (ES modules, `"type": "module"`).
 - Routage : `routes` de `vercel.json` (avant les fichiers statiques). `scripts/routage-vercel.js` en reproduit les règles en local.
 - Commandes : `npm run dev` (site + terminal en local sur le port 3000), `npm test`.
+- Interface : routes `#accueil`, `#plan`, `#salle=N`, `#page=id`, `#fin` (`js/app.js`) ; composants dans `js/composants/` (guide, menu, fiche, jauge, plan, corruption, theme, progression) et `css/composants.css`. Progression du visiteur en `sessionStorage` (clé `musee-progression`, liste des pages vues, aucun identifiant) et thème choisi (`musee-theme`) : à citer dans la politique de confidentialité.
 - Mémoire collective : `lib/souvenirs.js` (Upstash Redis via son API REST, variables `KV_REST_API_URL` et `KV_REST_API_TOKEN` posées par Vercel). Chaque appel est coupé après 2,5 s ; si Redis manque, les écrans l'indiquent clairement.
 
 ## Notes pour l'équipe
 
 - **Membre 2 (interface) : afficher la mémoire collective dans la jauge du site.** `GET /api/souvenirs` renvoie, sans cache :
   `{ "disponible": true, "total": 37, "palier": 10, "niveau": 4, "progression": 7, "pourcentage": 70, "pages": { "espace-2041": 5 } }`.
-  La jauge a 10 segments : remplir `progression` segments et afficher « niveau N ». Si Redis est indisponible, la réponse est un 503 avec `{ "disponible": false, "message": "…" }` : garder alors la jauge locale. `pages[id]` donne le nombre de restaurations d'une page ; en terminal, une page du futur perd 2 points de brouillage par restauration (12 % au départ, nette après 6) et le web peut faire de même. Une restauration se fait en `POST /souvenir` avec `id=<id>` (formulaire ou JSON).
+  La jauge a 10 segments : remplir `progression` segments et afficher « niveau N ». Si Redis est indisponible, la réponse est un 200 avec `{ "disponible": false, "message": "…" }` (pas de 503, pour garder la console du navigateur propre) : le site garde alors la jauge locale et affiche « hors ligne ». `pages[id]` donne le nombre de restaurations d'une page ; en terminal, une page du futur perd 2 points de brouillage par restauration (12 % au départ, nette après 6) et le web peut faire de même. Une restauration se fait en `POST /souvenir` avec `id=<id>` (formulaire ou JSON).
 - **Membre 3 (contenu) :** un champ facultatif `"titre"` par page (ex. « Le robot Curiosity ») sert de nom d'invention dans les tableaux du terminal ; sans lui, le terminal prend le début du texte alternatif de l'image. `docs/rendu-defi2.md` utilise les pages `espace-2041` et la salle `espace` : prévenir si elles changent.
+- **Membre 3 (contenu) : champs facultatifs lus par l'interface (étape 5)** dans `data/pages.json` :
+  - `"statut": "verifie"` ou `"annonce"` : badge de la fiche d'archive (à défaut : « Annoncé » après 2026, « Vérifié » sinon) ;
+  - `"source": "…"` ou `{ "texte": "…", "url": "https://…" }` : ligne « Source » de la fiche ;
+  - **pages de fin** : une page avec `"fin": <seuil en %>` (ex. 0, 40, 80), `"titre"`, `"texte"`, `"image"` facultative, sans `salle` ni `annee` ; la fin affichée est celle au seuil le plus haut atteint par la jauge. Tant qu'il n'y en a aucune, `js/app.js` affiche 3 fins provisoires ;
+  - dans `"vers"`, `"plan"` et `"fin"` sont aussi acceptés (en plus de `"accueil"`) ;
+  - dans `data/salles.json`, `"resume"` facultatif par salle (affiché sous son nom).
+  Le portail « Voir 2026 » prend la page de 2026 de la salle, sinon la plus récente avant 2026.
+- **Membre 1 (serveur) :** pages de fin (champ `fin`, sans `salle`) et `"vers": "plan" | "fin"` ne sont pas encore gérés par la version terminal. `js/audience.js` n'existe pas encore : l'ajouter dans `index.html` (`<script type="module" src="js/audience.js">`) quand il sera créé.
+- **Étapes 8 et 9 :** `escape/index.html` (porte verrouillée de la salle IT) et `info-intox/index.html` (« Vrai souvenir ou faux souvenir ? », lien du hall) sont des emplacements provisoires à remplacer.
 
 ## Règles
 
