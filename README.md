@@ -66,7 +66,7 @@ Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le mot
 | `docs/registre-traitements.md`, `docs/choix-conformite.md` | Registre des traitements et justification des choix (partage, audience, stockage) |
 | `escape/`, `api/escape/`, `lib/escape/` | Cyber Escape Challenge (défi 3) : jeu, vérification serveur, empreintes (voir `docs/cyber-escape.md`) |
 | `info-intox/`, `api/analyse.js`, `lib/fiabilite.js` | « Vrai souvenir ou faux souvenir ? » (défi 4) : grille de fiabilité, aide facultative de l'IA |
-| `data/pages.json` | Le contenu du livre-jeu (49 pages, voir `npm run valider`) |
+| `data/pages.json` | Le contenu du livre-jeu (218 pages, frises 2006–2046 de 7 salles, voir `npm run valider`) |
 | `images/` | Illustrations des pages (SVG locaux) |
 | `fonts/` | Polices woff2 hébergées dans le dépôt, avec leurs licences OFL |
 | `data/salles.json` | Les 7 salles (numéro, nom, couleur), lues par le site et par le serveur |
