@@ -1,44 +1,1275 @@
 [
   {
+    "id": "le-retour",
+    "type": "accueil",
+    "salle": null,
+    "annee": 2026,
+    "titre": "Le retour",
+    "statut": "verifie",
+    "texte": "Ouf. Tu es là. Moi aussi, je crois.\n\nUne IA nous a projetés en 2046, puis ramenés ici, en 2026. Depuis, mes souvenirs du futur s'effacent. Il me reste ce musée : 7 salles, 40 ans de réussites de l'Humanité, de 2006 à 2046.\n\nDans chaque salle, trois portails : remonter en 2006, voir 2026, ou foncer vers 2046. Attention : après 2026, tout est flou. Ce sont des projets, pas des souvenirs sûrs.\n\nAide-moi à tout remettre en ordre. Tu choisis la salle ?",
+    "image": null,
+    "source": {
+      "texte": "Pitch du musée (CLAUDE.md)"
+    },
+    "choix": [
+      {
+        "label": "Salle 1 · Physique et maths",
+        "vers": "salle-physique"
+      },
+      {
+        "label": "Salle 2 · Biologie, santé, agriculture",
+        "vers": "salle-biologie"
+      },
+      {
+        "label": "Salle 3 · Politique",
+        "vers": "salle-politique"
+      },
+      {
+        "label": "Salle 4 · Culture et mode de vie",
+        "vers": "salle-culture"
+      },
+      {
+        "label": "Salle 5 · IT",
+        "vers": "salle-it"
+      },
+      {
+        "label": "Salle 6 · Espace",
+        "vers": "salle-espace"
+      },
+      {
+        "label": "Salle 7 · Énergie, climat, transport",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "physique-2012",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2012,
+    "titre": "Le boson de Higgs",
+    "statut": "verifie",
+    "texte": "2012. Au CERN, près de Genève, on découvre le boson de Higgs !\n\nC'est une pièce du modèle standard, la grande carte des particules. Pour le trouver, il a fallu le LHC, un accélérateur démarré en 2008.\n\nMais attention : on ne sait toujours pas tout expliquer. La matière noire, l'énergie noire, la masse des neutrinos… Mystère. J'adore les mystères. Enfin, quand je m'en souviens.",
+    "image": null,
+    "source": {
+      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+    },
+    "choix": [
+      {
+        "label": "Avancer jusqu'en 2026 : le LHC s'arrête",
+        "vers": "physique-2026-lhc"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2026-ia",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2026,
+    "titre": "Des IA qui démontrent",
+    "statut": "verifie",
+    "texte": "2026. Des IA résolvent des problèmes de maths ouverts depuis des décennies : des problèmes d'Erdős !\n\nLeurs preuves sont vérifiées en Lean, un logiciel qui contrôle chaque étape. Si la preuve « compile », elle est correcte.\n\nLe 6 octobre 2026, OpenAI publie 722 manuscrits mathématiques produits par un modèle. Des maths écrites par une machine. J'en ai le vertige.",
+    "image": null,
+    "source": {
+      "texte": "Journal du Geek",
+      "url": "https://www.journaldugeek.com/2026/03/09/une-ia-dopenai-resout-un-probleme-qui-cassait-la-tete-des-matheux-depuis-des-decennies/"
+    },
+    "choix": [
+      {
+        "label": "Filer en salle IT, chez les IA",
+        "vers": "salle-it"
+      },
+      {
+        "label": "Voir le LHC s'arrêter",
+        "vers": "physique-2026-lhc"
+      },
+      {
+        "label": "Portail vers 2030 : le redémarrage du LHC",
+        "vers": "physique-2030"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2026-lhc",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2026,
+    "titre": "Le grand chantier du LHC",
+    "statut": "verifie",
+    "texte": "27 juin 2026. Les derniers protons de la troisième période d'exploitation tournent dans le LHC. Puis… silence.\n\nCommence le grand chantier « Long Shutdown 3 ». Objectif : un LHC à haute luminosité, avec jusqu'à 10 fois plus de collisions.\n\nUne machine géante qu'on démonte pour la rendre plus forte. Comme ma mémoire, j'espère.",
+    "image": null,
+    "source": {
+      "texte": "CERN",
+      "url": "https://home.cern/fr/new-schedule-cerns-accelerators/"
+    },
+    "choix": [
+      {
+        "label": "Portail vers 2030 : le redémarrage",
+        "vers": "physique-2030"
+      },
+      {
+        "label": "Voir ce que font les IA en maths",
+        "vers": "physique-2026-ia"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2030",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2030,
+    "titre": "Le LHC à haute luminosité",
+    "statut": "annonce",
+    "texte": "Juin 2030… je crois. Le LHC à haute luminosité doit redémarrer. C'est le CERN qui l'a prévu.\n\nPrévu, hein. Pas fait. Dans mes souvenirs, ça grésille.\n\nVers 2028, l'Europe doit aussi décider si elle construit un collisionneur encore plus grand, le FCC : environ 91 km. Attendu, pas décidé.",
+    "image": null,
+    "source": {
+      "texte": "CERN",
+      "url": "https://home.cern/fr/new-schedule-cerns-accelerators/"
+    },
+    "choix": [
+      {
+        "label": "Sauter jusqu'à ITER, en 2034",
+        "vers": "physique-2034"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2034",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2034,
+    "titre": "ITER, le Soleil en bouteille",
+    "statut": "annonce",
+    "texte": "2034. ITER, à Cadarache, dans les Bouches-du-Rhône. Ses premières expériences scientifiques sont prévues cette année-là.\n\nLe but : fusionner des atomes légers, comme dans le Soleil, dans un plasma à plus de 100 millions de degrés. Puis, en 2039, passer au deutérium-tritium et produire 500 MW pendant au moins 400 secondes.\n\nC'est le calendrier de 2024. Il avait déjà repoussé les dates…",
+    "image": null,
+    "source": {
+      "texte": "Physics World",
+      "url": "https://physicsworld.com/a/iter-fusion-reactor-hit-by-massive-decade-long-delay-and-e5bn-price-hike/"
+    },
+    "choix": [
+      {
+        "label": "Voir l'énergie de demain en salle 7",
+        "vers": "energie-2038"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "salle-physique",
+    "type": "salle",
+    "salle": 1,
+    "annee": 2026,
+    "titre": "Salle 1 · Physique et maths",
+    "statut": "verifie",
+    "texte": "Salle 1. Physique et maths. Ici, tout est très petit… ou très chaud.\n\nJe me souviens de trois grands chantiers : des IA qui démontrent des théorèmes, le LHC reconstruit pour 2030, et la fusion nucléaire d'ITER, attendue entre 2034 et 2039.\n\nTrois portails brillent devant toi. Et là, dans le coin… une petite porte sans étiquette ?",
+    "image": null,
+    "source": {
+      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+    },
+    "choix": [
+      {
+        "label": "Remonter en 2006",
+        "vers": "physique-2012"
+      },
+      {
+        "label": "Voir 2026",
+        "vers": "physique-2026-ia"
+      },
+      {
+        "label": "Portail vers 2046",
+        "vers": "physique-2030"
+      },
+      {
+        "label": "Pousser la petite porte sans étiquette",
+        "vers": "hasards-heureux"
+      },
+      {
+        "label": "Revenir au hall du musée",
+        "vers": "accueil"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2020",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2020,
+    "titre": "ARN messager et AlphaFold",
+    "statut": "verifie",
+    "texte": "2020. Le Covid-19 bloque la planète. Et là, exploit : les premiers vaccins à ARN messager arrivent en moins d'un an ! Prix Nobel en 2023.\n\nLa même année, une IA, AlphaFold, prédit la forme des protéines. Prix Nobel en 2024.\n\nUne IA qui aide la biologie… Je sens que ça compte pour la suite.",
+    "image": null,
+    "source": {
+      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+    },
+    "choix": [
+      {
+        "label": "Suivre AlphaFold jusqu'à la salle IT",
+        "vers": "it-2017"
+      },
+      {
+        "label": "Voir CRISPR soigner, en 2024",
+        "vers": "biologie-2024"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2024",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2024,
+    "titre": "CRISPR à l'hôpital",
+    "statut": "verifie",
+    "texte": "2024. Casgevy est approuvé en Europe contre la drépanocytose. C'est un traitement CRISPR : on édite les gènes pour soigner. Prix : environ 2 millions d'euros par patient.\n\nEn 2025, un bébé atteint d'une maladie rare reçoit un traitement d'édition de base fait sur mesure.\n\nCRISPR avait été publié en 2012 par Emmanuelle Charpentier et Jennifer Doudna. Nobel 2020 !",
+    "image": null,
+    "source": {
+      "texte": "Vidal",
+      "url": "https://www.vidal.fr/actualites/37347-editer-le-genome-pour-soigner-ou-en-sont-les-therapies-issues-de-crispr-et-ses-derives.html"
+    },
+    "choix": [
+      {
+        "label": "Voir le vaccin anticancer de 2026",
+        "vers": "biologie-2026"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2026",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2026,
+    "titre": "Un vaccin à ARN contre le mélanome",
+    "statut": "verifie",
+    "texte": "19 août 2026. Moderna et Merck annoncent que leur vaccin personnalisé à ARN contre le mélanome a atteint ses objectifs en phase 3, sur plus de 1 100 patients.\n\nC'est le premier succès de phase 3 pour une thérapie anticancer à ARN !\n\nMais pas d'emballement : il n'est pas encore disponible, et il faudra l'évaluer sur le long terme.",
+    "image": null,
+    "source": {
+      "texte": "Journal du Geek",
+      "url": "https://www.journaldugeek.com/2026/09/02/le-vaccin-anticancereux-de-moderna-franchit-une-etape-historique/"
+    },
+    "choix": [
+      {
+        "label": "Plonger vers la haute mer",
+        "vers": "biologie-2026-mer"
+      },
+      {
+        "label": "Portail vers 2027",
+        "vers": "biologie-2027"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2026-mer",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2026,
+    "titre": "Le traité sur la haute mer",
+    "statut": "verifie",
+    "texte": "17 janvier 2026. Le traité international sur la haute mer entre en vigueur, après plus de 60 ratifications.\n\nIl permet de créer des aires marines protégées dans les eaux internationales.\n\nL'objectif mondial, adopté en 2022 à Kunming-Montréal : protéger 30 % des terres et des mers d'ici 2030. Les poissons comptent sur nous.",
+    "image": null,
+    "source": {
+      "texte": "Vie publique",
+      "url": "https://www.vie-publique.fr/en-bref/288478-entree-en-vigueur-du-traite-sur-la-haute-mer-le-17-janvier-2026"
+    },
+    "choix": [
+      {
+        "label": "Voir comment les pays négocient, salle 3",
+        "vers": "salle-politique"
+      },
+      {
+        "label": "Portail vers 2030 : l'objectif 30 × 30",
+        "vers": "biologie-2030"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2027",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2027,
+    "titre": "Le premier vaccin anticancer autorisé ?",
+    "statut": "annonce",
+    "texte": "2027… ça grésille. Une première autorisation possible d'un vaccin anticancer à ARN, contre le mélanome.\n\nPossible. C'est un objectif, pas une certitude.\n\nLa même année, les premières thérapies CRISPR in vivo, directement dans le corps, devraient arriver sur le marché, contre l'angiœdème héréditaire. Ça, c'est déjà en cours.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Avancer jusqu'en 2030",
+        "vers": "biologie-2030"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2030",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2030,
+    "titre": "30 % de la planète protégés",
+    "statut": "annonce",
+    "texte": "2030. L'objectif « 30 × 30 » : 30 % des terres et des mers protégées.\n\nC'est un objectif mondial. Atteint ? Je ne m'en souviens plus… Le brouillard est épais.\n\nDans les années 2030, on imagine des vaccins ARN pour d'autres cancers, et l'édition des gènes pour des maladies plus fréquentes, comme le cholestérol. Un scénario, pas une promesse.",
+    "image": null,
+    "source": {
+      "texte": "Vie publique",
+      "url": "https://www.vie-publique.fr/en-bref/288478-entree-en-vigueur-du-traite-sur-la-haute-mer-le-17-janvier-2026"
+    },
+    "choix": [
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "salle-biologie",
+    "type": "salle",
+    "salle": 2,
+    "annee": 2026,
+    "titre": "Salle 2 · Biologie, santé, agriculture",
+    "statut": "verifie",
+    "texte": "Salle 2. Biologie, santé, agriculture. Ça sent le labo… et le champ de blé.\n\nEn 2026, la génétique sort du laboratoire. Elle arrive à l'hôpital et dans les champs : un vaccin anticancer à ARN, CRISPR qui s'apprête à modifier les gènes directement dans le corps, de nouvelles règles européennes pour les plantes éditées.\n\nTrois portails. À toi de jouer !",
+    "image": null,
+    "source": {
+      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+    },
+    "choix": [
+      {
+        "label": "Remonter en 2006",
+        "vers": "biologie-2020"
+      },
+      {
+        "label": "Voir 2026",
+        "vers": "biologie-2026"
+      },
+      {
+        "label": "Portail vers 2046",
+        "vers": "biologie-2027"
+      },
+      {
+        "label": "Revenir au hall du musée",
+        "vers": "accueil"
+      }
+    ]
+  },
+  {
+    "id": "politique-2015",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2015,
+    "titre": "L'accord de Paris",
+    "statut": "verifie",
+    "texte": "2015. À Paris, la COP21. Naissance de l'accord de Paris sur le climat.\n\nSon but : limiter le réchauffement bien en dessous de 2 °C.\n\nDes pays du monde entier autour d'un même objectif. Quand je vois ça, je me dis que beaucoup de choses sont possibles. Bon. Pas toutes en même temps.",
+    "image": null,
+    "source": {
+      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+    },
+    "choix": [
+      {
+        "label": "Avancer jusqu'en 2025",
+        "vers": "politique-2025"
+      },
+      {
+        "label": "Le climat, c'est aussi en salle 7",
+        "vers": "salle-energie"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2025",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2025,
+    "titre": "Plus de décès que de naissances",
+    "statut": "verifie",
+    "texte": "2025. En France : 645 000 naissances, 651 000 décès.\n\nPlus de décès que de naissances. C'est une première depuis la fin de la Seconde Guerre mondiale.\n\nUn chiffre, pas un jugement. Qu'est-ce que ça changera ? Ma mémoire de 2046 est trouée à cet endroit.",
+    "image": null,
+    "source": {
+      "texte": "Insee",
+      "url": "https://www.insee.fr/fr/statistiques/8719824"
+    },
+    "choix": [
+      {
+        "label": "Voir la COP31 de 2026",
+        "vers": "politique-2026"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2026",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2026,
+    "titre": "La COP31 d'Antalya",
+    "statut": "verifie",
+    "texte": "Novembre 2026, Antalya, en Turquie. La COP31 se termine sans accord sur le « Pacte d'Antalya ».\n\nL'Union européenne et le Royaume-Uni, notamment, l'ont rejeté : pas de références claires à la sortie des énergies fossiles.\n\nMais des décisions ont tout de même été prises sur l'adaptation, la transition juste et la finance. Une négociation, c'est rarement tout ou rien.",
+    "image": null,
+    "source": {
+      "texte": "Carbon Brief",
+      "url": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya-"
+    },
+    "choix": [
+      {
+        "label": "Voir où en est le climat, salle 7",
+        "vers": "energie-2026"
+      },
+      {
+        "label": "Portail vers 2027",
+        "vers": "politique-2027"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2027",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2027,
+    "titre": "La présidentielle de 2027",
+    "statut": "annonce",
+    "texte": "Avril 2027. L'élection présidentielle française. Premier tour le 18 avril, second tour le 2 mai.\n\nPour voter, il faut être inscrit sur les listes électorales au plus tard le 12 mars 2027.\n\nLe résultat ? Effacé de ma mémoire. Et c'est très bien comme ça : c'est aux électeurs de l'écrire.",
+    "image": null,
+    "source": {
+      "texte": "info.gouv.fr",
+      "url": "https://www.info.gouv.fr/actualite/tout-ce-qu-il-faut-savoir-sur-l-election-presidentielle"
+    },
+    "choix": [
+      {
+        "label": "Avancer jusqu'en 2028",
+        "vers": "politique-2028"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2028",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2028,
+    "titre": "Un 28e pays dans l'Union ?",
+    "statut": "annonce",
+    "texte": "2028. Le Monténégro pourrait devenir le 28e État membre de l'Union européenne.\n\n« Pourrait », hein. C'est un objectif. Le rapport du 4 novembre 2026 le place en tête des candidats. L'Albanie, la Moldavie et l'Ukraine suivent.\n\nEt après ? La fin des guerres, l'avenir de l'Union, la place de la Chine… Personne ne sait encore. Même pas moi.",
+    "image": null,
+    "source": {
+      "texte": "Vie publique",
+      "url": "https://www.vie-publique.fr/en-bref/305245-elargissement-de-lue-quelles-perspectives-apres-2026"
+    },
+    "choix": [
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "salle-politique",
+    "type": "salle",
+    "salle": 3,
+    "annee": 2026,
+    "titre": "Salle 3 · Politique",
+    "statut": "verifie",
+    "texte": "Salle 3. Politique. Ici, je parle doucement : on montre les faits, sans prendre parti.\n\nFin 2026, le monde vit deux guerres majeures, en Ukraine et en Iran. La COP climat s'est terminée sans accord politique. Et la France entre en campagne pour la présidentielle d'avril 2027.\n\nTrois portails. Avance prudemment.",
+    "image": null,
+    "source": {
+      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+    },
+    "choix": [
+      {
+        "label": "Remonter en 2006",
+        "vers": "politique-2015"
+      },
+      {
+        "label": "Voir 2026",
+        "vers": "politique-2026"
+      },
+      {
+        "label": "Portail vers 2046",
+        "vers": "politique-2027"
+      },
+      {
+        "label": "Revenir au hall du musée",
+        "vers": "accueil"
+      }
+    ]
+  },
+  {
+    "id": "culture-2008",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2008,
+    "titre": "Spotify, Airbnb, Vinted",
+    "statut": "verifie",
+    "texte": "2008. Trois lancements la même année : Spotify, Airbnb et Vinted. Et les JO de Pékin.\n\nEn 2009 sort League of Legends, futur pilier de l'esport. En 2011, c'est Twitch, la plateforme de streaming de jeux vidéo.\n\nLe divertissement change de forme. Et moi, j'ai toujours un casque sur les oreilles. Je crois.",
+    "image": null,
+    "source": {
+      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+    },
+    "choix": [
+      {
+        "label": "Avancer jusqu'à la Coupe du monde 2026",
+        "vers": "culture-2026"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2026",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2026,
+    "titre": "L'Espagne championne du monde",
+    "statut": "verifie",
+    "texte": "19 juillet 2026. L'Espagne gagne la Coupe du monde de football ! 1-0 contre l'Argentine, après prolongation.\n\nC'est la première édition à 48 équipes, aux États-Unis, au Canada et au Mexique.\n\nEt un record : l'Espagne devient le premier pays à détenir en même temps les titres mondiaux masculin et féminin. Olé !",
+    "image": null,
+    "source": {
+      "texte": "FIFA",
+      "url": "https://inside.fifa.com/fr/news/coupe-du-monde-2026-nouveaux-records-double-inedit-espagne"
+    },
+    "choix": [
+      {
+        "label": "Écouter la musique des IA",
+        "vers": "culture-2026-musique"
+      },
+      {
+        "label": "Portail vers 2028 : les JO",
+        "vers": "culture-2028"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2026-musique",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2026,
+    "titre": "Les IA qui composent",
+    "statut": "verifie",
+    "texte": "2026. Après des procès lancés en 2024, les grandes maisons de disques signent des accords de licence avec Udio et Suno, des IA qui génèrent de la musique.\n\nEn France, des sociétés d'artistes, l'Adami et la Spedidam, contestent ces accords. Elles demandent l'autorisation et la rémunération de chaque artiste.\n\nUne chanson faite par une IA, elle appartient à qui ? Bonne question.",
+    "image": null,
+    "source": {
+      "texte": "Next",
+      "url": "https://next.ink/210772/ia-dans-la-musique-apres-udio-warner-signe-avec-suno/"
+    },
+    "choix": [
+      {
+        "label": "Comprendre ces IA, en salle IT",
+        "vers": "salle-it"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2028",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2028,
+    "titre": "Les JO de Los Angeles",
+    "statut": "annonce",
+    "texte": "Juillet 2028. Les JO d'été de Los Angeles. C'est prévu.\n\nPuis février 2030 : JO d'hiver dans les Alpes françaises. Et 2032 : JO d'été à Brisbane, en Australie.\n\nLes médailles ? Les records ? Tout est brouillé dans ma tête. Il va falloir les gagner pour de vrai.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Avancer jusqu'en 2030",
+        "vers": "culture-2030"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2030",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2030,
+    "titre": "Le centenaire de la Coupe du monde",
+    "statut": "annonce",
+    "texte": "2030. La Coupe du monde de football fête son centenaire, au Maroc, en Espagne et au Portugal. C'est prévu.\n\nEt les premiers Jeux olympiques de l'esport ? Ceux de Riyad, en 2027, ont été abandonnés. Un nouveau format reste à définir. Incertain.\n\nDes films, séries et jeux vidéo faits en grande partie avec l'IA, dans les années 2030 ? Un scénario. Pas une certitude.",
+    "image": null,
+    "source": {
+      "texte": "CIO",
+      "url": "https://www.olympics.com/cio/news/declaration-du-cio-concernant-les-jeux-olympiques-de-l-e-sport"
+    },
+    "choix": [
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "salle-culture",
+    "type": "salle",
+    "salle": 4,
+    "annee": 2026,
+    "titre": "Salle 4 · Culture et mode de vie",
+    "statut": "verifie",
+    "texte": "Salle 4. Culture et mode de vie. Musique, sport, jeux vidéo… et un peu de télétravail.\n\nDe 2026 à 2046, je me souviens de grands rendez-vous sportifs : les JO de 2028, 2030 et 2032. De l'IA qui entre dans la création artistique. Et d'un travail de plus en plus hybride.\n\nTrois portails t'attendent !",
+    "image": null,
+    "source": {
+      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+    },
+    "choix": [
+      {
+        "label": "Remonter en 2006",
+        "vers": "culture-2008"
+      },
+      {
+        "label": "Voir 2026",
+        "vers": "culture-2026"
+      },
+      {
+        "label": "Portail vers 2046",
+        "vers": "culture-2028"
+      },
+      {
+        "label": "Revenir au hall du musée",
+        "vers": "accueil"
+      }
+    ]
+  },
+  {
+    "id": "it-2017",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2017,
+    "titre": "Le Transformer",
+    "statut": "verifie",
+    "texte": "2017. Des chercheurs inventent le « Transformer ». Retiens ce nom : c'est la base des IA actuelles.\n\nUn an plus tôt, en 2016, l'IA AlphaGo avait battu le champion du monde de go.\n\nEn 2022, ChatGPT est lancé et rend l'IA accessible à tous. Ensuite, tout va très vite. Trop vite pour ma mémoire.",
+    "image": null,
+    "source": {
+      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+    },
+    "choix": [
+      {
+        "label": "Voir la loi européenne sur l'IA, en 2026",
+        "vers": "it-2026"
+      },
+      {
+        "label": "Retourner voir AlphaFold, salle 2",
+        "vers": "biologie-2020"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2026",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2026,
+    "titre": "L'AI Act repoussé",
+    "statut": "verifie",
+    "texte": "27 juillet 2026. Le règlement « omnibus numérique » entre en vigueur. Il repousse des règles de l'AI Act, la loi européenne sur l'IA.\n\nLes obligations pour les IA à haut risque (recrutement, éducation, justice…) passent au 2 décembre 2027. Celles pour l'IA dans des produits, comme les machines ou les jouets, au 2 août 2028.\n\nLes règles pour les grands modèles d'IA, elles, s'appliquent depuis août 2025.",
+    "image": null,
+    "source": {
+      "texte": "Commission européenne",
+      "url": "https://digital-strategy.ec.europa.eu/fr/news/ai-omnibus-enters-force"
+    },
+    "choix": [
+      {
+        "label": "Voir les robots humanoïdes",
+        "vers": "it-2026-robots"
+      },
+      {
+        "label": "Portail vers 2027 : le quantique menace",
+        "vers": "it-2027"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2026-robots",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2026,
+    "titre": "Les robots Optimus",
+    "statut": "verifie",
+    "texte": "2026. Tesla lance la fabrication de ses premiers robots humanoïdes Optimus « de série », à Fremont, en Californie. Sans calendrier de vente ni volumes annoncés.\n\nDes humanoïdes de Figure AI ont travaillé dans l'usine BMW de Spartanburg. Mais des chercheurs doutent encore de leur rentabilité.\n\nPsst… derrière les robots, il y a une réserve pleine d'objets bizarres de 2026.",
+    "image": null,
+    "source": {
+      "texte": "L'Automobiliste",
+      "url": "https://lautomobiliste.fr/22/11/2026/tesla-franchit-un-cap-avec-optimus-la-fabrication-des-premiers-robots-humanoides-est-lancee/"
+    },
+    "choix": [
+      {
+        "label": "Fouiller la réserve des objets insolites",
+        "vers": "collection-insolite"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2027",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2027,
+    "titre": "La cryptographie post-quantique",
+    "statut": "annonce",
+    "texte": "2027. L'ANSSI ne qualifiera plus de produits de sécurité sans cryptographie post-quantique. En 2030, elle demandera de ne plus acheter de solutions non résistantes au quantique.\n\nPourquoi ? Des pirates stockent déjà des données chiffrées, pour les déchiffrer plus tard.\n\nLe « Q-Day », le jour où un ordinateur quantique casse le chiffrement actuel ? Un scénario des années 2030.",
+    "image": null,
+    "source": {
+      "texte": "Le Monde Informatique",
+      "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/2025-10-08-l-anssi-lance-le-chantier-de-la-securite-post-quantique"
+    },
+    "choix": [
+      {
+        "label": "Comprendre le quantique, salle 1",
+        "vers": "salle-physique"
+      },
+      {
+        "label": "Avancer jusqu'en 2029",
+        "vers": "it-2029"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2029",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2029,
+    "titre": "IBM Starling",
+    "statut": "annonce",
+    "texte": "2029. IBM vise Starling, son premier ordinateur quantique tolérant aux erreurs : 200 qubits logiques.\n\nAvant, en 2027 : un système de plus de 1 000 qubits, en reliant deux processeurs. Après, à partir de 2033 : Blue Jay et ses 2 000 qubits logiques.\n\nCe sont des objectifs d'IBM. Les dates peuvent glisser. Moi, je m'y perds déjà entre les qubits et les bits.",
+    "image": null,
+    "source": {
+      "texte": "Next",
+      "url": "https://next.ink/187929/le-plan-dibm-pour-des-ordinateurs-quantiques-a-grande-echelle-et-tolerants-aux-erreurs/"
+    },
+    "choix": [
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "salle-it",
+    "type": "salle",
+    "salle": 5,
+    "annee": 2026,
+    "titre": "Salle 5 · IT",
+    "statut": "verifie",
+    "texte": "Salle 5. IT : IA, robots, réseaux, cybersécurité, quantique. Ça bourdonne de serveurs.\n\nEntre 2026 et 2030, je me souviens de trois caps : l'IA encadrée par la loi européenne, les premiers robots humanoïdes en usine, et la course à l'ordinateur quantique, qui oblige à changer toute la cryptographie.\n\nAu fond, une porte blindée, fermée. Pour l'instant : trois portails.",
+    "image": null,
+    "source": {
+      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+    },
+    "choix": [
+      {
+        "label": "Remonter en 2006",
+        "vers": "it-2017"
+      },
+      {
+        "label": "Voir 2026",
+        "vers": "it-2026"
+      },
+      {
+        "label": "Portail vers 2046",
+        "vers": "it-2027"
+      },
+      {
+        "label": "Revenir au hall du musée",
+        "vers": "accueil"
+      }
+    ]
+  },
+  {
     "id": "espace-2012",
+    "type": "fiche",
     "salle": 6,
     "annee": 2012,
-    "texte": "6 août 2012. Sur Mars, un robot de la taille d'une voiture se pose dans le cratère Gale. Il s'appelle Curiosity.\n\nPour le poser, une grue volante le descend au bout de câbles. Sept minutes de descente. Impossible de piloter en direct : le signal met trop longtemps à arriver.\n\nSa mission ? Savoir si Mars a pu accueillir la vie. Réponse : oui, il y a eu là-bas de l'eau liquide, et un environnement habitable. Incroyable, non ?",
+    "titre": "Le rover Curiosity",
+    "statut": "verifie",
+    "texte": "2012. Le rover Curiosity se pose sur Mars ! Un robot, sur une autre planète.\n\nLa même année, Felix Baumgartner saute depuis la stratosphère.\n\nDeux ans plus tard, en 2014, le robot Philae, de la mission Rosetta, se pose sur une comète. Une comète ! On vise de plus en plus loin.",
     "image": {
       "src": "images/espace-2012.svg",
       "alt": "Le robot Curiosity, à six roues, sur le sol rocheux de Mars, dessiné en traits lumineux."
     },
+    "source": {
+      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+    },
     "choix": [
-      { "label": "Regarder plus loin, vers les premières galaxies", "vers": "espace-2021" },
-      { "label": "Revenir au hall du musée", "vers": "accueil" }
+      {
+        "label": "Regarder plus loin, en 2021",
+        "vers": "espace-2021"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
     ]
   },
   {
     "id": "espace-2021",
+    "type": "fiche",
     "salle": 6,
     "annee": 2021,
-    "texte": "25 décembre 2021. Une fusée Ariane 5 décolle de Kourou, en Guyane. À bord : le télescope spatial James-Webb.\n\nSon miroir mesure 6,5 mètres. Trop grand pour la fusée ! Alors on l'a plié, comme un origami. Une fois dans l'espace, il s'est déplié, pièce par pièce.\n\nIl voit l'infrarouge. Il capte la lumière de galaxies nées peu après le Big Bang. Un vrai voyage dans le temps. Comme moi !",
+    "titre": "James Webb, Perseverance, Tiangong",
+    "statut": "verifie",
+    "texte": "2021. Quelle année ! Le rover Perseverance et l'hélicoptère Ingenuity arrivent sur Mars. Un hélicoptère, sur Mars !\n\nLa Chine installe sa station spatiale, Tiangong. Et le télescope James Webb est lancé.\n\nTrois exploits en un an. Mes souvenirs, eux, partent en morceaux.",
     "image": {
       "src": "images/espace-2021.svg",
       "alt": "Le miroir doré du télescope James-Webb, fait de 18 hexagones, déplié devant un ciel étoilé."
     },
+    "source": {
+      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+    },
     "choix": [
-      { "label": "Franchir le portail vers le futur", "vers": "espace-2041" },
-      { "label": "Revoir l'atterrissage sur Mars", "vers": "espace-2012" }
+      {
+        "label": "Voir le retour vers la Lune, en 2026",
+        "vers": "espace-2026"
+      },
+      {
+        "label": "Revoir Curiosity, en 2012",
+        "vers": "espace-2012"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2026",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2026,
+    "titre": "Artemis II",
+    "statut": "verifie",
+    "texte": "1er avril 2026. Artemis II décolle. À bord, des astronautes qui vont tourner autour de la Lune. Personne n'y était retourné depuis 1972 !\n\nLa mission dure 9 jours et 1 heure. Environ 1,12 million de kilomètres parcourus.\n\nPuis l'équipage amerrit sans problème dans le Pacifique. J'en ai encore des frissons.",
+    "image": null,
+    "source": {
+      "texte": "NASA",
+      "url": "https://ntrs.nasa.gov/api/citations/20260008921/downloads/IAC-26-111000.pdf"
+    },
+    "choix": [
+      {
+        "label": "Franchir le portail vers 2028",
+        "vers": "espace-2028"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2028",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2028,
+    "titre": "Artemis IV",
+    "statut": "annonce",
+    "texte": "2028… Artemis IV. Les premiers humains sur la Lune depuis 1972. C'est l'objectif.\n\nAvant, en 2027, Artemis III ne se posera pas : ce sera un test de rendez-vous en orbite terrestre, avec les atterrisseurs de SpaceX et Blue Origin.\n\nEt la Chine ? Elle vise 2030 pour ses premiers taikonautes sur la Lune. Qui arrive en premier ? Brouillé.",
+    "image": null,
+    "source": {
+      "texte": "Cité de l'espace",
+      "url": "https://www.cite-espace.com/actualites-spatiales/artemis-iii-ne-sera-posera-pas-sur-la-lune/"
+    },
+    "choix": [
+      {
+        "label": "Avancer jusqu'en 2030",
+        "vers": "espace-2030"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2030",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2030,
+    "titre": "La fin de l'ISS",
+    "statut": "annonce",
+    "texte": "2030. La Station spatiale internationale doit être désorbitée au-dessus du Pacifique. En 2026, elle était habitée sans interruption depuis 25 ans.\n\nLa première station privée, Haven-1, n'est plus attendue avant le premier trimestre 2027.\n\nEt vers 2030–2031, les sondes Europa Clipper et JUICE doivent arriver autour de Jupiter.",
+    "image": null,
+    "source": {
+      "texte": "ISDC",
+      "url": "https://isdc.nss.org/?p=8768"
+    },
+    "choix": [
+      {
+        "label": "Attends… un souvenir revient",
+        "vers": "espace-2041"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
     ]
   },
   {
     "id": "espace-2041",
+    "type": "fiche",
     "salle": 6,
-    "annee": 2041,
-    "texte": "2041. Attends… ça revient. Une base, au pôle Sud de la Lune. Des équipes s'y relaient toute l'année.\n\nElles tirent de l'eau de la glace cachée au fond des cratères. Avec cette eau, on boit, on respire, on fabrique du carburant.\n\nJe revois la Terre, toute petite, posée sur l'horizon. Le reste est flou. Vite, retiens-le pour moi !",
+    "annee": 2030,
+    "titre": "Une base sur la Lune ?",
+    "statut": "annonce",
+    "texte": "Attends… ça revient. Une base sur la Lune, habitée en permanence. Des missions vers la Lune chaque année.\n\nC'est un scénario pour les années 2030. Pas de date officielle.\n\nEt des humains sur Mars ? Peut-être dans les années 2030 ou 2040. Scénario aussi. Je revois la Terre, toute petite, posée sur l'horizon. Le reste est flou. Vite, retiens-le pour moi !",
     "image": {
       "src": "images/espace-2041.svg",
       "alt": "Des modules de base lunaire au bord d'un cratère, avec la Terre basse sur l'horizon."
     },
     "choix": [
-      { "label": "Revenir au hall du musée", "vers": "accueil" },
-      { "label": "Recommencer la salle depuis 2012", "vers": "espace-2012" }
+      {
+        "label": "Recommencer la salle depuis 2012",
+        "vers": "espace-2012"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
     ]
+  },
+  {
+    "id": "salle-espace",
+    "type": "salle",
+    "salle": 6,
+    "annee": 2026,
+    "titre": "Salle 6 · Espace",
+    "statut": "verifie",
+    "texte": "Salle 6. Espace. Lève les yeux !\n\nEn avril 2026, des humains sont retournés autour de la Lune, pour la première fois depuis 1972. Ensuite, je me souviens d'une course : les États-Unis visent 2028 pour s'y poser, la Chine 2030. Et la Station spatiale internationale doit finir sa vie en 2030.\n\nTrois portails. Attache ta ceinture.",
+    "image": null,
+    "source": {
+      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+    },
+    "choix": [
+      {
+        "label": "Remonter en 2006",
+        "vers": "espace-2012"
+      },
+      {
+        "label": "Voir 2026",
+        "vers": "espace-2026"
+      },
+      {
+        "label": "Portail vers 2046",
+        "vers": "espace-2028"
+      },
+      {
+        "label": "Revenir au hall du musée",
+        "vers": "accueil"
+      }
+    ]
+  },
+  {
+    "id": "energie-2007",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2007,
+    "titre": "Le record du TGV",
+    "statut": "verifie",
+    "texte": "2007. Le TGV bat le record du monde de vitesse sur rail : 574,8 km/h !\n\nLa même année, Paris lance Vélib'. Et en 2008, Tesla sort sa première voiture, le Roadster.\n\nAller plus vite, rouler autrement. Ça bouge dans les transports. Moi, je cherche encore où j'ai garé mes souvenirs.",
+    "image": null,
+    "source": {
+      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+    },
+    "choix": [
+      {
+        "label": "Avancer jusqu'en 2026",
+        "vers": "energie-2026"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2026",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2026,
+    "titre": "Une année brûlante",
+    "statut": "verifie",
+    "texte": "2026. Très probablement la deuxième année la plus chaude jamais mesurée, après 2024. Il est « quasi certain » qu'elle dépasse +1,5 °C : un El Niño exceptionnel s'ajoute au réchauffement.\n\nOctobre 2026 : le mois d'octobre le plus chaud jamais enregistré.\n\nAttention : l'objectif de Paris n'est pas officiellement dépassé. Il se mesure sur une moyenne d'une vingtaine d'années.",
+    "image": null,
+    "source": {
+      "texte": "DH / Belga",
+      "url": "https://www.dhnet.be/dernieres-depeches/2026/11/06/climat-2026-sera-probablement-la-2e-annee-la-plus-chaude-apres-2024-ZHIJOGLNRBEUJD3K2ECSZAZBUY/"
+    },
+    "choix": [
+      {
+        "label": "Voir l'éolien au large d'Oléron",
+        "vers": "energie-2026-oleron"
+      },
+      {
+        "label": "Voir les négociations de la COP31, salle 3",
+        "vers": "politique-2026"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2026-oleron",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2026,
+    "titre": "L'éolien d'Oléron",
+    "statut": "verifie",
+    "texte": "2026, au large de chez nous. Le parc éolien en mer Oléron 1 (1,2 GW), à plus de 35 km des côtes, est relancé. Le premier appel d'offres, en 2025, n'avait eu aucun candidat.\n\nLe choix des constructeurs est prévu pour mars 2027.\n\nDes associations contestent le projet : elles craignent pour la faune marine. Le débat continue.",
+    "image": null,
+    "source": {
+      "texte": "Préfecture de région Nouvelle-Aquitaine",
+      "url": "https://www.prefectures-regions.gouv.fr/nouvelle-aquitaine/Grands-dossiers/L-eolien-en-mer-sur-la-facade-Sud-Atlantique"
+    },
+    "choix": [
+      {
+        "label": "Portail vers 2038 : l'EPR2",
+        "vers": "energie-2038"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2038",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2038,
+    "titre": "Le premier EPR2",
+    "statut": "annonce",
+    "texte": "2038. Le premier réacteur EPR2 doit démarrer à Penly. EDF en prévoit six, à Penly, Gravelines et Bugey, pour un coût estimé à 72,8 milliards d'euros.\n\nLa décision finale d'investissement était attendue fin 2026. Prévu, donc. Pas encore construit.\n\nEt en 2039, ITER doit passer au deutérium-tritium. Tu veux voir ?",
+    "image": null,
+    "source": {
+      "texte": "EDF",
+      "url": "https://www.edf.fr/groupe-edf/espaces-dedies/journalistes/tous-les-communiques-de-presse/edf-presente-son-devis-previsionnel-du-programme-epr2-a-hauteur-de-728-mdeu"
+    },
+    "choix": [
+      {
+        "label": "Voir ITER, en salle 1",
+        "vers": "physique-2034"
+      },
+      {
+        "label": "Avancer vers 2040",
+        "vers": "energie-2040"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2040",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2040,
+    "titre": "La couche d'ozone réparée ?",
+    "statut": "annonce",
+    "texte": "Vers 2040, la couche d'ozone doit revenir à son niveau de 1980, hors pôles. C'est prévu.\n\nLe reste est plus flou. Un réchauffement durable au-delà de +1,5 °C, en moyenne sur 20 ans, dans les années 2030–2040 ? Un scénario. La neutralité carbone de l'UE et de la France ? Un objectif pour 2050.\n\nEst-ce qu'on y arrive ? Je ne m'en souviens pas. À vous de jouer.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "salle-energie",
+    "type": "salle",
+    "salle": 7,
+    "annee": 2026,
+    "titre": "Salle 7 · Énergie, climat, transport",
+    "statut": "verifie",
+    "texte": "Salle 7. Énergie, climat, électricité et transport. La salle la plus proche de La Rochelle !\n\n2026 devrait être la deuxième année la plus chaude jamais mesurée. Et entre fin 2026 et 2038 se jouent de grandes décisions françaises : les réacteurs EPR2, l'éolien en mer au large d'Oléron.\n\nTrois portails. Choisis bien, ça chauffe.",
+    "image": null,
+    "source": {
+      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+    },
+    "choix": [
+      {
+        "label": "Remonter en 2006",
+        "vers": "energie-2007"
+      },
+      {
+        "label": "Voir 2026",
+        "vers": "energie-2026"
+      },
+      {
+        "label": "Portail vers 2046",
+        "vers": "energie-2038"
+      },
+      {
+        "label": "Revenir au hall du musée",
+        "vers": "accueil"
+      }
+    ]
+  },
+  {
+    "id": "collection-insolite",
+    "type": "cachee",
+    "salle": null,
+    "annee": 2026,
+    "titre": "La collection insolite",
+    "statut": "a-verifier",
+    "texte": "Psst. La réserve. Ici, je cache les inventions de 2026 les plus bizarres. Toutes réelles, paraît-il.\n\nUne sucette musicale : Lollipop Star. Des faux ongles qui changent de couleur : iPolish. Des toilettes connectées : Throne. Un clone numérique d'une personne, créé par IA : MyPersonas. Un œuf artificiel, de Colossal Biosciences. Un écran anti-curieux, chez Samsung. Et Dumbphone 2, un téléphone volontairement simplifié.\n\nDétails et sources : À VÉRIFIER.",
+    "image": null,
+    "source": {
+      "texte": "À VÉRIFIER : détails et sources de chaque objet (collection insolite du dossier)"
+    },
+    "choix": [
+      {
+        "label": "Une porte marquée « Hasards heureux »",
+        "vers": "hasards-heureux"
+      },
+      {
+        "label": "Retourner en salle IT",
+        "vers": "salle-it"
+      },
+      {
+        "label": "Revenir au hall du musée",
+        "vers": "accueil"
+      }
+    ]
+  },
+  {
+    "id": "hasards-heureux",
+    "type": "cachee",
+    "salle": null,
+    "annee": 2026,
+    "titre": "La salle des hasards heureux",
+    "statut": "a-verifier",
+    "texte": "Chut. La salle des hasards heureux. Ici, on expose les découvertes faites par accident.\n\nSauf que… les vitrines sont vides. Mes souvenirs de ces hasards se sont effacés en premier. Quelle ironie.\n\nÀ VÉRIFIER : la liste des découvertes à exposer, avec leurs dates et leurs sources.\n\nReviens plus tard. Ou trouve-les toi-même !",
+    "image": null,
+    "source": {
+      "texte": "À VÉRIFIER : aucune découverte de ce type dans le dossier"
+    },
+    "choix": [
+      {
+        "label": "Fouiller la collection insolite",
+        "vers": "collection-insolite"
+      },
+      {
+        "label": "Retourner en salle 1",
+        "vers": "salle-physique"
+      },
+      {
+        "label": "Revenir au hall du musée",
+        "vers": "accueil"
+      }
+    ]
+  },
+  {
+    "id": "fin-souvenirs-perdus",
+    "type": "fin",
+    "titre": "Souvenirs perdus",
+    "texte": "Le brouillard a tout recouvert. 2046 ? Je ne sais plus. Toi non plus, je crois.\n\nCe n'est pas grave. Le futur n'est pas un souvenir : c'est un chantier. Les dates que tu as vues sont des projets, des objectifs, des scénarios. Rien n'est joué.\n\nReviens dans les salles quand tu veux. Chaque fiche ouverte rallume un peu la mémoire.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Recommencer la visite depuis le hall",
+        "vers": "accueil"
+      }
+    ],
+    "fin": 0
+  },
+  {
+    "id": "fin-souvenirs-sauves",
+    "type": "fin",
+    "titre": "Souvenirs en partie sauvés",
+    "texte": "Tu as sauvé une partie des archives. Certaines salles sont nettes, d'autres grésillent encore.\n\nCe que tu as retrouvé, garde-le. Et surtout, raconte-le : un souvenir du futur qu'on partage devient un projet.\n\nIl reste des portails à franchir. Je t'attends dans le hall.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Recommencer la visite depuis le hall",
+        "vers": "accueil"
+      }
+    ],
+    "fin": 40
+  },
+  {
+    "id": "fin-memoire-restauree",
+    "type": "fin",
+    "titre": "Mémoire restaurée",
+    "texte": "Ça y est. Tout revient ! Les salles, les dates, les visages. Merci.\n\nTu sais maintenant ce qui est vérifié, et ce qui n'est qu'annoncé. Tu sais que les dates du futur peuvent glisser. C'est précieux.\n\nMoi, je peux enfin me reposer. À partir d'aujourd'hui, c'est toi qui gardes la mémoire du musée.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Recommencer la visite depuis le hall",
+        "vers": "accueil"
+      }
+    ],
+    "fin": 80
   }
 ]
