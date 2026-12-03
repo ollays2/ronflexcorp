@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confidentialité · Musée du progrès 2006–2046</title>
+  <meta name="description" content="Ce que le Musée du progrès 2006–2046 collecte (presque rien), pourquoi, et tes droits.">
+  <meta name="theme-color" content="#0b0f1a">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Tout est servi par le site lui-même : aucun CDN, aucune police externe, aucun traceur. -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/composants.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <div class="fond-grille" aria-hidden="true"></div>
+  <header class="bandeau bandeau-simple">
+    <div class="bandeau-interieur">
+      <a class="marque" href="./">
+        <span class="marque-titre">Musée du progrès</span>
+        <span class="marque-dates date">2006–2046</span>
+      </a>
+      <a class="bouton bouton-secondaire biseau" href="./#accueil">↩ Retour au musée</a>
+    </div>
+  </header>
+  <main id="contenu" tabindex="-1">
+    <article class="document panneau biseau">
+      <header>
+        <p class="surtitre">Tes données</p>
+        <h1>Confidentialité</h1>
+        <p>Dernière mise à jour : 3 décembre 2026. Les points marqués <span class="a-confirmer">À CONFIRMER</span> dépendent de parties du site encore en cours d'écriture : ils seront vérifiés avant leur mise en ligne.</p>
+      </header>
+
+      <section aria-labelledby="t-bref">
+        <h2 id="t-bref">En bref</h2>
+        <ul>
+          <li>Aucun cookie, aucun compte, aucune publicité.</li>
+          <li>Le site ne charge rien depuis un autre site : ni police, ni script, ni image, ni bouton de réseau social.</li>
+          <li>Ta progression dans le musée reste dans ton navigateur et disparaît quand tu fermes l'onglet.</li>
+          <li>Les compteurs du musée (souvenirs restaurés, pages vues) ne disent pas qui tu es.</li>
+        </ul>
+        <p>Responsable : l'équipe &lt;NOM-EQUIPE&gt; (voir les <a href="mentions-legales.html">mentions légales</a>). Contact : <span class="a-confirmer">À COMPLÉTER : adresse e-mail</span></p>
+      </section>
+
+      <section aria-labelledby="t-collecte">
+        <h2 id="t-collecte">Ce qui est collecté, et pourquoi</h2>
+
+        <h3>1. Les journaux techniques de l'hébergeur</h3>
+        <p>Pour t'envoyer chaque page, le serveur de notre hébergeur, Vercel, reçoit ta demande : ton adresse IP, le nom de ton navigateur (User-Agent), l'adresse de la page demandée et l'heure. C'est le cas de tout site web. Vercel s'en sert pour faire fonctionner et protéger le service.</p>
+        <p>Nous pouvons consulter les journaux des fonctions du site pendant 1 heure (offre gratuite « Hobby » de Vercel). <span class="a-confirmer">À CONFIRMER : offre utilisée par le projet</span> Vercel garde aussi ses propres données selon sa <a href="https://vercel.com/legal/privacy-policy">politique de confidentialité</a>. Notre code n'écrit jamais ton adresse IP ni ton navigateur dans ces journaux.</p>
+
+        <h3>2. La mesure d'audience <span class="a-confirmer">À CONFIRMER</span></h3>
+        <p>Pour savoir quelles salles intéressent les visiteurs, le site compte les pages vues avec un outil fait maison : le script <code>js/audience.js</code> signale la page vue au serveur (<code>api/hit.js</code>), qui ajoute 1 à un compteur. Il n'utilise aucun cookie et ne crée aucun identifiant : on ne sait pas qui a vu la page, ni si c'est la même personne d'une page à l'autre. Les compteurs sont gardés dans une base Redis d'Upstash, en Europe. Les résultats sont publics sur la page <a href="stats.html">Statistiques</a>.</p>
+        <p><span class="a-confirmer">À CONFIRMER d'après le code de l'étape 4 : liste exacte des informations envoyées, absence d'adresse IP conservée, durée de conservation des compteurs (25 mois au plus)</span></p>
+
+        <h3>3. La mémoire collective</h3>
+        <p>Quand tu cliques sur « Restaurer ce souvenir pour tous » (ou que tu le fais depuis un terminal avec <code>curl</code>), le serveur ajoute 1 au compteur total et 1 au compteur de cette page. Seul l'identifiant de la page est enregistré (par exemple <code>espace-2041</code>) : ni adresse IP, ni date, ni identifiant de visiteur. Ces compteurs sont gardés dans la base Redis d'Upstash, en Europe, tant que le musée est en ligne.</p>
+
+        <h3>4. Ta progression et ton thème (dans ton navigateur)</h3>
+        <p>Pour que la jauge de mémoire et la fin du musée suivent ta visite, ton navigateur garde, dans son <code>sessionStorage</code> :</p>
+        <ul>
+          <li><code>musee-progression</code> : la liste des pages que tu as ouvertes ;</li>
+          <li><code>musee-theme</code> : le thème clair ou sombre, seulement si tu as utilisé le bouton.</li>
+        </ul>
+        <p>Ces informations ne contiennent aucun identifiant, ne sont jamais envoyées au serveur et s'effacent à la fermeture de l'onglet. Le bouton « Recommencer à zéro », sur l'écran de fin, efface ta progression tout de suite.</p>
+
+        <h3>5. Le Cyber Escape (porte verrouillée de la salle IT) <span class="a-confirmer">À CONFIRMER</span></h3>
+        <p>Pour ouvrir la porte, tes réponses aux énigmes sont envoyées au serveur, qui vérifie si elles sont justes. Elles servent seulement à cette vérification.</p>
+        <p><span class="a-confirmer">À CONFIRMER d'après le code de l'étape 8 : réponses conservées ou non, et combien de temps ; données envoyées en plus de la réponse</span></p>
+
+        <h3>6. Info ou intox (« Vrai souvenir ou faux souvenir ? ») <span class="a-confirmer">À CONFIRMER</span></h3>
+        <p>Si tu colles un texte pour le faire analyser, il n'est envoyé à un service d'intelligence artificielle extérieur qu'après ton accord, donné juste avant l'envoi. Sans ton accord, rien ne part. Ne colle pas d'informations personnelles (nom, adresse, numéro…) dans ce texte.</p>
+        <p><span class="a-confirmer">À CONFIRMER d'après le code de l'étape 9 : nom du fournisseur d'IA, pays où le texte est traité, durée de conservation chez le fournisseur, texte gardé ou non par notre serveur</span></p>
+      </section>
+
+      <section aria-labelledby="t-pas">
+        <h2 id="t-pas">Ce qui n'est pas collecté</h2>
+        <ul>
+          <li>Aucun cookie, ni de notre part, ni de la part d'un autre site.</li>
+          <li>Aucun nom, aucune adresse e-mail, aucun compte : le musée n'a pas de formulaire d'inscription.</li>
+          <li>Aucune « empreinte » de ton navigateur, aucun suivi d'un site à l'autre, aucune publicité.</li>
+          <li>Aucun réseau social ne sait que tu visites le musée : les boutons de partage sont de simples liens, rien n'est chargé avant ton clic.</li>
+          <li>Quand tu suis un lien vers un autre site, l'adresse de la page que tu quittais ne lui est pas transmise (règle <code>no-referrer</code>).</li>
+          <li>Tes données ne sont ni vendues, ni louées, ni partagées à des fins commerciales.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t-destinataires">
+        <h2 id="t-destinataires">Qui reçoit ces données</h2>
+        <p>L'équipe &lt;NOM-EQUIPE&gt;, et les prestataires (sous-traitants) qui font tourner le site :</p>
+        <div class="tableau-defilant">
+          <table>
+            <caption class="sr-only">Prestataires du site</caption>
+            <thead>
+              <tr><th scope="col">Prestataire</th><th scope="col">Rôle</th><th scope="col">Lieu</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vercel Inc. (États-Unis)</td>
+                <td>Hébergement du site et exécution des fonctions du serveur</td>
+                <td>Fonctions exécutées à Paris (région <code>cdg1</code>) ; pages servies depuis le centre de données le plus proche de toi. Société américaine adhérente au Data Privacy Framework UE–États-Unis ; son contrat de sous-traitance utilise les clauses contractuelles types de la Commission européenne.</td>
+              </tr>
+              <tr>
+                <td>Upstash, Inc.</td>
+                <td>Base Redis : compteurs de la mémoire collective et de l'audience</td>
+                <td>Région Europe. <span class="a-confirmer">À CONFIRMER : région exacte et garanties d'Upstash</span></td>
+              </tr>
+              <tr>
+                <td>Fournisseur d'IA d'Info ou intox</td>
+                <td>Analyse du texte que tu choisis d'envoyer</td>
+                <td><span class="a-confirmer">À CONFIRMER</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-durees">
+        <h2 id="t-durees">Combien de temps</h2>
+        <div class="tableau-defilant">
+          <table>
+            <caption class="sr-only">Durées de conservation</caption>
+            <thead>
+              <tr><th scope="col">Donnée</th><th scope="col">Durée</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Journaux des fonctions chez Vercel</td><td>1 heure (offre Hobby) <span class="a-confirmer">À CONFIRMER</span></td></tr>
+              <tr><td>Compteurs d'audience</td><td><span class="a-confirmer">À CONFIRMER</span> (25 mois au plus)</td></tr>
+              <tr><td>Compteurs de la mémoire collective</td><td>Tant que le musée est en ligne (ils ne concernent personne)</td></tr>
+              <tr><td>Progression et thème (sessionStorage)</td><td>Jusqu'à la fermeture de l'onglet</td></tr>
+              <tr><td>Réponses du Cyber Escape</td><td><span class="a-confirmer">À CONFIRMER</span></td></tr>
+              <tr><td>Textes envoyés à Info ou intox</td><td><span class="a-confirmer">À CONFIRMER</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-droits">
+        <h2 id="t-droits">Tes droits</h2>
+        <p>Le règlement européen sur la protection des données (RGPD) te donne le droit d'accéder à tes données, de les faire corriger ou effacer, de t'opposer à leur utilisation, d'en limiter l'usage et de les récupérer.</p>
+        <p>Pour les exercer, écris à l'équipe : <span class="a-confirmer">À COMPLÉTER : adresse e-mail</span>. Nous répondons dans un délai d'un mois.</p>
+        <p>Bon à savoir : comme le musée ne garde rien qui permette de te reconnaître, nous ne pouvons pas, le plus souvent, retrouver des données qui te concernent. Ta progression, elle, est déjà entre tes mains : ferme l'onglet pour l'effacer. Pour les journaux techniques, tu peux aussi écrire à Vercel : privacy@vercel.com.</p>
+      </section>
+
+      <section aria-labelledby="t-cnil">
+        <h2 id="t-cnil">Réclamation auprès de la CNIL</h2>
+        <p>Si tu penses que tes droits ne sont pas respectés, tu peux adresser une réclamation à la CNIL (Commission nationale de l'informatique et des libertés) :</p>
+        <ul>
+          <li>en ligne : <a href="https://www.cnil.fr/fr/plaintes">www.cnil.fr/fr/plaintes</a> ;</li>
+          <li>par courrier : CNIL, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t-bandeau">
+        <h2 id="t-bandeau">Pourquoi il n'y a pas de bandeau cookies</h2>
+        <p>Un bandeau sert à demander ton accord avant de déposer des cookies ou traceurs qui ne sont pas indispensables. Ici, il n'y en a aucun :</p>
+        <ul>
+          <li>le site ne dépose aucun cookie ;</li>
+          <li>la progression et le thème, rangés dans ton navigateur, sont indispensables au jeu que tu as lancé ou au réglage que tu as choisi : la loi les dispense d'accord ;</li>
+          <li>la mesure d'audience est anonyme, sans cookie et sert seulement à compter les visites : elle remplit les conditions de la CNIL pour être dispensée d'accord <span class="a-confirmer">À CONFIRMER</span> ;</li>
+          <li>les boutons de partage sont de simples liens : rien n'est chargé ni déposé avant ton clic.</li>
+        </ul>
+        <p>Le seul accord demandé est celui d'Info ou intox, au moment où tu choisis d'envoyer un texte.</p>
+      </section>
+    </article>
+  </main>
+
+  <!-- Pied de page commun (identique sur toutes les pages, à part le préfixe
+       des liens) : tests/pages.test.js vérifie qu'il est partout. -->
+  <footer class="pied">
+    <nav class="pied-liens" aria-label="Informations sur le site">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="stats.html">Statistiques</a>
+    </nav>
+    <div class="partage">
+      <p class="partage-titre" id="titre-partage">Partager le musée</p>
+      <!-- Simples liens : aucun script ni image des réseaux, rien n'est chargé
+           avant le clic. no-referrer (vercel.json) : l'adresse de départ n'est pas transmise. -->
+      <ul class="partage-liste" aria-labelledby="titre-partage">
+        <li><a class="partage-lien" href="https://x.com/intent/tweet?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046&amp;url=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://bsky.app/intent/compose?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046%20https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">Bluesky<span class="sr-only"> (nouvel onglet)</span></a></li>
+      </ul>
+    </div>
+    <p>Nuit de l'Info 2026 · Sujet « Musée 2026 »</p>
+  </footer>
+</body>
+</html>

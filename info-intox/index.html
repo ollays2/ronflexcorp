@@ -23,5 +23,27 @@
       <p><a class="bouton biseau" href="../#accueil">Revenir au musée</a></p>
     </div>
   </main>
+
+  <!-- Pied de page commun (identique sur toutes les pages, à part le préfixe
+       des liens) : tests/pages.test.js vérifie qu'il est partout. -->
+  <footer class="pied">
+    <nav class="pied-liens" aria-label="Informations sur le site">
+      <a href="../mentions-legales.html">Mentions légales</a>
+      <a href="../confidentialite.html">Confidentialité</a>
+      <a href="../stats.html">Statistiques</a>
+    </nav>
+    <div class="partage">
+      <p class="partage-titre" id="titre-partage">Partager le musée</p>
+      <!-- Simples liens : aucun script ni image des réseaux, rien n'est chargé
+           avant le clic. no-referrer (vercel.json) : l'adresse de départ n'est pas transmise. -->
+      <ul class="partage-liste" aria-labelledby="titre-partage">
+        <li><a class="partage-lien" href="https://x.com/intent/tweet?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046&amp;url=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://bsky.app/intent/compose?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046%20https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">Bluesky<span class="sr-only"> (nouvel onglet)</span></a></li>
+      </ul>
+    </div>
+    <p>Nuit de l'Info 2026 · Sujet « Musée 2026 »</p>
+  </footer>
 </body>
 </html>

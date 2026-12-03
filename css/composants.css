@@ -572,3 +572,129 @@ a.menu-element:focus-visible .menu-repere {
 .vue-fin > .bouton {
   justify-self: start;
 }
+
+
+/* -----------------------------------------------------------------------------
+   8. Pied de page commun : liens légaux et partage
+   Les liens de partage sont de simples liens texte : aucune image ni aucun
+   script des réseaux sociaux.
+   ----------------------------------------------------------------------------- */
+.pied-liens,
+.partage-liste {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--e1) var(--e3);
+}
+.pied-liens {
+  margin-bottom: var(--e2);
+}
+.pied a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* cible tactile */
+  color: var(--texte);
+  text-underline-offset: 3px;
+}
+.partage {
+  margin-bottom: var(--e2);
+}
+.partage-titre {
+  font-family: var(--police-titre);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.partage-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.partage-lien {
+  padding: 0 var(--e2);
+  border: 1px solid color-mix(in srgb, var(--texte-doux) 60%, transparent);
+  text-decoration: none;
+}
+.partage-lien:hover {
+  border-color: var(--texte);
+}
+
+
+/* -----------------------------------------------------------------------------
+   9. Pages de texte : mentions légales, confidentialité
+   ----------------------------------------------------------------------------- */
+.document {
+  display: grid;
+  gap: var(--e3);
+  max-width: 76ch;
+}
+.document h1 {
+  margin-bottom: var(--e1);
+}
+.document h2 {
+  margin-top: var(--e3);
+  font-size: 1.125rem;
+}
+.document h3 {
+  margin-top: var(--e1);
+  font-family: var(--police-texte);
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+.document p,
+.document ul {
+  margin: 0;
+}
+.document ul {
+  display: grid;
+  gap: var(--e1);
+  padding-left: var(--e3);
+}
+.document section {
+  display: grid;
+  gap: var(--e2);
+}
+/* Les éléments de grille ne doivent jamais élargir le panneau */
+.document > *,
+.document section > * {
+  min-width: 0;
+}
+.document a {
+  text-underline-offset: 3px;
+}
+.document code {
+  font-family: var(--police-date);
+  font-size: 0.9375em;
+}
+/* Tableau qui défile horizontalement sur téléphone */
+.tableau-defilant {
+  overflow-x: auto;
+}
+.document table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.document th,
+.document td {
+  padding: var(--e1);
+  border: 1px solid color-mix(in srgb, var(--texte-doux) 40%, transparent);
+  text-align: left;
+  vertical-align: top;
+}
+.document th {
+  background: var(--panneau-clair);
+}
+/* Information encore à confirmer ou à compléter par l'équipe */
+.a-confirmer {
+  padding: 0 4px;
+  border: 1px dashed var(--annonce);
+  color: var(--annonce);
+  font-family: var(--police-date);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.bandeau-simple .bandeau-interieur {
+  min-height: var(--e8);
+}

@@ -10,6 +10,7 @@ Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du
 - [x] Étape 2 : version terminal (défi 2) : `curl -sL --max-time 10 https://ronflexcorp.vercel.app/` renvoie le musée en texte (`api/terminal.js`, `lib/pages.js`, `lib/terminal/`, `npm test`)
 - [x] Étape 3 : routes terminal `/page/{id}`, `/salle/{nom}`, `/plan`, `/aide` ; action partagée `POST /souvenir` (compteur Redis) ; `GET /api/souvenirs` (JSON pour le web) ; rendu du défi dans `docs/rendu-defi2.md`
 - [x] Étape 5 : interface complète (`js/composants/`, `css/composants.css`) : canal du guide, menu à sélecteur, fiche d'archive, jauge personnelle + collective, plan SVG, salles à 3 portails, fins multiples (`#fin`), thème clair, progression en sessionStorage, emplacements `escape/` et `info-intox/`
+- [x] Étape 6 : conformité CNIL/RGPD (défi 1) : `mentions-legales.html`, `confidentialite.html`, pied de page commun (liens légaux + partage X, Facebook, LinkedIn, Bluesky en simples liens), `docs/registre-traitements.md`, `docs/choix-conformite.md`, `tests/pages.test.js` ; fonctions Vercel à Paris (`"regions": ["cdg1"]`). Audience, Cyber Escape et Info ou intox marqués « À CONFIRMER »
 
 ## Organisation
 
@@ -37,6 +38,10 @@ Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du
   Le portail « Voir 2026 » prend la page de 2026 de la salle, sinon la plus récente avant 2026.
 - **Membre 1 (serveur) :** pages de fin (champ `fin`, sans `salle`) et `"vers": "plan" | "fin"` ne sont pas encore gérés par la version terminal. `js/audience.js` n'existe pas encore : l'ajouter dans `index.html` (`<script type="module" src="js/audience.js">`) quand il sera créé.
 - **Étapes 8 et 9 :** `escape/index.html` (porte verrouillée de la salle IT) et `info-intox/index.html` (« Vrai souvenir ou faux souvenir ? », lien du hall) sont des emplacements provisoires à remplacer.
+- **Défi 1 (RGPD) : toute nouvelle collecte de données doit être décrite dans `confidentialite.html` et `docs/registre-traitements.md`, et retirer les « À CONFIRMER » qui la concernent.**
+  - Membre 1 : vérifier l'audience avec la liste de `docs/choix-conformite.md` (section 2) : aucun cookie ni stockage dans `js/audience.js`, ni IP ni User-Agent stockés par `api/hit.js`, durée de conservation ≤ 25 mois. Le pied de page pointe déjà vers `stats.html`. Confirmer aussi l'offre Vercel (Hobby : journaux 1 h) et la région Upstash exacte.
+  - Membre 3 : Cyber Escape (étape 8) : de préférence vérifier la réponse puis l'oublier (rien de stocké, rien dans les journaux). Info ou intox (étape 9) : demander l'accord juste avant chaque envoi, rien sans accord, clé d'API côté serveur, conseiller de ne pas coller de données personnelles ; donner le nom et le pays du fournisseur d'IA.
+  - Toute nouvelle page HTML reprend le pied de page commun (`tests/pages.test.js` le vérifie si elle est ajoutée à sa liste `PAGES`).
 
 ## Règles
 
