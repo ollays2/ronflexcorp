@@ -6,7 +6,7 @@ Registre tenu au titre de l'article 30 du RGPD. Dernière mise à jour : 3 déce
 - **Délégué à la protection des données :** aucun (non obligatoire pour ce projet).
 - Pages publiques correspondantes : `confidentialite.html` et `mentions-legales.html`.
 
-« **À CONFIRMER** » : point qui dépend de code pas encore poussé sur `main` (étape 4 : audience ; étape 8 : Cyber Escape ; étape 9 : Info ou intox). À relire face au code avant la mise en ligne de chaque partie.
+« **À CONFIRMER** » : point qui dépend de code pas encore poussé sur `main` (étape 4 : audience ; étape 9 : Info ou intox). Le Cyber Escape (étape 8) est décrit d'après son code. À relire face au code avant la mise en ligne de chaque partie.
 
 ## Inventaire des données (d'après le code de `main`, 3 décembre 2026)
 
@@ -17,7 +17,8 @@ Registre tenu au titre de l'article 30 du RGPD. Dernière mise à jour : 3 déce
 | Redis (Upstash) | Compteur total et compteur par identifiant de page (`musee:souvenirs:total`, `musee:souvenirs:pages`) | Non | `lib/souvenirs.js`, `POST /souvenir` dans `api/terminal.js`, `js/composants/jauge.js` |
 | Navigateur (sessionStorage) | `musee-progression` (pages vues), `musee-theme` (thème choisi) | Non (jamais envoyé, aucun identifiant) | `js/composants/progression.js`, `js/composants/theme.js` |
 | Redis (Upstash) | Compteurs d'audience | **À CONFIRMER** | `api/hit.js`, `js/audience.js`, `stats.html` (étape 4, pas encore sur `main`) |
-| Serveur | Réponses du Cyber Escape | **À CONFIRMER** | étape 8 |
+| Serveur (mémoire vive) | Réponse proposée au Cyber Escape et numéro d'énigme, vérifiés puis oubliés ; nombre d'essais de la dernière minute (sans identifiant) | Non (aucun identifiant ; ne rien saisir de personnel) | `api/escape/verifier.js`, `lib/escape/verifier.js` |
+| Navigateur (sessionStorage) | `musee-escape` (numéros des énigmes résolues) | Non (jamais envoyé, aucun identifiant) | `escape/escape.js` |
 | Serveur, puis API d'IA | Texte collé dans Info ou intox | Possible (selon le texte) | étape 9 |
 
 Aucun cookie, aucun `localStorage`, aucune ressource externe (CSP `default-src 'self'` dans `vercel.json`), `Referrer-Policy: no-referrer`. Vérifié par `tests/pages.test.js`.
@@ -54,18 +55,20 @@ Les compteurs de la mémoire collective et le sessionStorage ne sont pas des tra
 | Durée de conservation | Journaux d'exécution consultables 1 heure sur l'offre Hobby (documentation Vercel, « Runtime logs ») **À CONFIRMER : offre du projet**. Données propres de Vercel : selon sa politique. |
 | Mesures de sécurité | HTTPS ; en-têtes `Content-Security-Policy`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff` (`vercel.json`) ; accès au tableau de bord Vercel limité à l'équipe. |
 
-## Fiche 3 · Cyber Escape — **À CONFIRMER (étape 8)**
+## Fiche 3 · Cyber Escape (étape 8)
+
+Ce n'est pas un traitement de données personnelles au sens strict (aucun identifiant, rien n'est conservé). La fiche est gardée par transparence.
 
 | Rubrique | Contenu |
 | --- | --- |
 | Finalité | Vérifier les réponses du visiteur aux énigmes pour ouvrir la porte de la salle IT. |
-| Base légale | Intérêt légitime / exécution du service demandé par le visiteur (il envoie lui-même sa réponse). |
-| Catégories de données | Réponse saisie. Données envoyées en plus (numéro d'énigme, etc.) **À CONFIRMER**. |
-| Personnes concernées | Visiteurs qui jouent au Cyber Escape. |
-| Destinataires | Serveur du site ; équipe si les réponses sont conservées **À CONFIRMER**. |
-| Sous-traitants (lieu) | Vercel Inc. (fonction à Paris, `cdg1`). Stockage éventuel : **À CONFIRMER**. |
-| Durée de conservation | **À CONFIRMER** (recommandé : aucune, la réponse est vérifiée puis oubliée). |
-| Mesures de sécurité | HTTPS ; vérification côté serveur (les solutions ne sont pas envoyées au navigateur) **À CONFIRMER** ; aucune réponse écrite dans les journaux. |
+| Base légale | Exécution du service demandé par le visiteur (il envoie lui-même sa réponse) ; intérêt légitime pour la limite d'essais. |
+| Catégories de données | Numéro d'énigme et réponse saisie. Rien d'autre n'est lu (ni IP, ni User-Agent, ni identifiant). |
+| Personnes concernées | Visiteurs qui jouent au Cyber Escape (web ou `curl`). |
+| Destinataires | Aucun : la réponse ne quitte pas la fonction du serveur. |
+| Sous-traitants (lieu) | Vercel Inc. (fonction exécutée à Paris, `cdg1`). Aucun stockage. |
+| Durée de conservation | Aucune : la réponse est normalisée, comparée par empreinte HMAC-SHA256 (`lib/escape/empreintes.json`), puis oubliée à la fin de la requête. Limite d'essais : dates des essais de la dernière minute, en mémoire vive, sans identifiant. Navigateur : `musee-escape` en sessionStorage jusqu'à la fermeture de l'onglet. |
+| Mesures de sécurité | HTTPS ; vérification côté serveur, réponses jamais envoyées au navigateur ni écrites en clair dans le dépôt ; secret `ESCAPE_SECRET` dans les variables d'environnement Vercel ; comparaison à temps constant ; aucune réponse écrite dans les journaux ; limite d'essais (60 par minute et par instance) et délai fixe de 250 ms. |
 
 ## Fiche 4 · Info ou intox — **À CONFIRMER (étape 9)**
 

@@ -12,6 +12,7 @@ Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du
 - [x] Étape 5 : interface complète (`js/composants/`, `css/composants.css`) : canal du guide, menu à sélecteur, fiche d'archive, jauge personnelle + collective, plan SVG, salles à 3 portails, fins multiples (`#fin`), thème clair, progression en sessionStorage, emplacements `escape/` et `info-intox/`
 - [x] Étape 6 : conformité CNIL/RGPD (défi 1) : `mentions-legales.html`, `confidentialite.html`, pied de page commun (liens légaux + partage X, Facebook, LinkedIn, Bluesky en simples liens), `docs/registre-traitements.md`, `docs/choix-conformite.md`, `tests/pages.test.js` ; fonctions Vercel à Paris (`"regions": ["cdg1"]`). Audience, Cyber Escape et Info ou intox marqués « À CONFIRMER »
 - [x] Étape 7 : contenu complet de `data/pages.json` (49 pages : « Le retour », 7 pages de salle, 37 fiches, la page cachée des hasards heureux, 3 fins), tiré de `docs/themes-musee.json` ; `npm run valider` (`scripts/valider-pages.js`) ; « À VÉRIFIER » restants listés par le validateur
+- [x] Étape 8 : Cyber Escape Challenge (défi 3) : `escape/` (3 énigmes : Vigenère, EXIF, commentaire HTML → `/reserve` → en-tête HTTP), `POST /api/escape/verifier` (HMAC-SHA256 avec `ESCAPE_SECRET`, empreintes dans `lib/escape/empreintes.json`, limite d'essais, aussi avec `curl -d`), `npm run empreintes`, `npm run exif` ; documentation `docs/cyber-escape.md` ; solutions dans `prive/` (non suivi)
 
 ## Organisation
 
@@ -20,7 +21,7 @@ Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du
 - Site : HTML, CSS et JavaScript vanilla, sans framework ni build.
 - Serveur : fonctions Node.js Vercel dans `api/` (ES modules, `"type": "module"`).
 - Routage : `routes` de `vercel.json` (avant les fichiers statiques). `scripts/routage-vercel.js` en reproduit les règles en local.
-- Commandes : `npm run dev` (site + terminal en local sur le port 3000), `npm test`, `npm run valider` (contrôle de `data/pages.json`).
+- Commandes : `npm run dev` (site + terminal en local sur le port 3000), `npm test`, `npm run valider` (contrôle de `data/pages.json`), `npm run empreintes` et `npm run exif` (Cyber Escape, voir `docs/cyber-escape.md`).
 - Interface : routes `#accueil`, `#plan`, `#salle=N`, `#page=id`, `#fin` (`js/app.js`) ; composants dans `js/composants/` (guide, menu, fiche, jauge, plan, corruption, theme, progression) et `css/composants.css`. Progression du visiteur en `sessionStorage` (clé `musee-progression`, liste des pages vues, aucun identifiant) et thème choisi (`musee-theme`) : à citer dans la politique de confidentialité.
 - Mémoire collective : `lib/souvenirs.js` (Upstash Redis via son API REST, variables `KV_REST_API_URL` et `KV_REST_API_TOKEN` posées par Vercel). Chaque appel est coupé après 2,5 s ; si Redis manque, les écrans l'indiquent clairement.
 
@@ -44,10 +45,11 @@ Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du
   - Membre 2 : statut `"a-verifier"` (`hasards-heureux`, sources manquantes) : le badge affiche aujourd'hui « Vérifié » par défaut, il faut un badge « À vérifier ». Le hall `#accueil` peut reprendre le texte de `le-retour`.
   - Membre 1 : `tests/terminal.test.js` refuse `"vers": "fin"` et `"plan"` ; les données n'en contiennent donc pas (le web ajoute déjà « Terminer la visite » sur chaque page). À accepter quand le terminal gérera ces routes.
   - L'id `espace-2041` est gardé pour `docs/rendu-defi2.md`, mais la fiche porte l'année 2030 (scénario de base lunaire « années 2030 » du dossier).
-- **Étapes 8 et 9 :** `escape/index.html` (porte verrouillée de la salle IT) et `info-intox/index.html` (« Vrai souvenir ou faux souvenir ? », lien du hall) sont des emplacements provisoires à remplacer.
+- **Cyber Escape (étape 8) :** jamais de réponse en clair dans le dépôt ni dans le navigateur ; `prive/` est ignoré par git (solutions). Si `ESCAPE_SECRET` change sur Vercel, régénérer `lib/escape/empreintes.json` avec `npm run empreintes` (sinon toutes les réponses sont refusées). Les souvenirs restaurés (`it-2027`, `it-2026-robots`, `it-2029`) sont ajoutés à `musee-progression` ; `musee-escape` (sessionStorage) garde les énigmes résolues. Membre 2 : la porte de la salle IT (`js/app.js`) peut afficher « ouverte » quand `musee-escape` contient les 3 énigmes.
+- **Étape 9 :** `info-intox/index.html` (« Vrai souvenir ou faux souvenir ? », lien du hall) est un emplacement provisoire à remplacer.
 - **Défi 1 (RGPD) : toute nouvelle collecte de données doit être décrite dans `confidentialite.html` et `docs/registre-traitements.md`, et retirer les « À CONFIRMER » qui la concernent.**
   - Membre 1 : vérifier l'audience avec la liste de `docs/choix-conformite.md` (section 2) : aucun cookie ni stockage dans `js/audience.js`, ni IP ni User-Agent stockés par `api/hit.js`, durée de conservation ≤ 25 mois. Le pied de page pointe déjà vers `stats.html`. Confirmer aussi l'offre Vercel (Hobby : journaux 1 h) et la région Upstash exacte.
-  - Membre 3 : Cyber Escape (étape 8) : de préférence vérifier la réponse puis l'oublier (rien de stocké, rien dans les journaux). Info ou intox (étape 9) : demander l'accord juste avant chaque envoi, rien sans accord, clé d'API côté serveur, conseiller de ne pas coller de données personnelles ; donner le nom et le pays du fournisseur d'IA.
+  - Membre 3 : Cyber Escape (étape 8) : fait, réponse vérifiée puis oubliée, décrit dans `confidentialite.html` (point 5) et le registre (fiche 3). Info ou intox (étape 9) : demander l'accord juste avant chaque envoi, rien sans accord, clé d'API côté serveur, conseiller de ne pas coller de données personnelles ; donner le nom et le pays du fournisseur d'IA.
   - Toute nouvelle page HTML reprend le pied de page commun (`tests/pages.test.js` le vérifie si elle est ajoutée à sa liste `PAGES`).
 
 ## Règles

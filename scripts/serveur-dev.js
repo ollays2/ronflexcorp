@@ -11,14 +11,21 @@ import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import souvenirs from '../api/souvenirs.js';
 import terminal from '../api/terminal.js';
+import escapeReserve from '../api/escape/reserve.js';
+import escapeVerifier from '../api/escape/verifier.js';
 import { destination, entetesCommuns } from './routage-vercel.js';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
-const FONCTIONS = { '/api/terminal': terminal, '/api/souvenirs': souvenirs };
+const FONCTIONS = {
+  '/api/terminal': terminal,
+  '/api/souvenirs': souvenirs,
+  '/api/escape/verifier': escapeVerifier, // Cyber Escape (étape 8)
+  '/api/escape/reserve': escapeReserve,
+};
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
   '.md': 'text/plain; charset=utf-8',
 };
 

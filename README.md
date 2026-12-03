@@ -54,7 +54,8 @@ Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le mot
 | `js/composants/` | Composants : guide, menu, fiche, jauge, plan, corruption, thème, progression |
 | `mentions-legales.html`, `confidentialite.html` | Informations légales et politique de confidentialité (défi 1) |
 | `docs/registre-traitements.md`, `docs/choix-conformite.md` | Registre des traitements et justification des choix (partage, audience, stockage) |
-| `escape/`, `info-intox/` | Emplacements des défis Cyber Escape et « Vrai ou faux souvenir ? » |
+| `escape/`, `api/escape/`, `lib/escape/` | Cyber Escape Challenge (défi 3) : jeu, vérification serveur, empreintes (voir `docs/cyber-escape.md`) |
+| `info-intox/` | Emplacement du défi « Vrai ou faux souvenir ? » |
 | `data/pages.json` | Le contenu du livre-jeu (3 pages d'exemple dans la salle Espace) |
 | `images/` | Illustrations des pages (SVG locaux) |
 | `fonts/` | Polices woff2 hébergées dans le dépôt, avec leurs licences OFL |

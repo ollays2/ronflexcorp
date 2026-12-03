@@ -52,9 +52,9 @@ Pages CNIL de référence (non consultables depuis l'environnement où ce docume
 
 **Preuves à rassembler.** Extraits de `js/audience.js` et `api/hit.js` montrant ce qui est envoyé et stocké ; capture de l'onglet Réseau (une seule requête vers `ronflexcorp.vercel.app`, aucun cookie dans la requête ni dans la réponse) ; capture d'Application > Stockage.
 
-## 3. Progression et thème (sessionStorage) → **dispensés de consentement**
+## 3. Progression, thème et Cyber Escape (sessionStorage) → **dispensés de consentement**
 
-**Pourquoi.** `musee-progression` (pages vues) et `musee-theme` (thème choisi) sont écrits dans le navigateur, donc soumis à l'article 82, mais ils sont **strictement nécessaires au service expressément demandé** par le visiteur : la jauge de mémoire et la fin du livre-jeu dépendent des pages vues ; le thème n'est enregistré que si le visiteur clique lui-même sur le bouton. Ils ne contiennent aucun identifiant, ne sont jamais envoyés au serveur et s'effacent à la fermeture de l'onglet (`sessionStorage`, pas `localStorage`).
+**Pourquoi.** `musee-progression` (pages vues), `musee-theme` (thème choisi) et `musee-escape` (numéros des énigmes résolues du Cyber Escape) sont écrits dans le navigateur, donc soumis à l'article 82, mais ils sont **strictement nécessaires au service expressément demandé** par le visiteur : la jauge de mémoire et la fin du livre-jeu dépendent des pages vues ; le thème n'est enregistré que si le visiteur clique lui-même sur le bouton ; `musee-escape` n'est écrit que si le visiteur résout une énigme. Ils ne contiennent aucun identifiant, ne sont jamais envoyés au serveur et s'effacent à la fermeture de l'onglet (`sessionStorage`, pas `localStorage`).
 
 **Preuves.** `js/composants/progression.js` (une seule clé, `{ visitees: [...] }`) et `js/composants/theme.js` ; test `tests/pages.test.js` (aucun `document.cookie`, `localStorage` ni `indexedDB` dans le code du site). **Capture à faire** : Application > Session Storage après quelques pages.
 
