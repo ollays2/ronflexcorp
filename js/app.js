@@ -105,7 +105,9 @@ const nomDeSalle = (numero) => salleNumero(numero)?.nom ?? `Salle ${numero}`;
 
 /** Pages d'une salle, de la plus ancienne à la plus récente. */
 const pagesDeSalle = (numero) =>
-  etat.listePages.filter((page) => page.salle === numero).sort((a, b) => a.annee - b.annee);
+  etat.listePages
+    .filter((page) => page.salle === numero && page.type !== 'salle') // la page d'entrée n'est pas une archive
+    .sort((a, b) => a.annee - b.annee);
 
 /** Pourcentage de mémoire du visiteur. */
 const pourcentage = () => majJauge(
@@ -151,11 +153,12 @@ function verifierPages(pages) {
 
     const estFin = typeof page.fin === 'number';
     if (estFin && (page.fin < 0 || page.fin > 100)) problemes.push(`${nom} : "fin" doit être un seuil de 0 à 100`);
-    if (!estFin && !salleNumero(page.salle)) problemes.push(`${nom} : "salle" doit être un nombre de 1 à 7`);
+    const sansSalle = page.type === 'accueil' || page.type === 'cachee'; // pages hors salle
+    if (!estFin && !sansSalle && !salleNumero(page.salle)) problemes.push(`${nom} : "salle" doit être un nombre de 1 à 7`);
     if (!estFin && !Number.isInteger(page.annee)) problemes.push(`${nom} : "annee" doit être un nombre entier`);
     if (typeof page.texte !== 'string') problemes.push(`${nom} : "texte" manquant`);
-    if (page.statut && !['verifie', 'annonce'].includes(page.statut)) {
-      problemes.push(`${nom} : "statut" doit valoir "verifie" ou "annonce"`);
+    if (page.statut && !['verifie', 'annonce', 'a-verifier'].includes(page.statut)) {
+      problemes.push(`${nom} : "statut" doit valoir "verifie", "annonce" ou "a-verifier"`);
     }
     if (page.image && (!page.image.src || typeof page.image.alt !== 'string')) {
       problemes.push(`${nom} : "image" doit avoir "src" et "alt" (texte alternatif)`);
@@ -323,18 +326,31 @@ function portailsDe(numero) {
   ];
 }
 
-/** Emplacement du Cyber Escape : la porte verrouillée de la salle IT. */
+/** Le Cyber Escape est-il gagné ? (clé « musee-escape » écrite par escape/escape.js) */
+function escapeResolu() {
+  try {
+    const donnees = JSON.parse(window.sessionStorage.getItem('musee-escape') ?? '{}');
+    return Array.isArray(donnees.resolues) && [1, 2, 3].every((n) => donnees.resolues.includes(n));
+  } catch {
+    return false; // stockage indisponible : la porte reste fermée
+  }
+}
+
+/** Emplacement du Cyber Escape : la porte de la salle IT (fermée, puis ouverte). */
 function creerPorteVerrouillee() {
-  const bloc = creer('section', 'porte panneau biseau');
+  const ouverte = escapeResolu();
+  const bloc = creer('section', `porte panneau biseau${ouverte ? ' porte-ouverte' : ''}`);
   bloc.setAttribute('aria-labelledby', 'titre-porte');
-  const titre = creer('h2', '', 'Porte verrouillée');
+  const titre = creer('h2', '', ouverte ? 'Porte ouverte' : 'Porte verrouillée');
   titre.id = 'titre-porte';
-  const lien = creer('a', 'bouton biseau', 'Tenter d\'ouvrir la porte');
+  const lien = creer('a', 'bouton biseau', ouverte ? 'Revoir le Cyber Escape' : 'Tenter d\'ouvrir la porte');
   lien.href = ADRESSE_ESCAPE;
   bloc.append(
-    creerDecoratif('span', 'porte-icone', '⌧'),
+    creerDecoratif('span', 'porte-icone', ouverte ? '✓' : '⌧'),
     titre,
-    creer('p', '', 'Au fond de la salle, une porte blindée protège la salle des serveurs. Son code s\'est effacé avec tes souvenirs. Cyber Escape : trouve comment l\'ouvrir.'),
+    creer('p', '', ouverte
+      ? 'La porte blindée est ouverte : tu as résolu les 3 énigmes et restauré 3 souvenirs de la salle IT. Bravo !'
+      : 'Au fond de la salle, une porte blindée protège la salle des serveurs. Son code s\'est effacé avec tes souvenirs. Cyber Escape : trouve comment l\'ouvrir.'),
     lien,
   );
   return bloc;
@@ -391,7 +407,7 @@ function vuePage(id) {
   if (typeof page.fin === 'number') return vueFin(page);
 
   const vue = nouvelleVue('vue-page', page.salle);
-  const nomSalle = nomDeSalle(page.salle);
+  const nomSalle = salleNumero(page.salle) ? nomDeSalle(page.salle) : (page.titre ?? 'Hors salle'); // accueil, page cachée
   const futur = estFutur(page.annee);
   // Une page du futur est corrompue à sa première ouverture, puis se restaure.
   const corrompue = futur && !etat.visitees.has(page.id);
@@ -482,7 +498,11 @@ function creerParcours() {
     const element = creer('li');
     if (page) {
       element.dataset.salle = String(page.salle);
-      element.append(creer('span', 'date', String(page.annee)), separateur(), nomDeSalle(page.salle));
+      element.append(
+        creer('span', 'date', String(page.annee)),
+        separateur(),
+        salleNumero(page.salle) ? nomDeSalle(page.salle) : (page.titre ?? page.id), // accueil, page cachée
+      );
     } else element.textContent = id;
     if (index === etat.parcours.length - 1) element.setAttribute('aria-current', 'step');
     liste.append(element);

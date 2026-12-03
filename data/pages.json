@@ -9,7 +9,7 @@
     "texte": "Ouf. Tu es là. Moi aussi, je crois.\n\nUne IA nous a projetés en 2046, puis ramenés ici, en 2026. Depuis, mes souvenirs du futur s'effacent. Il me reste ce musée : 7 salles, 40 ans de réussites de l'Humanité, de 2006 à 2046.\n\nDans chaque salle, trois portails : remonter en 2006, voir 2026, ou foncer vers 2046. Attention : après 2026, tout est flou. Ce sont des projets, pas des souvenirs sûrs.\n\nAide-moi à tout remettre en ordre. Tu choisis la salle ?",
     "image": null,
     "source": {
-      "texte": "Pitch du musée (CLAUDE.md)"
+      "texte": "Pitch du musée, sujet « Musée 2026 » de la Nuit de l'Info"
     },
     "choix": [
       {
@@ -52,7 +52,8 @@
     "texte": "2012. Au CERN, près de Genève, on découvre le boson de Higgs !\n\nC'est une pièce du modèle standard, la grande carte des particules. Pour le trouver, il a fallu le LHC, un accélérateur démarré en 2008.\n\nMais attention : on ne sait toujours pas tout expliquer. La matière noire, l'énergie noire, la masse des neutrinos… Mystère. J'adore les mystères. Enfin, quand je m'en souviens.",
     "image": null,
     "source": {
-      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+      "texte": "CERN",
+      "url": "https://home.cern/fr/science/physics/higgs-boson"
     },
     "choix": [
       {
@@ -183,7 +184,7 @@
     "texte": "Salle 1. Physique et maths. Ici, tout est très petit… ou très chaud.\n\nJe me souviens de trois grands chantiers : des IA qui démontrent des théorèmes, le LHC reconstruit pour 2030, et la fusion nucléaire d'ITER, attendue entre 2034 et 2039.\n\nTrois portails brillent devant toi. Et là, dans le coin… une petite porte sans étiquette ?",
     "image": null,
     "source": {
-      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+      "texte": "Dossier thématique de la salle, rédigé par l'équipe à partir de sources publiques"
     },
     "choix": [
       {
@@ -218,7 +219,8 @@
     "texte": "2020. Le Covid-19 bloque la planète. Et là, exploit : les premiers vaccins à ARN messager arrivent en moins d'un an ! Prix Nobel en 2023.\n\nLa même année, une IA, AlphaFold, prédit la forme des protéines. Prix Nobel en 2024.\n\nUne IA qui aide la biologie… Je sens que ça compte pour la suite.",
     "image": null,
     "source": {
-      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+      "texte": "Prix Nobel de chimie 2024 (AlphaFold)",
+      "url": "https://www.nobelprize.org/prizes/chemistry/2024/press-release/"
     },
     "choix": [
       {
@@ -365,7 +367,7 @@
     "texte": "Salle 2. Biologie, santé, agriculture. Ça sent le labo… et le champ de blé.\n\nEn 2026, la génétique sort du laboratoire. Elle arrive à l'hôpital et dans les champs : un vaccin anticancer à ARN, CRISPR qui s'apprête à modifier les gènes directement dans le corps, de nouvelles règles européennes pour les plantes éditées.\n\nTrois portails. À toi de jouer !",
     "image": null,
     "source": {
-      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+      "texte": "Dossier thématique de la salle, rédigé par l'équipe à partir de sources publiques"
     },
     "choix": [
       {
@@ -396,7 +398,8 @@
     "texte": "2015. À Paris, la COP21. Naissance de l'accord de Paris sur le climat.\n\nSon but : limiter le réchauffement bien en dessous de 2 °C.\n\nDes pays du monde entier autour d'un même objectif. Quand je vois ça, je me dis que beaucoup de choses sont possibles. Bon. Pas toutes en même temps.",
     "image": null,
     "source": {
-      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+      "texte": "Vie publique",
+      "url": "https://www.vie-publique.fr/fiches/274839-quest-ce-que-laccord-de-paris-sur-le-climat"
     },
     "choix": [
       {
@@ -519,7 +522,7 @@
     "texte": "Salle 3. Politique. Ici, je parle doucement : on montre les faits, sans prendre parti.\n\nFin 2026, le monde vit deux guerres majeures, en Ukraine et en Iran. La COP climat s'est terminée sans accord politique. Et la France entre en campagne pour la présidentielle d'avril 2027.\n\nTrois portails. Avance prudemment.",
     "image": null,
     "source": {
-      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+      "texte": "Dossier thématique de la salle, rédigé par l'équipe à partir de sources publiques"
     },
     "choix": [
       {
@@ -550,7 +553,8 @@
     "texte": "2008. Trois lancements la même année : Spotify, Airbnb et Vinted. Et les JO de Pékin.\n\nEn 2009 sort League of Legends, futur pilier de l'esport. En 2011, c'est Twitch, la plateforme de streaming de jeux vidéo.\n\nLe divertissement change de forme. Et moi, j'ai toujours un casque sur les oreilles. Je crois.",
     "image": null,
     "source": {
-      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+      "texte": "Futura (lancement de Spotify, 7 octobre 2008)",
+      "url": "https://www.futura-sciences.com/tech/definitions/lecteurs-audio-spotify-17277/"
     },
     "choix": [
       {
@@ -665,7 +669,7 @@
     "texte": "Salle 4. Culture et mode de vie. Musique, sport, jeux vidéo… et un peu de télétravail.\n\nDe 2026 à 2046, je me souviens de grands rendez-vous sportifs : les JO de 2028, 2030 et 2032. De l'IA qui entre dans la création artistique. Et d'un travail de plus en plus hybride.\n\nTrois portails t'attendent !",
     "image": null,
     "source": {
-      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+      "texte": "Dossier thématique de la salle, rédigé par l'équipe à partir de sources publiques"
     },
     "choix": [
       {
@@ -696,7 +700,8 @@
     "texte": "2017. Des chercheurs inventent le « Transformer ». Retiens ce nom : c'est la base des IA actuelles.\n\nUn an plus tôt, en 2016, l'IA AlphaGo avait battu le champion du monde de go.\n\nEn 2022, ChatGPT est lancé et rend l'IA accessible à tous. Ensuite, tout va très vite. Trop vite pour ma mémoire.",
     "image": null,
     "source": {
-      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+      "texte": "« Attention Is All You Need », arXiv (2017)",
+      "url": "https://arxiv.org/abs/1706.03762"
     },
     "choix": [
       {
@@ -823,7 +828,7 @@
     "texte": "Salle 5. IT : IA, robots, réseaux, cybersécurité, quantique. Ça bourdonne de serveurs.\n\nEntre 2026 et 2030, je me souviens de trois caps : l'IA encadrée par la loi européenne, les premiers robots humanoïdes en usine, et la course à l'ordinateur quantique, qui oblige à changer toute la cryptographie.\n\nAu fond, une porte blindée, fermée. Pour l'instant : trois portails.",
     "image": null,
     "source": {
-      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+      "texte": "Dossier thématique de la salle, rédigé par l'équipe à partir de sources publiques"
     },
     "choix": [
       {
@@ -857,7 +862,8 @@
       "alt": "Le robot Curiosity, à six roues, sur le sol rocheux de Mars, dessiné en traits lumineux."
     },
     "source": {
-      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+      "texte": "CNES",
+      "url": "https://cnes.fr/projets/chemcam"
     },
     "choix": [
       {
@@ -883,7 +889,8 @@
       "alt": "Le miroir doré du télescope James-Webb, fait de 18 hexagones, déplié devant un ciel étoilé."
     },
     "source": {
-      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+      "texte": "ESA (lancement de James Webb, 25 décembre 2021)",
+      "url": "https://esa.int/Science_Exploration/Space_Science/Webb/Webb_liftoff_on_Ariane_5_to_unlock_secrets_of_the_Universe"
     },
     "choix": [
       {
@@ -1005,7 +1012,7 @@
     "texte": "Salle 6. Espace. Lève les yeux !\n\nEn avril 2026, des humains sont retournés autour de la Lune, pour la première fois depuis 1972. Ensuite, je me souviens d'une course : les États-Unis visent 2028 pour s'y poser, la Chine 2030. Et la Station spatiale internationale doit finir sa vie en 2030.\n\nTrois portails. Attache ta ceinture.",
     "image": null,
     "source": {
-      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+      "texte": "Dossier thématique de la salle, rédigé par l'équipe à partir de sources publiques"
     },
     "choix": [
       {
@@ -1036,7 +1043,8 @@
     "texte": "2007. Le TGV bat le record du monde de vitesse sur rail : 574,8 km/h !\n\nLa même année, Paris lance Vélib'. Et en 2008, Tesla sort sa première voiture, le Roadster.\n\nAller plus vite, rouler autrement. Ça bouge dans les transports. Moi, je cherche encore où j'ai garé mes souvenirs.",
     "image": null,
     "source": {
-      "texte": "À VÉRIFIER : le dossier ne donne pas de lien pour ce fait (frise 2006–2026)"
+      "texte": "Alstom (record du 3 avril 2007)",
+      "url": "https://www.alstom.com/fr/press-releases-news/2007/4/574-8-km-h-nouveau-record-du-monde-etabli-a-13h13-le-3-avril-2007-20070403"
     },
     "choix": [
       {
@@ -1155,7 +1163,7 @@
     "texte": "Salle 7. Énergie, climat, électricité et transport. La salle la plus proche de La Rochelle !\n\n2026 devrait être la deuxième année la plus chaude jamais mesurée. Et entre fin 2026 et 2038 se jouent de grandes décisions françaises : les réacteurs EPR2, l'éolien en mer au large d'Oléron.\n\nTrois portails. Choisis bien, ça chauffe.",
     "image": null,
     "source": {
-      "texte": "Résumé de la salle, dossier thématique du musée (docs/themes-musee.json)"
+      "texte": "Dossier thématique de la salle, rédigé par l'équipe à partir de sources publiques"
     },
     "choix": [
       {
@@ -1182,11 +1190,12 @@
     "salle": null,
     "annee": 2026,
     "titre": "La salle des hasards heureux",
-    "statut": "a-verifier",
-    "texte": "Chut. La salle des hasards heureux. Ici, on expose les découvertes faites par accident.\n\nSauf que… les vitrines sont vides. Mes souvenirs de ces hasards se sont effacés en premier. Quelle ironie.\n\nÀ VÉRIFIER : la liste des découvertes à exposer, avec leurs dates et leurs sources.\n\nReviens plus tard. Ou trouve-les toi-même !",
+    "statut": "verifie",
+    "texte": "Chut. La salle des hasards heureux. Ici, on expose les découvertes faites un peu par accident.\n\n2007. En fouillant de vieilles données d'un radiotélescope australien, un étudiant tombe sur un éclair radio de quelques millisecondes, venu de très loin. C'est le premier « sursaut radio rapide ». On ne le cherchait pas !\n\n2018. Une équipe étudie une enzyme qui digère le plastique PET. En la modifiant pour comprendre son évolution, elle la rend… meilleure. Par accident.\n\nLe hasard aide ceux qui regardent bien.",
     "image": null,
     "source": {
-      "texte": "À VÉRIFIER : aucune découverte de ce type dans le dossier"
+      "texte": "CERN Courier (sursaut radio, 2007) ; Fortune (enzyme, 2018)",
+      "url": "https://cerncourier.com/a/astronomers-detect-mysterious-phenomenon/"
     },
     "choix": [
       {

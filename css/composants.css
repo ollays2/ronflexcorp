@@ -366,6 +366,10 @@ a.menu-element:focus-visible .menu-repere {
   color: var(--annonce);
   border-style: dashed;
 }
+.badge-a-verifier {
+  color: var(--texte-doux, currentColor);
+  border-style: dotted;
+}
 
 .fiche-texte {
   max-width: 68ch;
@@ -509,6 +513,9 @@ a.menu-element:focus-visible .menu-repere {
   grid-template-columns: auto 1fr;
   gap: var(--e1) var(--e3);
   align-items: start;
+}
+.porte-ouverte .porte-icone {
+  color: var(--succes);
 }
 .porte-icone {
   grid-row: span 3;

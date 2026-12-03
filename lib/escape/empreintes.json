@@ -3,14 +3,16 @@
   "normalisation": "minuscules, sans accents, sans espaces ni ponctuation",
   "enigmes": {
     "1": [
-      "842a642e4d29ae51503e6d3e90f4d74415f4f634485556f5ed25cb8e879e22df"
+      "cceabc3a6732a9967c9f04a0b62b81ae79f8a3b95550dcd6d23fa99d5f71eafc"
     ],
     "2": [
-      "4661c1877de47f53ea5e75e674610488e5c0e50a46011adf760766424461259b",
-      "3fb8b3870b1b792f466912cb83f06ce0e3cf10dee216e254e7f086c21821b596"
+      "dc081f462caf4ead3ff9b71803ab72be5efdbc4f36e5e7f33620ec98b24c1338",
+      "50e341a2bdaccc5676c1753c26230e7c8af0daf46fce847870d37cb598714eed"
     ],
     "3": [
-      "b117ce9903c23d58384a9b3f573efa9550f819aedb87e623b1dab260d4690db1"
+      "6f5e3aafe5d51155e21c4198ef70c6cbd35dddd5d76e554fcd78e291b7ef9813",
+      "a217bd9b6ea4e6fa225679d30830268b3fc097d8f193b7ed2cef35a7c2e0b693",
+      "ed3eacf31488a3c975d0a3439ded69115d7cbca95125ab81eb4bfec05e2e76a6"
     ]
   }
 }
