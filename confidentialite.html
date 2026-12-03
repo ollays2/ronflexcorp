@@ -50,9 +50,15 @@
         <p>Pour t'envoyer chaque page, le serveur de notre hébergeur, Vercel, reçoit ta demande : ton adresse IP, le nom de ton navigateur (User-Agent), l'adresse de la page demandée et l'heure. C'est le cas de tout site web. Vercel s'en sert pour faire fonctionner et protéger le service.</p>
         <p>Nous pouvons consulter les journaux des fonctions du site pendant 1 heure (offre gratuite « Hobby » de Vercel). <span class="a-confirmer">À CONFIRMER : offre utilisée par le projet</span> Vercel garde aussi ses propres données selon sa <a href="https://vercel.com/legal/privacy-policy">politique de confidentialité</a>. Notre code n'écrit jamais ton adresse IP ni ton navigateur dans ces journaux.</p>
 
-        <h3>2. La mesure d'audience <span class="a-confirmer">À CONFIRMER</span></h3>
-        <p>Pour savoir quelles salles intéressent les visiteurs, le site compte les pages vues avec un outil fait maison : le script <code>js/audience.js</code> signale la page vue au serveur (<code>api/hit.js</code>), qui ajoute 1 à un compteur. Il n'utilise aucun cookie et ne crée aucun identifiant : on ne sait pas qui a vu la page, ni si c'est la même personne d'une page à l'autre. Les compteurs sont gardés dans une base Redis d'Upstash, en Europe. Les résultats sont publics sur la page <a href="stats.html">Statistiques</a>.</p>
-        <p><span class="a-confirmer">À CONFIRMER d'après le code de l'étape 4 : liste exacte des informations envoyées, absence d'adresse IP conservée, durée de conservation des compteurs (25 mois au plus)</span></p>
+        <h3>2. La mesure d'audience</h3>
+        <p>Pour savoir quelles salles intéressent les visiteurs, le site compte les pages vues avec un outil fait maison. À chaque page vue, le script <code>js/audience.js</code> envoie à notre serveur (<code>api/hit.js</code>) <strong>une seule information : le nom de la page</strong> (par exemple <code>salle-3</code>). Le serveur ajoute 1 au compteur de cette page pour le mois en cours.</p>
+        <ul>
+          <li>Rien n'est lu ni écrit dans ton navigateur : ni cookie, ni stockage, ni « empreinte ». On ne sait pas qui a vu la page, ni si c'est la même personne d'une page à l'autre.</li>
+          <li>Le serveur ne lit ni ton adresse IP, ni le nom de ton navigateur, ni la page d'où tu viens. Il ne garde que des totaux par mois et par page.</li>
+          <li>Chaque compteur mensuel s'efface automatiquement 25 mois après le début de son mois.</li>
+          <li>Si ton navigateur envoie le signal « Global Privacy Control » ou « Do Not Track », rien n'est envoyé.</li>
+          <li>Les chiffres ne servent qu'à nous et sont publics : page <a href="stats.html">Statistiques</a>.</li>
+        </ul>
 
         <h3>3. La mémoire collective</h3>
         <p>Quand tu cliques sur « Restaurer ce souvenir pour tous » (ou que tu le fais depuis un terminal avec <code>curl</code>), le serveur ajoute 1 au compteur total et 1 au compteur de cette page. Seul l'identifiant de la page est enregistré (par exemple <code>espace-2041</code>) : ni adresse IP, ni date, ni identifiant de visiteur. Ces compteurs sont gardés dans la base Redis d'Upstash, en Europe, tant que le musée est en ligne.</p>
@@ -126,7 +132,7 @@
             </thead>
             <tbody>
               <tr><td>Journaux des fonctions chez Vercel</td><td>1 heure (offre Hobby) <span class="a-confirmer">À CONFIRMER</span></td></tr>
-              <tr><td>Compteurs d'audience</td><td><span class="a-confirmer">À CONFIRMER</span> (25 mois au plus)</td></tr>
+              <tr><td>Compteurs d'audience</td><td>25 mois après le début du mois compté, puis effacement automatique</td></tr>
               <tr><td>Compteurs de la mémoire collective</td><td>Tant que le musée est en ligne (ils ne concernent personne)</td></tr>
               <tr><td>Progression et thème (sessionStorage)</td><td>Jusqu'à la fermeture de l'onglet</td></tr>
               <tr><td>Réponses du Cyber Escape</td><td>Aucune conservation : vérifiées puis oubliées</td></tr>
@@ -158,7 +164,7 @@
         <ul>
           <li>le site ne dépose aucun cookie ;</li>
           <li>la progression et le thème, rangés dans ton navigateur, sont indispensables au jeu que tu as lancé ou au réglage que tu as choisi : la loi les dispense d'accord ;</li>
-          <li>la mesure d'audience est anonyme, sans cookie et sert seulement à compter les visites : elle remplit les conditions de la CNIL pour être dispensée d'accord <span class="a-confirmer">À CONFIRMER</span> ;</li>
+          <li>la mesure d'audience est anonyme, sans cookie et sert seulement à compter les visites : elle ne lit ni n'écrit rien dans ton navigateur (ce n'est donc pas un traceur), et elle respecte en plus les conditions de la CNIL pour les outils de mesure d'audience dispensés d'accord ;</li>
           <li>les boutons de partage sont de simples liens : rien n'est chargé ni déposé avant ton clic.</li>
         </ul>
         <p>Le seul accord demandé est celui d'Info ou intox, au moment où tu choisis d'envoyer un texte.</p>

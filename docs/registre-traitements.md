@@ -16,7 +16,7 @@ Registre tenu au titre de l'article 30 du RGPD. Dernière mise à jour : 3 déce
 | Journaux des fonctions | Messages d'erreur inattendus seulement (aucune donnée de visiteur écrite) | Non | `api/terminal.js`, `api/souvenirs.js` (`console.error`) |
 | Redis (Upstash) | Compteur total et compteur par identifiant de page (`musee:souvenirs:total`, `musee:souvenirs:pages`) | Non | `lib/souvenirs.js`, `POST /souvenir` dans `api/terminal.js`, `js/composants/jauge.js` |
 | Navigateur (sessionStorage) | `musee-progression` (pages vues), `musee-theme` (thème choisi) | Non (jamais envoyé, aucun identifiant) | `js/composants/progression.js`, `js/composants/theme.js` |
-| Redis (Upstash) | Compteurs d'audience | **À CONFIRMER** | `api/hit.js`, `js/audience.js`, `stats.html` (étape 4, pas encore sur `main`) |
+| Redis (Upstash) | Compteurs d'audience : nombre de vues par mois et par nom de vue (`musee:audience:AAAA-MM`, hash vue → nombre), expiration 25 mois | Non (aucun identifiant, aucune IP, aucun en-tête lu) | `js/audience.js`, `api/hit.js`, `lib/audience.js`, `api/stats.js`, `stats.html` |
 | Serveur (mémoire vive) | Réponse proposée au Cyber Escape et numéro d'énigme, vérifiés puis oubliés ; nombre d'essais de la dernière minute (sans identifiant) | Non (aucun identifiant ; ne rien saisir de personnel) | `api/escape/verifier.js`, `lib/escape/verifier.js` |
 | Navigateur (sessionStorage) | `musee-escape` (numéros des énigmes résolues) | Non (jamais envoyé, aucun identifiant) | `escape/escape.js` |
 | Serveur, puis API d'IA | Texte collé dans Info ou intox | Possible (selon le texte) | étape 9 |
@@ -27,18 +27,18 @@ Les compteurs de la mémoire collective et le sessionStorage ne sont pas des tra
 
 ---
 
-## Fiche 1 · Mesure d'audience — **À CONFIRMER (étape 4)**
+## Fiche 1 · Mesure d'audience
 
 | Rubrique | Contenu |
 | --- | --- |
 | Finalité | Compter les pages vues pour savoir quelles salles intéressent, et publier ces chiffres sur `stats.html`. Aucune autre utilisation. |
 | Base légale | Intérêt légitime (art. 6.1.f RGPD) à mesurer la fréquentation du site. Dispense de consentement au titre de l'art. 82 de la loi Informatique et Libertés si l'outil remplit les conditions de la CNIL (voir `docs/choix-conformite.md`). |
-| Catégories de données | Page vue, date agrégée **À CONFIRMER**. Pas de cookie, pas d'identifiant, pas d'adresse IP conservée **À CONFIRMER**. |
+| Catégories de données | Nom de la vue (liste fermée : `accueil`, `salle-3`, identifiant d'une page…) et mois de la vue, agrégés en compteurs. `api/hit.js` ne lit aucun en-tête : ni adresse IP, ni User-Agent, ni référent. `js/audience.js` ne lit ni n'écrit rien dans le navigateur (pas de cookie, pas de stockage, pas d'empreinte). Rien n'est envoyé si le navigateur émet Global Privacy Control ou Do Not Track. |
 | Personnes concernées | Visiteurs du site web. |
 | Destinataires | Équipe <NOM-EQUIPE> ; chiffres agrégés publics sur `stats.html`. |
 | Sous-traitants (lieu) | Vercel Inc. : exécution de `api/hit.js` à Paris (région `cdg1`). Upstash, Inc. : base Redis, région Europe **À CONFIRMER (région exacte)**. |
 | Transferts hors UE | Vercel : société américaine (Data Privacy Framework, clauses contractuelles types 2021/914 dans son DPA). Upstash : **À CONFIRMER**. |
-| Durée de conservation | **À CONFIRMER**, 25 mois au plus (condition CNIL). |
+| Durée de conservation | 25 mois après le début du mois compté : chaque clé mensuelle reçoit une expiration Redis (`EXPIREAT`, `lib/audience.js`), puis s'efface seule. |
 | Mesures de sécurité | HTTPS ; jeton Redis dans les variables d'environnement Vercel, jamais dans le code ; aucune donnée identifiante stockée ; données agrégées seulement. |
 
 ## Fiche 2 · Hébergement et journaux techniques

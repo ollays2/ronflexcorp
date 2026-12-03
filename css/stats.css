@@ -1,0 +1,42 @@
+/* stats.html : résumé et tableaux des statistiques d'audience (le reste vient de .document). */
+.stats-resume {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--e2);
+  margin: var(--e2) 0 0;
+}
+.stats-resume div {
+  padding: var(--e2);
+  background: var(--panneau-clair);
+  border-left: 4px solid var(--magenta);
+}
+.stats-resume dt {
+  font-size: 0.875rem;
+  color: var(--texte-doux);
+}
+.stats-resume dd {
+  margin: var(--e1) 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.stats-tableau {
+  overflow-x: auto;
+}
+.stats-tableau table {
+  width: 100%;
+  max-width: 640px;
+  border-collapse: collapse;
+}
+.stats-tableau th,
+.stats-tableau td {
+  padding: var(--e1) var(--e2);
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--texte-doux) 35%, transparent);
+}
+.stats-tableau td {
+  text-align: right;
+  white-space: nowrap;
+}
+.stats-tableau thead th:last-child {
+  text-align: right;
+}
