@@ -1,6 +1,6 @@
 {
   "projet": "Musée du progrès 2006–2046",
-  "version": "2026-12-03b",
+  "version": "2026-12-04",
   "source": "Doc « Musée du progrès 2006–2046 — Dossiers thématiques »",
   "conventions": {
     "periodes": {
@@ -13,10 +13,12 @@
       "en_cours": "Déjà commencé",
       "incertain": "Attendu, en discussion ou en révision",
       "scenario": "Hypothèse, pas de date officielle",
-      "question_ouverte": "Personne ne sait encore"
+      "question_ouverte": "Personne ne sait encore",
+      "prevision": "Prévision la plus probable, tirée d'une projection publiée ou d'un calendrier qui peut glisser : le champ « base » dit sur quoi elle repose"
     },
     "a_verifier": "true = information non confirmée ou susceptible d'avoir changé : à relire avant affichage",
-    "voir_salle": "Lien naturel vers une autre salle (utile pour les choix du livre-jeu)"
+    "voir_salle": "Lien naturel vers une autre salle (utile pour les choix du livre-jeu)",
+    "base": "Pour les jalons ajoutés le 2026-12-04 : sur quoi repose la date (calendrier officiel, projection, extrapolation)"
   },
   "salles": [
     {
@@ -181,16 +183,34 @@
           "type": "en_cours"
         },
         {
-          "date": "Juin 2030",
-          "jalon": "Démarrage du LHC à haute luminosité",
-          "statut": "Prévu par le CERN",
-          "type": "prevu"
+          "date": "2026–2046",
+          "jalon": "Vérification ou réfutation des preuves annoncées par IA (Navier-Stokes, Riemann)",
+          "statut": "Question ouverte",
+          "type": "question_ouverte"
         },
         {
           "date": "Vers 2028",
           "jalon": "Décision européenne sur le futur collisionneur circulaire (FCC, environ 91 km)",
           "statut": "Attendu",
           "type": "incertain"
+        },
+        {
+          "date": "Juin 2030",
+          "jalon": "Démarrage du LHC à haute luminosité",
+          "statut": "Prévu par le CERN",
+          "type": "prevu"
+        },
+        {
+          "date": "Vers 2031",
+          "jalon": "Début des mesures avec faisceau de l'expérience DUNE : des neutrinos envoyés sur 1 300 km, de Chicago au Dakota du Sud",
+          "statut": "Prévu",
+          "type": "prevu",
+          "source": {
+            "titre": "IN2P3 (présentation DUNE)",
+            "url": "https://indico.in2p3.fr/event/35255/contributions/161424/contribution.pdf"
+          },
+          "base": "Calendrier de la collaboration : mesures sans faisceau dès 2029, faisceau vers 2031.",
+          "ajout": "2026-12-04"
         },
         {
           "date": "2034",
@@ -205,6 +225,18 @@
           "type": "prevu"
         },
         {
+          "date": "Vers 2038",
+          "jalon": "Premières observations de l'Einstein Telescope, détecteur européen d'ondes gravitationnelles 10 fois plus sensible que Virgo",
+          "statut": "Prévision",
+          "type": "prevision",
+          "source": {
+            "titre": "Physics World",
+            "url": "https://physicsworld.com/?p=123364"
+          },
+          "base": "Objectif officiel : 2035. Site choisi en 2027 et projet pas encore entièrement financé : la fin des années 2030 est plus probable.",
+          "ajout": "2026-12-04"
+        },
+        {
           "date": "2039",
           "jalon": "ITER fonctionne au deutérium-tritium",
           "statut": "Prévu",
@@ -217,10 +249,40 @@
           "type": "scenario"
         },
         {
-          "date": "2026–2046",
-          "jalon": "Vérification ou réfutation des preuves annoncées par IA (Navier-Stokes, Riemann)",
-          "statut": "Question ouverte",
-          "type": "question_ouverte"
+          "date": "Vers 2041",
+          "jalon": "Fin du LHC à haute luminosité, après une dizaine d'années de collisions",
+          "statut": "Prévu",
+          "type": "prevu",
+          "source": {
+            "titre": "CERN",
+            "url": "https://home.cern/science/cern/fcc-study-media-kit"
+          },
+          "base": "Le CERN prévoit que le LHC achève sa mission vers 2040.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2043",
+          "jalon": "Chantiers des premiers réacteurs de démonstration à fusion (DEMO) en Europe et en Asie, pour produire de l'électricité vers 2050",
+          "statut": "Prévision",
+          "type": "prevision",
+          "source": {
+            "titre": "AIEA",
+            "url": "https://iaea.org/bulletin/demonstration-fusion-plants"
+          },
+          "base": "Consensus des scientifiques : un réacteur DEMO qui produit de l'électricité d'ici 2050 ; constructions prévues dès 2035–2037 en Asie.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2045",
+          "jalon": "Démarrage du Futur collisionneur circulaire (FCC-ee, 91 km) au CERN, s'il est approuvé",
+          "statut": "Prévu sous condition",
+          "type": "prevu",
+          "source": {
+            "titre": "CERN",
+            "url": "https://home.cern/science/cern/fcc-study-media-kit"
+          },
+          "base": "Calendrier CERN : décision vers 2027–2028, construction dans les années 2030, exploitation au milieu des années 2040.",
+          "ajout": "2026-12-04"
         }
       ],
       "idees_scenographie": [
@@ -428,6 +490,102 @@
           "jalon": "Vaccins ARN pour d'autres cancers, édition génétique de maladies plus fréquentes (cholestérol, cœur)",
           "statut": "Scénario",
           "type": "scenario"
+        },
+        {
+          "date": "Vers 2031",
+          "jalon": "Résultats attendus des vaccins ARN personnalisés contre d'autres cancers (poumon, rein, vessie)",
+          "statut": "Prévision",
+          "type": "prevision",
+          "source": {
+            "titre": "AACR",
+            "url": "https://www.aacr.org/blog/2026/10/26/from-promise-to-proof-personalized-melanoma-mrna-vaccine-delivers-phase-iii-success/"
+          },
+          "base": "Après le succès contre le mélanome en 2026, le même vaccin est déjà testé dans ces cancers.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2033",
+          "jalon": "Premier traitement en une seule perfusion contre l'excès de cholestérol, par édition de base du gène PCSK9",
+          "statut": "Prévision",
+          "type": "prevision",
+          "source": {
+            "titre": "Eli Lilly",
+            "url": "https://investor.lilly.com/node/54341"
+          },
+          "base": "VERVE-102 a baissé le « mauvais » cholestérol jusqu'à 62 % en 2026 ; la phase 2 commence fin 2026, une autorisation au début des années 2030 est le scénario le plus probable.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "2035",
+          "jalon": "L'antibiorésistance tue directement plus d'un million de personnes par an dans le monde",
+          "statut": "Projection",
+          "type": "prevision",
+          "source": {
+            "titre": "CIDRAP (étude du Lancet)",
+            "url": "https://www.cidrap.umn.edu/antimicrobial-stewardship/study-forecasts-more-39-million-deaths-antimicrobial-resistance-2050"
+          },
+          "base": "Projection GRAM/Lancet 2024 : plus d'un million de morts par an de 2025 à 2050, sans nouvelles mesures.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2037",
+          "jalon": "Les décès d'enfants liés aux bactéries résistantes baissent, ceux des plus de 70 ans augmentent fortement",
+          "statut": "Projection",
+          "type": "prevision",
+          "source": {
+            "titre": "EurekAlert (étude du Lancet)",
+            "url": "https://www.eurekalert.org/news-releases/1057804"
+          },
+          "base": "Même étude : décès des moins de 5 ans divisés par 2 d'ici 2050, hausse surtout chez les 70 ans et plus.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2039",
+          "jalon": "Les thérapies CRISPR « in vivo » passent des maladies rares aux maladies fréquentes (cœur, cholestérol)",
+          "statut": "Scénario",
+          "type": "scenario",
+          "source": {
+            "titre": "Singularity Hub",
+            "url": "https://singularityhub.com/2026/11/24/fda-set-to-approve-first-crispr-therapy-that-edits-genes-inside-the-body/"
+          },
+          "base": "Extrapolation : première thérapie in vivo approuvée fin 2026, essais en cours sur des maladies courantes.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2041",
+          "jalon": "Le nombre de personnes atteintes de démence (dont Alzheimer) continue de grimper vers 153 millions en 2050",
+          "statut": "Projection",
+          "type": "prevision",
+          "source": {
+            "titre": "IHME (Lancet Public Health)",
+            "url": "https://healthdata.org/news-events/newsroom/news-releases/lancet-public-health-global-dementia-cases-set-triple-2050"
+          },
+          "base": "57 millions en 2019, 153 millions projetés en 2050, surtout à cause du vieillissement.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2044",
+          "jalon": "Étés plus secs en France : moins de pluie l'été, plus de jours au-dessus de 35 °C, l'agriculture doit s'adapter",
+          "statut": "Projection",
+          "type": "prevision",
+          "source": {
+            "titre": "Ministère de la Transition écologique (Chiffres clés du climat)",
+            "url": "https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-du-climat/fr/5-consequences-pour-la-france"
+          },
+          "base": "Trajectoire officielle TRACC : −8 % de pluie estivale et +3,1 jours caniculaires en 2050.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2046",
+          "jalon": "Près de 2 millions de morts par an dues à l'antibiorésistance, si rien ne change",
+          "statut": "Projection",
+          "type": "prevision",
+          "source": {
+            "titre": "CIDRAP (étude du Lancet)",
+            "url": "https://www.cidrap.umn.edu/antimicrobial-stewardship/study-forecasts-more-39-million-deaths-antimicrobial-resistance-2050"
+          },
+          "base": "1,91 million projetés en 2050, +70 % par rapport à 2021.",
+          "ajout": "2026-12-04"
         },
         {
           "date": "2050",
@@ -639,6 +797,12 @@
       ],
       "jalons_2026_2046": [
         {
+          "date": "2026–2046",
+          "jalon": "Fin des guerres en Ukraine et au Moyen-Orient, évolution de l'UE, place de la Chine",
+          "statut": "Questions ouvertes",
+          "type": "question_ouverte"
+        },
+        {
           "date": "18 avril et 2 mai 2027",
           "jalon": "Élection présidentielle française",
           "statut": "Dates officielles",
@@ -651,16 +815,16 @@
           "type": "prevu"
         },
         {
-          "date": "Novembre 2028",
-          "jalon": "Élection présidentielle américaine",
-          "statut": "Prévu",
-          "type": "prevu"
-        },
-        {
           "date": "2028",
           "jalon": "Adhésion possible du Monténégro, 28e membre de l'UE",
           "statut": "Objectif",
           "type": "objectif"
+        },
+        {
+          "date": "Novembre 2028",
+          "jalon": "Élection présidentielle américaine",
+          "statut": "Prévu",
+          "type": "prevu"
         },
         {
           "date": "Juin 2029",
@@ -681,16 +845,52 @@
           "type": "prevu"
         },
         {
+          "date": "Juin 2034",
+          "jalon": "Élections européennes (tous les 5 ans) ; élections de mi-mandat aux États-Unis en novembre",
+          "statut": "Calendrier théorique",
+          "type": "prevu",
+          "source": null,
+          "base": "Rythme fixé par les traités européens et la Constitution américaine.",
+          "ajout": "2026-12-04"
+        },
+        {
           "date": "2035",
           "jalon": "Objectif des pays de l'OTAN : 5 % du PIB consacré à la défense",
           "statut": "Engagement de 2025",
           "type": "objectif"
         },
         {
-          "date": "2026–2046",
-          "jalon": "Fin des guerres en Ukraine et au Moyen-Orient, évolution de l'UE, place de la Chine",
-          "statut": "Questions ouvertes",
-          "type": "question_ouverte"
+          "date": "2040",
+          "jalon": "En France, 49 personnes de 65 ans ou plus pour 100 personnes de 20 à 64 ans (40 en 2026)",
+          "statut": "Projection",
+          "type": "prevision",
+          "source": {
+            "titre": "Insee",
+            "url": "https://www.insee.fr/fr/statistiques/9004289"
+          },
+          "base": "Scénario central des projections de population 2026 de l'Insee.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Années 2040",
+          "jalon": "La population commence à baisser dans presque toutes les régions françaises",
+          "statut": "Projection",
+          "type": "prevision",
+          "source": {
+            "titre": "Insee",
+            "url": "https://insee.fr/fr/statistiques/9148164"
+          },
+          "base": "Projections régionales de l'Insee publiées en novembre 2026.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "2044",
+          "jalon": "Élections européennes et présidentielle américaine la même année",
+          "statut": "Calendrier théorique",
+          "type": "prevu",
+          "source": null,
+          "base": "Rythme de 5 ans (UE) et de 4 ans (États-Unis).",
+          "ajout": "2026-12-04"
         }
       ],
       "idees_scenographie": [
@@ -854,20 +1054,32 @@
       ],
       "jalons_2026_2046": [
         {
+          "date": "2026–2046",
+          "jalon": "Semaine de 4 jours généralisée ou non, place du télétravail",
+          "statut": "Question ouverte",
+          "type": "question_ouverte"
+        },
+        {
           "date": "Juillet 2028",
           "jalon": "JO d'été de Los Angeles",
           "statut": "Prévu",
           "type": "prevu"
         },
         {
-          "date": "Février 2030",
-          "jalon": "JO d'hiver dans les Alpes françaises",
+          "date": "2030",
+          "jalon": "Coupe du monde de football (Maroc, Espagne, Portugal), centenaire de la compétition",
           "statut": "Prévu",
           "type": "prevu"
         },
         {
-          "date": "2030",
-          "jalon": "Coupe du monde de football (Maroc, Espagne, Portugal), centenaire de la compétition",
+          "date": "Années 2030",
+          "jalon": "Films, séries et jeux vidéo produits en grande partie avec l'IA ; règles sur les droits d'auteur",
+          "statut": "Scénario",
+          "type": "scenario"
+        },
+        {
+          "date": "Février 2030",
+          "jalon": "JO d'hiver dans les Alpes françaises",
           "statut": "Prévu",
           "type": "prevu"
         },
@@ -884,22 +1096,82 @@
           "type": "prevu"
         },
         {
+          "date": "2035",
+          "jalon": "Coupe du monde féminine de football au Royaume-Uni (Angleterre, Écosse, pays de Galles, Irlande du Nord)",
+          "statut": "Attribuée",
+          "type": "prevu",
+          "source": {
+            "titre": "FIFA",
+            "url": "https://inside.fifa.com/fr/news/coupe-monde-feminine-2035-angleterre-ecosse-pays-galles-irlande-nord"
+          },
+          "base": "Pays désignés par la FIFA le 23 novembre 2026.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "2036",
+          "jalon": "Jeux olympiques d'été : hôte élu mi-2029 parmi 7 pays intéressés (dont l'Inde, le Qatar, la Turquie et l'Allemagne)",
+          "statut": "Prévu",
+          "type": "prevu",
+          "source": {
+            "titre": "Sports Orange / CIO",
+            "url": "https://sports.orange.fr/plus-de-sport/article/jeux-d-ete-2036-l-inde-le-qatar-et-la-turquie-parmi-les-candidats-exclu-CNT000002smFNr.html"
+          },
+          "base": "Calendrier du CIO publié en octobre 2026.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "2038",
+          "jalon": "Coupe du monde masculine de football (pays pas encore désigné)",
+          "statut": "Calendrier théorique",
+          "type": "prevu",
+          "source": null,
+          "base": "Rythme de 4 ans de la FIFA.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "2040",
+          "jalon": "Jeux olympiques d'été ; Munich est candidate pour 2036, 2040 ou 2044",
+          "statut": "Prévision",
+          "type": "prevision",
+          "source": {
+            "titre": "Sud Radio (AFP)",
+            "url": "https://www.sudradio.fr/sport-rugby/sport/lallemagne-choisit-munich-pour-defendre-ses-chances-dorganiser-les-jo-en-2036-2040-ou-2044"
+          },
+          "base": "Rythme de 4 ans du CIO ; hôte non désigné.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "2042",
+          "jalon": "Coupe du monde masculine de football (pays pas encore désigné)",
+          "statut": "Calendrier théorique",
+          "type": "prevu",
+          "source": null,
+          "base": "Rythme de 4 ans de la FIFA.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "2044",
+          "jalon": "Jeux olympiques d'été (hôte pas encore désigné)",
+          "statut": "Calendrier théorique",
+          "type": "prevu",
+          "source": null,
+          "base": "Rythme de 4 ans du CIO.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "2046",
+          "jalon": "Coupe du monde masculine de football (pays pas encore désigné)",
+          "statut": "Calendrier théorique",
+          "type": "prevu",
+          "source": null,
+          "base": "Rythme de 4 ans de la FIFA.",
+          "ajout": "2026-12-04"
+        },
+        {
           "date": "À définir",
           "jalon": "Premiers Jeux olympiques de l'esport, nouveau format",
           "statut": "En suspens",
           "type": "incertain"
-        },
-        {
-          "date": "Années 2030",
-          "jalon": "Films, séries et jeux vidéo produits en grande partie avec l'IA ; règles sur les droits d'auteur",
-          "statut": "Scénario",
-          "type": "scenario"
-        },
-        {
-          "date": "2026–2046",
-          "jalon": "Semaine de 4 jours généralisée ou non, place du télétravail",
-          "statut": "Question ouverte",
-          "type": "question_ouverte"
         }
       ],
       "idees_scenographie": [
@@ -1088,6 +1360,18 @@
       ],
       "jalons_2026_2046": [
         {
+          "date": "2026–2046",
+          "jalon": "Robots humanoïdes à la maison, IA générale, impact sur l'emploi",
+          "statut": "Questions ouvertes",
+          "type": "question_ouverte"
+        },
+        {
+          "date": "2 décembre 2027",
+          "jalon": "AI Act : règles pour les IA à haut risque",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
           "date": "2027",
           "jalon": "IBM : système quantique de plus de 1 000 qubits",
           "statut": "Prévu",
@@ -1097,12 +1381,6 @@
           "date": "2027",
           "jalon": "ANSSI : fin des qualifications de produits sans cryptographie post-quantique",
           "statut": "Annoncé",
-          "type": "prevu"
-        },
-        {
-          "date": "2 décembre 2027",
-          "jalon": "AI Act : règles pour les IA à haut risque",
-          "statut": "Prévu",
           "type": "prevu"
         },
         {
@@ -1118,22 +1396,10 @@
           "type": "objectif"
         },
         {
-          "date": "Vers 2030",
-          "jalon": "Premiers réseaux 6G ; fin du réseau téléphonique en cuivre en France",
-          "statut": "Prévu",
-          "type": "prevu"
-        },
-        {
           "date": "2030",
           "jalon": "Achats « quantum-safe » obligatoires recommandés par l'ANSSI",
           "statut": "Annoncé",
           "type": "prevu"
-        },
-        {
-          "date": "2033",
-          "jalon": "IBM Blue Jay, 2 000 qubits logiques",
-          "statut": "Objectif",
-          "type": "objectif"
         },
         {
           "date": "Années 2030",
@@ -1142,10 +1408,100 @@
           "type": "scenario"
         },
         {
-          "date": "2026–2046",
-          "jalon": "Robots humanoïdes à la maison, IA générale, impact sur l'emploi",
-          "statut": "Questions ouvertes",
-          "type": "question_ouverte"
+          "date": "Vers 2030",
+          "jalon": "Premiers réseaux 6G ; fin du réseau téléphonique en cuivre en France",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2031",
+          "jalon": "RSA et les autres chiffrements actuels deviennent « déconseillés » par le NIST, qui pousse vers la cryptographie post-quantique",
+          "statut": "Prévu",
+          "type": "prevu",
+          "source": {
+            "titre": "PostQuantum.com",
+            "url": "https://postquantum.com/security-pqc/nist-ir-8547-final/"
+          },
+          "base": "Rapport final NIST IR 8547 du 27 octobre 2026 : dépréciation après 2030.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "2033",
+          "jalon": "IBM Blue Jay, 2 000 qubits logiques",
+          "statut": "Objectif",
+          "type": "objectif"
+        },
+        {
+          "date": "2035",
+          "jalon": "Ces algorithmes sont interdits dans les normes du NIST",
+          "statut": "Prévu",
+          "type": "prevu",
+          "source": {
+            "titre": "PostQuantum.com",
+            "url": "https://postquantum.com/security-pqc/nist-ir-8547-final/"
+          },
+          "base": "NIST IR 8547 : interdiction après 2035.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "2036",
+          "jalon": "Des millions de robots humanoïdes livrés chaque année, surtout pour l'industrie",
+          "statut": "Prévision",
+          "type": "prevision",
+          "source": {
+            "titre": "24/7 Wall St. (Goldman Sachs)",
+            "url": "https://247wallst.com/investing/2026/09/14/goldman-sachs-just-supercharged-its-humanoid-robot-prediction-5x-to-6-5-million-by-2035/"
+          },
+          "base": "Goldman Sachs prévoit environ 6,5 millions de robots humanoïdes livrés en 2035.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "19 janvier 2038",
+          "jalon": "Bug de l'an 2038 : les vieux systèmes qui comptent le temps sur 32 bits reviennent en 1901",
+          "statut": "Certain",
+          "type": "prevu",
+          "source": {
+            "titre": "Techniques de l'ingénieur",
+            "url": "https://www.techniques-ingenieur.fr/actualite/articles/bug-de-l-an-2038-la-panne-annoncee-des-horloges-numeriques-156665/"
+          },
+          "base": "Limite mathématique du temps Unix sur 32 bits : 03 h 14 min 07 s UTC.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2040",
+          "jalon": "« Q-Day » probable : un ordinateur quantique capable de casser RSA-2048 en moins de 24 heures",
+          "statut": "Prévision",
+          "type": "prevision",
+          "source": {
+            "titre": "Global Risk Institute",
+            "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/"
+          },
+          "base": "Experts interrogés en 2025 : probable (51–70 %) dans les 15 ans.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2042",
+          "jalon": "Les robots humanoïdes se diffusent largement après une adoption lente jusqu'au milieu des années 2030",
+          "statut": "Prévision",
+          "type": "prevision",
+          "source": {
+            "titre": "Morgan Stanley",
+            "url": "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050"
+          },
+          "base": "Morgan Stanley : adoption qui accélère à la fin des années 2030 et dans les années 2040.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2046",
+          "jalon": "En route vers plus d'un milliard de robots humanoïdes en service en 2050",
+          "statut": "Scénario",
+          "type": "scenario",
+          "source": {
+            "titre": "Morgan Stanley",
+            "url": "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050"
+          },
+          "base": "Estimation la plus haute publiée ; d'autres banques sont plus prudentes.",
+          "ajout": "2026-12-04"
         }
       ],
       "idees_scenographie": [
@@ -1374,6 +1730,90 @@
           "jalon": "Premiers humains sur Mars",
           "statut": "Scénario lointain",
           "type": "scenario"
+        },
+        {
+          "date": "2033",
+          "jalon": "Objectif chinois annoncé en 2021 : premiers vols habités vers Mars",
+          "statut": "Objectif",
+          "type": "objectif",
+          "source": {
+            "titre": "Next",
+            "url": "https://next.ink/article/47550/les-fortes-ambitions-chine-pour-mars-aller-retour-fin-2030-missions-habitees-des-2033"
+          },
+          "base": "Annonce officielle ; les plans récents parlent plutôt d'une exploration habitée vers 2050.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "2034",
+          "jalon": "Le drone Dragonfly (NASA, avec le CNES) arrive sur Titan, la plus grande lune de Saturne",
+          "statut": "Prévu",
+          "type": "prevu",
+          "source": {
+            "titre": "CNES",
+            "url": "https://cnes.fr/projets/dragonfly"
+          },
+          "base": "Lancement prévu en juillet 2028.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2035",
+          "jalon": "Version de base de la station de recherche lunaire internationale de la Chine, au pôle Sud de la Lune",
+          "statut": "Objectif",
+          "type": "objectif",
+          "source": {
+            "titre": "People's Daily (Xinhua)",
+            "url": "https://en.people.cn/n3/2024/0905/c90000-20215634.html"
+          },
+          "base": "Plan chinois : base en 2035, modèle étendu vers 2050.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "2037",
+          "jalon": "Lancement de NewAthena, le plus grand télescope à rayons X de l'histoire (ESA)",
+          "statut": "Prévu",
+          "type": "prevu",
+          "source": {
+            "titre": "ESA",
+            "url": "https://www.cosmos.esa.int/web/athena/schedule"
+          },
+          "base": "Date de lancement envisagée par l'ESA : début 2037.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2042 (début des années 2040)",
+          "jalon": "Lancement d'une grande mission européenne vers Encelade, lune de Saturne, pour chercher des signes de vie",
+          "statut": "Prévu",
+          "type": "prevu",
+          "source": {
+            "titre": "ESA (comité d'experts Voyage 2050)",
+            "url": "https://europeanspaceflight.com/wp-content/uploads/2024/04/ESA_L4_Expert_Committee_report_Voyage_2050_Moons_of_the_Giant_Planets.pdf"
+          },
+          "base": "Lancement visé au début des années 2040 ; Encelade est la cible prioritaire.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2040",
+          "jalon": "La Chine agrandit sa base lunaire",
+          "statut": "Objectif",
+          "type": "objectif",
+          "source": {
+            "titre": "Malay Mail (AFP)",
+            "url": "https://www.malaymail.com/news/life/2026/03/27/project-921-china-challenges-us-space-supremacy-with-plans-for-lunar-base-and-mars-mission/213987"
+          },
+          "base": "Base au pôle Sud en 2035, agrandie d'ici 2040.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2045–2050",
+          "jalon": "Premiers équipages autour de Mars : scénario jugé le plus réaliste par les analystes",
+          "statut": "Scénario",
+          "type": "scenario",
+          "source": {
+            "titre": "The Space Review",
+            "url": "https://thespacereview.com/article/4978/1"
+          },
+          "base": "Les documents chinois visent une « exploration habitée de Mars vers 2050 ».",
+          "ajout": "2026-12-04"
         }
       ],
       "idees_scenographie": [
@@ -1629,10 +2069,40 @@
           "type": "objectif"
         },
         {
+          "date": "Années 2030–2040",
+          "jalon": "Réchauffement durable au-delà de +1,5 °C (moyenne sur 20 ans)",
+          "statut": "Scénario probable",
+          "type": "scenario"
+        },
+        {
+          "date": "Vers 2032 (début des années 2030)",
+          "jalon": "Le réchauffement mondial moyen atteint +1,5 °C (moyenne sur 20 ans)",
+          "statut": "Prévision",
+          "type": "prevision",
+          "source": {
+            "titre": "Ministère de la Transition écologique (synthèse du GIEC)",
+            "url": "https://www.ecologie.gouv.fr/actualites/publication-du-6e-rapport-synthese-du-giec"
+          },
+          "base": "GIEC : quel que soit le scénario, +1,5 °C atteint dès le début des années 2030.",
+          "ajout": "2026-12-04"
+        },
+        {
           "date": "2035",
           "jalon": "Fin (ou forte réduction) des ventes de voitures thermiques neuves en Europe",
           "statut": "Règle en révision",
           "type": "incertain"
+        },
+        {
+          "date": "2037",
+          "jalon": "Mise en service du parc éolien en mer Oléron 1 (1,2 GW), au large de la Charente-Maritime",
+          "statut": "Prévu",
+          "type": "prevu",
+          "source": {
+            "titre": "DREAL Nouvelle-Aquitaine",
+            "url": "https://www.dirm.sud-atlantique.developpement-durable.gouv.fr/IMG/pdf/point_no1_-_actualites_eolien_en_mer.pdf"
+          },
+          "base": "Date repoussée de 2032 à 2037.",
+          "ajout": "2026-12-04"
         },
         {
           "date": "2038",
@@ -1648,22 +2118,52 @@
           "voir_salle": "physique-maths"
         },
         {
-          "date": "Vers 2040",
-          "jalon": "Couche d'ozone revenue à son niveau de 1980 (hors pôles)",
-          "statut": "Prévision ONU",
-          "type": "prevu"
-        },
-        {
           "date": "2040",
           "jalon": "Objectif européen intermédiaire autour de −90 % d'émissions",
           "statut": "En discussion",
           "type": "incertain"
         },
         {
-          "date": "Années 2030–2040",
-          "jalon": "Réchauffement durable au-delà de +1,5 °C (moyenne sur 20 ans)",
-          "statut": "Scénario probable",
-          "type": "scenario"
+          "date": "Vers 2040",
+          "jalon": "Couche d'ozone revenue à son niveau de 1980 (hors pôles)",
+          "statut": "Prévision ONU",
+          "type": "prevu"
+        },
+        {
+          "date": "Vers 2042",
+          "jalon": "Mise en service des EPR2 de Gravelines (Nord)",
+          "statut": "Prévu",
+          "type": "prevu",
+          "source": {
+            "titre": "Next",
+            "url": "https://next.ink/brief_article/leurope-enquete-sur-le-financement-des-six-nouveaux-reacteurs-nucleaires-epr2/"
+          },
+          "base": "Six EPR2 mis en service entre 2038 et 2044, tous les 12 à 18 mois.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2044",
+          "jalon": "Dernier des six EPR2 en service, au Bugey (Ain)",
+          "statut": "Prévu",
+          "type": "prevu",
+          "source": {
+            "titre": "Next",
+            "url": "https://next.ink/brief_article/leurope-enquete-sur-le-financement-des-six-nouveaux-reacteurs-nucleaires-epr2/"
+          },
+          "base": "Même calendrier ; la construction au Bugey a été suspendue par la justice, ce qui peut la retarder.",
+          "ajout": "2026-12-04"
+        },
+        {
+          "date": "Vers 2046",
+          "jalon": "La France approche +2,7 °C de réchauffement (objectif de référence pour 2050) ; +2 °C pour le monde",
+          "statut": "Projection",
+          "type": "prevision",
+          "source": {
+            "titre": "Ministère de la Transition écologique (TRACC)",
+            "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/27012026_DP_TRACC.pdf"
+          },
+          "base": "Trajectoire officielle d'adaptation : +2 °C en 2030, +2,7 °C en 2050, +4 °C en 2100 pour la France.",
+          "ajout": "2026-12-04"
         },
         {
           "date": "2050",
