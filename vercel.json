@@ -1,5 +1,21 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "^/$",
+      "has": [
+        { "type": "header", "key": "user-agent", "value": ".*([Cc][Uu][Rr][Ll]|[Ww][Gg][Ee][Tt]|[Hh][Tt][Tt][Pp][Ii][Ee]).*" }
+      ],
+      "dest": "/api/terminal"
+    },
+    {
+      "src": "^/$",
+      "missing": [
+        { "type": "header", "key": "accept", "value": ".*[Tt][Ee][Xx][Tt]/[Hh][Tt][Mm][Ll].*" }
+      ],
+      "dest": "/api/terminal"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -12,5 +28,8 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/terminal.js": { "includeFiles": "data/**" }
+  }
 }

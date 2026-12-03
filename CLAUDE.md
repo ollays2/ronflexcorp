@@ -1,0 +1,27 @@
+# Musée du progrès 2006–2046 · référence du projet
+
+Nuit de l'Info 2026, sujet « Musée 2026 ». Site : https://ronflexcorp.vercel.app/ (chaque push sur `main` déploie sur Vercel).
+
+Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du futur s'effacent. Le musée raconte les réussites de l'Humanité de 2006 à 2046, en 7 salles, comme un « livre dont tu es le héros ».
+
+## Étapes
+
+- [x] Étape 1 : site statique de départ (`index.html`, `css/`, `js/app.js`), `data/pages.json` (3 pages d'exemple), `vercel.json`
+- [x] Étape 2 : version terminal (défi 2) : `curl -sL --max-time 10 https://ronflexcorp.vercel.app/` renvoie le musée en texte (`api/terminal.js`, `lib/pages.js`, `lib/terminal/`, `npm test`)
+- [ ] Étape 3 : routes terminal annoncées « bientôt » sur l'écran d'accueil : `/salles`, `/salle/{n}`, `/page/{id}`
+
+## Organisation
+
+- Données : `data/salles.json` et `data/pages.json` sont la seule source de contenu, lue par le navigateur (`js/app.js`) et par le serveur (`lib/pages.js`). Ne jamais recopier de contenu en dur.
+- Site : HTML, CSS et JavaScript vanilla, sans framework ni build.
+- Serveur : fonctions Node.js Vercel dans `api/` (ES modules, `"type": "module"`).
+- Routage : `routes` de `vercel.json` (avant les fichiers statiques). `scripts/routage-vercel.js` en reproduit les règles en local.
+- Commandes : `npm run dev` (site + terminal en local sur le port 3000), `npm test`.
+
+## Règles
+
+- Aucune ressource externe : pas de CDN, pas de Google Fonts, pas de traceur, pas de cookie. Les polices sont dans `fonts/`, et la CSP de `vercel.json` bloque le reste.
+- Accessibilité : contraste ≥ 4,5:1, tout au clavier, focus cyan de 3 px, aucun clignotement de plus de 3 fois par seconde, `prefers-reduced-motion` coupe les animations, texte alternatif sur les images, texte brouillé jamais lu par les lecteurs d'écran.
+- DA « Archives de 2046 » : fond `#0b0f1a`, panneaux `#121a2b`, texte `#e6edf7`. Cyan `#66d9e8` réservé à la sélection, au focus et aux portails ; magenta `#f06595` réservé à la jauge de mémoire. Grille de 8 px, coins en biseau. Polices : Orbitron, Atkinson Hyperlegible, JetBrains Mono.
+- Version terminal : jamais de balise HTML ni de « < », au plus 80 colonnes visibles, UTF-8, cadres ╔═╗, couleurs ANSI de la DA, écran fixe (sans animation).
+- Code lisible et commenté en français (3 personnes travaillent en parallèle : serveur, interface, contenu).

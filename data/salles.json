@@ -1,0 +1,9 @@
+[
+  { "numero": 1, "nom": "Physique et maths", "couleur": "#748ffc" },
+  { "numero": 2, "nom": "Biologie, santé, agriculture", "couleur": "#51cf66" },
+  { "numero": 3, "nom": "Politique", "couleur": "#ff6b6b" },
+  { "numero": 4, "nom": "Culture", "couleur": "#f783ac" },
+  { "numero": 5, "nom": "IT", "couleur": "#b197fc" },
+  { "numero": 6, "nom": "Espace", "couleur": "#4dabf7" },
+  { "numero": 7, "nom": "Énergie, climat, transport", "couleur": "#ffa94d" }
+]
