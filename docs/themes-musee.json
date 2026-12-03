@@ -1,6 +1,6 @@
 {
   "projet": "Musée du progrès 2006–2046",
-  "version": "2026-12-03",
+  "version": "2026-12-03b",
   "source": "Doc « Musée du progrès 2006–2046 — Dossiers thématiques »",
   "conventions": {
     "periodes": {
@@ -81,8 +81,26 @@
           "etape": "Première détection d'ondes gravitationnelles (annoncée en 2016)"
         },
         {
+          "annee": "2017",
+          "etape": "Première fusion d'étoiles à neutrons observée à la fois en ondes gravitationnelles (LIGO-Virgo, 17 août) et en lumière, par environ 70 observatoires",
+          "source": {
+            "titre": "CNRS / Observatoire de Paris",
+            "url": "https://observatoiredeparis.psl.eu/les-ondes-gravitationnelles-3702.html"
+          },
+          "ajout": "2026-12-03"
+        },
+        {
           "annee": "2019",
           "etape": "Première image d'un trou noir ; Google annonce la « suprématie quantique »"
+        },
+        {
+          "annee": "2020",
+          "etape": "Prix Nobel de physique pour les trous noirs : Roger Penrose (théorie), Reinhard Genzel et Andrea Ghez (le trou noir géant au centre de notre galaxie)",
+          "source": {
+            "titre": "Prix Nobel",
+            "url": "https://www.nobelprize.org/prizes/physics/2020/summary/"
+          },
+          "ajout": "2026-12-03"
         },
         {
           "annee": "2022",
@@ -259,6 +277,15 @@
           "etape": "Pandémie de grippe H1N1"
         },
         {
+          "annee": "2010",
+          "etape": "L'équipe de Craig Venter crée la première bactérie dont tout le génome a été fabriqué par synthèse chimique",
+          "source": {
+            "titre": "Slate",
+            "url": "https://www.slate.fr/story/21757/adn-genome-synthese-john-craig-venter"
+          },
+          "ajout": "2026-12-03"
+        },
+        {
           "annee": "2012",
           "etape": "Publication de CRISPR-Cas9 par Emmanuelle Charpentier et Jennifer Doudna (Nobel 2020)"
         },
@@ -285,6 +312,24 @@
         {
           "annee": "2023",
           "etape": "Premier traitement CRISPR approuvé (drépanocytose)"
+        },
+        {
+          "annee": "2024",
+          "etape": "Casgevy, premier traitement CRISPR, approuvé en Europe contre la drépanocytose (environ 2 millions d'euros par patient)",
+          "source": {
+            "titre": "Vidal",
+            "url": "https://www.vidal.fr/actualites/37347-editer-le-genome-pour-soigner-ou-en-sont-les-therapies-issues-de-crispr-et-ses-derives.html"
+          },
+          "ajout": "2026-12-03"
+        },
+        {
+          "annee": "2025",
+          "etape": "Un bébé atteint d'une maladie génétique rare reçoit un traitement d'édition de base conçu sur mesure pour lui",
+          "source": {
+            "titre": "Vidal",
+            "url": "https://www.vidal.fr/actualites/37347-editer-le-genome-pour-soigner-ou-en-sont-les-therapies-issues-de-crispr-et-ses-derives.html"
+          },
+          "ajout": "2026-12-03"
         },
         {
           "annee": "2026",
@@ -475,6 +520,15 @@
         {
           "annee": "2017",
           "etape": "Emmanuel Macron élu (réélu en 2022)"
+        },
+        {
+          "annee": "2019",
+          "etape": "Élections européennes : en France, la participation remonte à 50,12 % (42,43 % en 2014), une première hausse depuis longtemps",
+          "source": {
+            "titre": "Vie publique",
+            "url": "https://www.vie-publique.fr/en-bref/38778-elections-europeennes-2019-les-resultats-definitifs"
+          },
+          "ajout": "2026-12-03"
         },
         {
           "annee": "2020",
@@ -701,6 +755,15 @@
           "etape": "JO de Londres"
         },
         {
+          "annee": "2014",
+          "etape": "Netflix arrive en France le 15 septembre : début de l'ère des plateformes de séries en streaming",
+          "source": {
+            "titre": "Clubic",
+            "url": "https://www.clubic.com/video-streaming/netflix-svod/actualite-779406-netflix-an-lancement-france-service-chamboule-svod.html"
+          },
+          "ajout": "2026-12-03"
+        },
+        {
           "annee": "2017",
           "etape": "Fortnite ; TikTok se lance à l'international"
         },
@@ -907,6 +970,15 @@
         {
           "annee": "2013",
           "etape": "Révélations d'Edward Snowden sur la surveillance de masse"
+        },
+        {
+          "annee": "2014",
+          "etape": "Faille Heartbleed dans OpenSSL (7 avril) : une grande partie des serveurs web sécurisés laissaient lire des morceaux de leur mémoire",
+          "source": {
+            "titre": "ENISA",
+            "url": "https://www.enisa.europa.eu/node/10736"
+          },
+          "ajout": "2026-12-03"
         },
         {
           "annee": "2016",
@@ -1128,6 +1200,15 @@
         {
           "annee": "2008",
           "etape": "SpaceX atteint l'orbite pour la première fois (Falcon 1)"
+        },
+        {
+          "annee": "2011",
+          "etape": "Dernier vol de la navette spatiale américaine : Atlantis se pose le 21 juillet, fin d'un programme de 30 ans et 135 missions",
+          "source": {
+            "titre": "ESA",
+            "url": "https://www.esa.int/ESA_Multimedia/Images/2011/07/Last_Space_Shuttle_mission_launch"
+          },
+          "ajout": "2026-12-03"
         },
         {
           "annee": "2012",
@@ -1405,8 +1486,26 @@
           "etape": "Catastrophe nucléaire de Fukushima (Japon)"
         },
         {
+          "annee": "2013",
+          "etape": "Le GIEC juge « extrêmement probable » que l'activité humaine soit la cause principale du réchauffement depuis les années 1950",
+          "source": {
+            "titre": "GIEC",
+            "url": "https://archive.ipcc.ch/news_and_events/docs/ar5/press_release_ar5_wgi_fr.pdf"
+          },
+          "ajout": "2026-12-03"
+        },
+        {
           "annee": "2015",
           "etape": "Accord de Paris : limiter le réchauffement bien en dessous de 2 °C"
+        },
+        {
+          "annee": "2016",
+          "etape": "L'accord de Paris sur le climat entre en vigueur le 4 novembre, moins d'un an après son adoption",
+          "source": {
+            "titre": "CCNUCC (ONU)",
+            "url": "https://unfccc.int/fr/a-propos-des-ndcs/l-accord-de-paris"
+          },
+          "ajout": "2026-12-03"
         },
         {
           "annee": "2018",
