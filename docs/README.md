@@ -6,6 +6,8 @@ Contenu source des 7 salles, tiré de nos dossiers thématiques. On y puise pour
 
 Pour chaque salle (`salles[]`) : `id`, `nom`, `couleur`, `resume`, `notions`, `frise_2006_2026`, `situation_fin_2026` (avec `sources`), `jalons_2026_2046`, `idees_scenographie`. En fin de fichier : `collection_insolite`.
 
+Dans `frise_2006_2026`, les étapes marquées `"ajout"` ont leur propre `source` : elles comblent les périodes de plus de 2 ans sans événement.
+
 Champs à connaître :
 
 - `type` d'un jalon : `prevu`, `objectif`, `en_cours`, `incertain`, `scenario` ou `question_ouverte`. Il donne le badge à afficher à côté d'une date future.
