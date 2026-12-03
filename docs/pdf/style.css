@@ -1,0 +1,16 @@
+/* Mise en page A4 des PDF de rendu (pandoc → HTML → WeasyPrint) */
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; @bottom-right { content: counter(page) " / " counter(pages); font-size: 8pt; color: #555; } }
+body { font-family: "DejaVu Sans", sans-serif; font-size: 9pt; line-height: 1.35; color: #111; }
+h1.title { font-size: 14pt; margin: 0 0 6pt; color: #0a6577; }
+h2 { font-size: 11.5pt; margin: 10pt 0 4pt; color: #0a6577; border-bottom: 1px solid #ccc; }
+h3 { font-size: 10pt; margin: 8pt 0 3pt; }
+p, ul { margin: 3pt 0; }
+li { margin: 1pt 0; }
+table { border-collapse: collapse; width: 100%; font-size: 7.8pt; margin: 4pt 0; }
+th, td { border: 1px solid #bbb; padding: 2.5pt 4pt; vertical-align: top; text-align: left; }
+th { background: #e8f3f5; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; }
+pre { background: #f4f6f8; border: 1px solid #ddd; padding: 4pt 6pt; font-size: 7.6pt; white-space: pre-wrap; margin: 4pt 0; }
+pre code { font-size: 7.6pt; }
+a { color: #0a5566; }
+header#title-block-header { margin: 0; }

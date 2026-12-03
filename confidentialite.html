@@ -29,7 +29,7 @@
       <header>
         <p class="surtitre">Tes données</p>
         <h1>Confidentialité</h1>
-        <p>Dernière mise à jour : 3 décembre 2026. Les points marqués <span class="a-confirmer">À CONFIRMER</span> dépendent de parties du site encore en cours d'écriture : ils seront vérifiés avant leur mise en ligne.</p>
+        <p>Dernière mise à jour : 3 décembre 2026, d'après le code du site à cette date.</p>
       </header>
 
       <section aria-labelledby="t-bref">
@@ -40,7 +40,7 @@
           <li>Ta progression dans le musée reste dans ton navigateur et disparaît quand tu fermes l'onglet.</li>
           <li>Les compteurs du musée (souvenirs restaurés, pages vues) ne disent pas qui tu es.</li>
         </ul>
-        <p>Responsable : l'équipe &lt;NOM-EQUIPE&gt; (voir les <a href="mentions-legales.html">mentions légales</a>). Contact : <span class="a-confirmer">À COMPLÉTER : adresse e-mail</span></p>
+        <p>Responsable : l'équipe RonflexCorp (voir les <a href="mentions-legales.html">mentions légales</a>). Contact : <a href="mailto:maelhp17@gmail.com">maelhp17@gmail.com</a></p>
       </section>
 
       <section aria-labelledby="t-collecte">
@@ -48,7 +48,7 @@
 
         <h3>1. Les journaux techniques de l'hébergeur</h3>
         <p>Pour t'envoyer chaque page, le serveur de notre hébergeur, Vercel, reçoit ta demande : ton adresse IP, le nom de ton navigateur (User-Agent), l'adresse de la page demandée et l'heure. C'est le cas de tout site web. Vercel s'en sert pour faire fonctionner et protéger le service.</p>
-        <p>Nous pouvons consulter les journaux des fonctions du site pendant 1 heure (offre gratuite « Hobby » de Vercel). <span class="a-confirmer">À CONFIRMER : offre utilisée par le projet</span> Vercel garde aussi ses propres données selon sa <a href="https://vercel.com/legal/privacy-policy">politique de confidentialité</a>. Notre code n'écrit jamais ton adresse IP ni ton navigateur dans ces journaux.</p>
+        <p>Nous pouvons consulter les journaux des fonctions du site pendant 1 heure : le projet utilise l'offre gratuite « Hobby » de Vercel, qui ne garde ces journaux qu'une heure. Vercel garde aussi ses propres données selon sa <a href="https://vercel.com/legal/privacy-policy">politique de confidentialité</a>. Notre code n'écrit jamais ton adresse IP ni ton navigateur dans ces journaux.</p>
 
         <h3>2. La mesure d'audience</h3>
         <p>Pour savoir quelles salles intéressent les visiteurs, le site compte les pages vues avec un outil fait maison. À chaque page vue, le script <code>js/audience.js</code> envoie à notre serveur (<code>api/hit.js</code>) <strong>une seule information : le nom de la page</strong> (par exemple <code>salle-3</code>). Le serveur ajoute 1 au compteur de cette page pour le mois en cours.</p>
@@ -75,9 +75,14 @@
         <h3>5. Le Cyber Escape (porte verrouillée de la salle IT)</h3>
         <p>Pour ouvrir la porte, chaque réponse que tu proposes est envoyée au serveur avec le numéro de l'énigme (rien d'autre). Le serveur la compare aux réponses attendues, te dit si elle est juste, puis l'oublie : elle n'est ni enregistrée, ni écrite dans les journaux. Pour limiter les essais en rafale, le serveur compte seulement le nombre d'essais de la dernière minute, tous visiteurs confondus, sans adresse IP ni identifiant. Les énigmes que tu as résolues sont gardées dans ton navigateur (<code>musee-escape</code>, voir le point 4).</p>
 
-        <h3>6. Info ou intox (« Vrai souvenir ou faux souvenir ? ») <span class="a-confirmer">À CONFIRMER</span></h3>
-        <p>Si tu colles un texte pour le faire analyser, il n'est envoyé à un service d'intelligence artificielle extérieur qu'après ton accord, donné juste avant l'envoi. Sans ton accord, rien ne part. Ne colle pas d'informations personnelles (nom, adresse, numéro…) dans ce texte.</p>
-        <p><span class="a-confirmer">À CONFIRMER d'après le code de l'étape 9 : nom du fournisseur d'IA, pays où le texte est traité, durée de conservation chez le fournisseur, texte gardé ou non par notre serveur</span></p>
+        <h3>6. Info ou intox (« Vrai souvenir ou faux souvenir ? »)</h3>
+        <p>Par défaut, l'analyse d'un texte se fait <strong>entièrement dans ton navigateur</strong> : rien n'est envoyé.</p>
+        <p>Si tu coches la case « Utiliser l'IA » (décochée par défaut, juste au-dessus du bouton « Analyser »), alors à chaque clic sur « Analyser » le texte collé est envoyé à notre serveur (Vercel, Paris), qui le transmet à l'API Claude de Anthropic (Anthropic Ireland, Limited pour les utilisateurs de l'Espace économique européen ; société mère Anthropic, PBC, États-Unis) pour repérer les affirmations et le ton. C'est ton accord : sans la case cochée, rien ne part. Décoche-la pour arrêter.</p>
+        <ul>
+          <li>Notre serveur ne garde pas le texte : il n'est ni enregistré, ni écrit dans les journaux (en cas de panne, seul le type d'erreur y est noté). Le résultat n'est pas gardé non plus, même dans ton navigateur.</li>
+          <li>Chez Anthropic, le texte est traité aux États-Unis. Selon ses conditions commerciales, Anthropic n'entraîne pas ses modèles sur les données envoyées par l'API ; il les conserve selon ses propres règles (<a href="https://www.anthropic.com/legal/commercial-terms">conditions commerciales</a>, <a href="https://www.anthropic.com/legal/data-processing-addendum">accord de traitement des données</a>).</li>
+          <li>Ne colle pas d'informations personnelles (nom, adresse, numéro, message privé…) dans ce texte.</li>
+        </ul>
       </section>
 
       <section aria-labelledby="t-pas">
@@ -94,7 +99,7 @@
 
       <section aria-labelledby="t-destinataires">
         <h2 id="t-destinataires">Qui reçoit ces données</h2>
-        <p>L'équipe &lt;NOM-EQUIPE&gt;, et les prestataires (sous-traitants) qui font tourner le site :</p>
+        <p>L'équipe RonflexCorp, et les prestataires (sous-traitants) qui font tourner le site :</p>
         <div class="tableau-defilant">
           <table>
             <caption class="sr-only">Prestataires du site</caption>
@@ -110,12 +115,12 @@
               <tr>
                 <td>Upstash, Inc.</td>
                 <td>Base Redis : compteurs de la mémoire collective et de l'audience</td>
-                <td>Région Europe. <span class="a-confirmer">À CONFIRMER : région exacte et garanties d'Upstash</span></td>
+                <td>Région de Francfort (<code>eu-central-1</code>), dans l'Union européenne. Société américaine : les garanties de transfert sont celles de son accord de traitement des données.</td>
               </tr>
               <tr>
-                <td>Fournisseur d'IA d'Info ou intox</td>
-                <td>Analyse du texte que tu choisis d'envoyer</td>
-                <td><span class="a-confirmer">À CONFIRMER</span></td>
+                <td>Anthropic (Anthropic Ireland, Limited pour les utilisateurs de l'Espace économique européen ; société mère Anthropic, PBC, États-Unis)</td>
+                <td>Info ou intox : analyse du texte, seulement si tu coches « Utiliser l'IA »</td>
+                <td>États-Unis. Transfert encadré par les clauses contractuelles types de la Commission européenne (décision 2021/914), intégrées à l'accord de traitement des données d'Anthropic.</td>
               </tr>
             </tbody>
           </table>
@@ -131,12 +136,12 @@
               <tr><th scope="col">Donnée</th><th scope="col">Durée</th></tr>
             </thead>
             <tbody>
-              <tr><td>Journaux des fonctions chez Vercel</td><td>1 heure (offre Hobby) <span class="a-confirmer">À CONFIRMER</span></td></tr>
+              <tr><td>Journaux des fonctions chez Vercel</td><td>1 heure (offre Hobby)</td></tr>
               <tr><td>Compteurs d'audience</td><td>25 mois après le début du mois compté, puis effacement automatique</td></tr>
               <tr><td>Compteurs de la mémoire collective</td><td>Tant que le musée est en ligne (ils ne concernent personne)</td></tr>
               <tr><td>Progression et thème (sessionStorage)</td><td>Jusqu'à la fermeture de l'onglet</td></tr>
               <tr><td>Réponses du Cyber Escape</td><td>Aucune conservation : vérifiées puis oubliées</td></tr>
-              <tr><td>Textes envoyés à Info ou intox</td><td><span class="a-confirmer">À CONFIRMER</span></td></tr>
+              <tr><td>Textes analysés par Info ou intox</td><td>Aucune conservation chez nous ; chez Anthropic (seulement avec « Utiliser l'IA »), selon ses conditions</td></tr>
             </tbody>
           </table>
         </div>
@@ -145,7 +150,7 @@
       <section aria-labelledby="t-droits">
         <h2 id="t-droits">Tes droits</h2>
         <p>Le règlement européen sur la protection des données (RGPD) te donne le droit d'accéder à tes données, de les faire corriger ou effacer, de t'opposer à leur utilisation, d'en limiter l'usage et de les récupérer.</p>
-        <p>Pour les exercer, écris à l'équipe : <span class="a-confirmer">À COMPLÉTER : adresse e-mail</span>. Nous répondons dans un délai d'un mois.</p>
+        <p>Pour les exercer, écris à l'équipe : <a href="mailto:maelhp17@gmail.com">maelhp17@gmail.com</a>. Nous répondons dans un délai d'un mois.</p>
         <p>Bon à savoir : comme le musée ne garde rien qui permette de te reconnaître, nous ne pouvons pas, le plus souvent, retrouver des données qui te concernent. Ta progression, elle, est déjà entre tes mains : ferme l'onglet pour l'effacer. Pour les journaux techniques, tu peux aussi écrire à Vercel : privacy@vercel.com.</p>
       </section>
 
@@ -167,7 +172,7 @@
           <li>la mesure d'audience est anonyme, sans cookie et sert seulement à compter les visites : elle ne lit ni n'écrit rien dans ton navigateur (ce n'est donc pas un traceur), et elle respecte en plus les conditions de la CNIL pour les outils de mesure d'audience dispensés d'accord ;</li>
           <li>les boutons de partage sont de simples liens : rien n'est chargé ni déposé avant ton clic.</li>
         </ul>
-        <p>Le seul accord demandé est celui d'Info ou intox, au moment où tu choisis d'envoyer un texte.</p>
+        <p>Le seul accord demandé est celui d'Info ou intox : la case « Utiliser l'IA », décochée par défaut, au moment où tu choisis d'envoyer un texte.</p>
       </section>
     </article>
   </main>
