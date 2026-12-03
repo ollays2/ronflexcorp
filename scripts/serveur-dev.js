@@ -1,0 +1,58 @@
+/* =============================================================================
+   Serveur de développement : le site ET la version terminal, comme sur Vercel.
+     npm run dev            puis   curl -sL http://localhost:3000/
+                            ou     ouvrir http://localhost:3000/ dans un navigateur
+   Aucune dépendance : Node.js seul.
+   ============================================================================= */
+
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import terminal from '../api/terminal.js';
+import { destination, entetesCommuns } from './routage-vercel.js';
+
+const RACINE = fileURLToPath(new URL('..', import.meta.url));
+const FONCTIONS = { '/api/terminal': terminal };
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/plain; charset=utf-8',
+};
+
+/** Crée le serveur (exporté pour les tests). */
+export function creerServeur() {
+  return createServer(async (requete, reponse) => {
+    const chemin = decodeURIComponent(new URL(requete.url, 'http://local').pathname);
+    for (const { key, value } of entetesCommuns) reponse.setHeader(key, value);
+
+    // 1. Routes de vercel.json (terminal…), puis fonctions appelées directement
+    const cible = destination(chemin, requete.headers) ?? chemin;
+    if (FONCTIONS[cible]) return FONCTIONS[cible](requete, reponse);
+
+    // 2. Fichiers statiques (sans sortir du dossier du projet)
+    const fichier = normalize(join(RACINE, chemin.endsWith('/') ? `${chemin}index.html` : chemin));
+    if (!fichier.startsWith(RACINE) || fichier.includes(`${sep}.`)) {
+      reponse.statusCode = 403;
+      return reponse.end('Interdit\n');
+    }
+    try {
+      const contenu = await readFile(fichier);
+      reponse.setHeader('Content-Type', TYPES[extname(fichier)] ?? 'application/octet-stream');
+      reponse.end(contenu);
+    } catch {
+      reponse.statusCode = 404;
+      reponse.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      reponse.end('Introuvable\n');
+    }
+  });
+}
+
+// Lancement direct : node scripts/serveur-dev.js
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const port = Number(process.env.PORT) || 3000;
+  creerServeur().listen(port, () => {
+    console.log(`Musée en local : http://localhost:${port}/  (curl -sL http://localhost:${port}/)`);
+  });
+}

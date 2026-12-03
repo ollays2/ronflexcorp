@@ -23,10 +23,22 @@ python3 -m http.server 8000
 
 Puis ouvrir http://localhost:8000/ dans le navigateur.
 
-Autre possibilité si Node.js est installé :
+Pour tester aussi la version terminal en local (Node.js 20 ou plus, aucune dépendance) :
 
 ```bash
-npx serve .
+npm run dev
+```
+
+```bash
+curl -sL http://localhost:3000/
+```
+
+Le même serveur sert le site à un navigateur sur http://localhost:3000/. Il applique les mêmes règles que `vercel.json`. `vercel dev` ne convient pas ici : il n'applique pas encore les conditions `has` et `missing` en local.
+
+Tests de la version terminal :
+
+```bash
+npm test
 ```
 
 Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le moteur y signale les erreurs de contenu (champ manquant, choix qui mène vers une page inexistante…).
@@ -41,7 +53,25 @@ Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le mot
 | `data/pages.json` | Le contenu du livre-jeu (3 pages d'exemple dans la salle Espace) |
 | `images/` | Illustrations des pages (SVG locaux) |
 | `fonts/` | Polices woff2 hébergées dans le dépôt, avec leurs licences OFL |
-| `vercel.json` | Configuration Vercel : site statique servi depuis la racine, en-têtes de sécurité |
+| `data/salles.json` | Les 7 salles (numéro, nom, couleur), lues par le site et par le serveur |
+| `api/terminal.js` | Fonction Vercel : le musée en texte pour `curl`, `wget` et HTTPie (défi 2) |
+| `lib/pages.js` | Lecture de `data/` côté serveur, partagée par toutes les fonctions |
+| `lib/terminal/` | Mise en forme terminal : couleurs ANSI, largeur visible, cadres, titre, écrans |
+| `scripts/` | Serveur de développement et reproduction locale des routes de `vercel.json` |
+| `tests/` | Tests `npm test` (aucune balise, 80 colonnes, Content-Type, routage) |
+| `vercel.json` | Configuration Vercel : routage terminal/navigateur, en-têtes de sécurité |
+
+## Version terminal (défi 2)
+
+```bash
+curl -sL --max-time 10 https://ronflexcorp.vercel.app/
+```
+
+La même adresse sert deux versions. La racine `/` est envoyée vers `api/terminal.js` quand le client est un terminal : son User-Agent contient curl, Wget ou HTTPie (sans tenir compte de la casse), ou son en-tête `Accept` ne contient pas `text/html`. Un navigateur reçoit toujours `index.html`.
+
+Ce routage utilise `routes` et non `rewrites` : sur Vercel, les fichiers statiques passent avant les `rewrites`, et `index.html` gagnerait toujours sur `/`.
+
+La réponse est en `text/plain; charset=utf-8` avec des couleurs ANSI 24 bits. Elle ne contient jamais de balise HTML et aucune ligne ne dépasse 80 colonnes : `npm test` le vérifie.
 
 ## Ajouter une page
 

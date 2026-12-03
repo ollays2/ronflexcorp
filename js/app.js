@@ -40,8 +40,10 @@
 /** Année du « présent » : tout ce qui est après est un souvenir du futur. */
 const ANNEE_PRESENT = 2026;
 
-/** Fichier des pages (chemin relatif à la racine du site). */
+/** Fichiers de données (chemins relatifs à la racine du site).
+ *  Ce sont les mêmes que lit la version terminal (lib/pages.js). */
 const CHEMIN_PAGES = 'data/pages.json';
+const CHEMIN_SALLES = 'data/salles.json';
 
 /** Identifiant spécial du hall d'accueil, utilisable dans "vers". */
 const ID_ACCUEIL = 'accueil';
@@ -55,16 +57,9 @@ const SEGMENTS_JAUGE = 10;
 /** Titre de l'onglet. */
 const NOM_SITE = 'Musée du progrès 2006–2046';
 
-/** Les 7 salles. Les couleurs sont dans css/style.css ([data-salle="n"]). */
-const SALLES = [
-  { numero: 1, nom: 'Physique et maths' },
-  { numero: 2, nom: 'Biologie, santé, agriculture' },
-  { numero: 3, nom: 'Politique' },
-  { numero: 4, nom: 'Culture' },
-  { numero: 5, nom: 'IT' },
-  { numero: 6, nom: 'Espace' },
-  { numero: 7, nom: 'Énergie, climat, transport' },
-];
+/** Les 7 salles, chargées depuis data/salles.json : { numero, nom, couleur }.
+ *  Les couleurs du site restent dans css/style.css ([data-salle="n"]). */
+let SALLES = [];
 
 
 /* -----------------------------------------------------------------------------
@@ -240,13 +235,19 @@ function restaurerImage(figure, delai) {
    5. Chargement et vérification des données
    ----------------------------------------------------------------------------- */
 
-/** Charge data/pages.json et remplit etat.pages. */
-async function chargerPages() {
-  const reponse = await fetch(CHEMIN_PAGES, { cache: 'no-cache' });
-  if (!reponse.ok) throw new Error(`${CHEMIN_PAGES} : erreur HTTP ${reponse.status}`);
-
+/** Lit un fichier JSON qui doit contenir une liste. */
+async function chargerListe(chemin) {
+  const reponse = await fetch(chemin, { cache: 'no-cache' });
+  if (!reponse.ok) throw new Error(`${chemin} : erreur HTTP ${reponse.status}`);
   const donnees = await reponse.json();
-  if (!Array.isArray(donnees)) throw new Error(`${CHEMIN_PAGES} doit contenir une liste de pages`);
+  if (!Array.isArray(donnees)) throw new Error(`${chemin} doit contenir une liste`);
+  return donnees;
+}
+
+/** Charge data/salles.json et data/pages.json, puis remplit SALLES et etat.pages. */
+async function chargerPages() {
+  const [salles, donnees] = await Promise.all([chargerListe(CHEMIN_SALLES), chargerListe(CHEMIN_PAGES)]);
+  SALLES = salles;
 
   etat.listePages = donnees;
   etat.pages = new Map(donnees.map((page) => [page.id, page]));
