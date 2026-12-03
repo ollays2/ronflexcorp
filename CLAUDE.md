@@ -11,12 +11,12 @@ Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du
 - [x] Étape 3 : routes terminal `/page/{id}`, `/salle/{nom}`, `/plan`, `/aide` ; action partagée `POST /souvenir` (compteur Redis) ; `GET /api/souvenirs` (JSON pour le web) ; rendu du défi dans `docs/rendu-defi2.md`
 - [x] Étape 5 : interface complète (`js/composants/`, `css/composants.css`) : canal du guide, menu à sélecteur, fiche d'archive, jauge personnelle + collective, plan SVG, salles à 3 portails, fins multiples (`#fin`), thème clair, progression en sessionStorage, emplacements `escape/` et `info-intox/`
 - [x] Étape 6 : conformité CNIL/RGPD (défi 1) : `mentions-legales.html`, `confidentialite.html`, pied de page commun (liens légaux + partage X, Facebook, LinkedIn, Bluesky en simples liens), `docs/registre-traitements.md`, `docs/choix-conformite.md`, `tests/pages.test.js` ; fonctions Vercel à Paris (`"regions": ["cdg1"]`). Audience, Cyber Escape et Info ou intox marqués « À CONFIRMER »
-- [x] Étape 7 : contenu complet de `data/pages.json` (50 pages : « Le retour », 7 pages de salle, 37 fiches, 2 pages cachées, 3 fins), tiré de `docs/themes-musee.json` ; `npm run valider` (`scripts/valider-pages.js`) ; « À VÉRIFIER » restants listés par le validateur
+- [x] Étape 7 : contenu complet de `data/pages.json` (49 pages : « Le retour », 7 pages de salle, 37 fiches, la page cachée des hasards heureux, 3 fins), tiré de `docs/themes-musee.json` ; `npm run valider` (`scripts/valider-pages.js`) ; « À VÉRIFIER » restants listés par le validateur
 
 ## Organisation
 
 - Données : `data/salles.json` et `data/pages.json` sont la seule source de contenu, lue par le navigateur (`js/app.js`) et par le serveur (`lib/pages.js`). Ne jamais recopier de contenu en dur.
-- Contenu source des salles : `docs/themes-musee.json` (notions, frises 2006–2026, situation fin 2026 avec sources, jalons 2026–2046, idées de scénographie, collection insolite). C'est là qu'on puise pour remplir `data/salles.json` et `data/pages.json`, sans inventer de faits. Mode d'emploi : `docs/README.md`.
+- Contenu source des salles : `docs/themes-musee.json` (notions, frises 2006–2026, situation fin 2026 avec sources, jalons 2026–2046, idées de scénographie, collection insolite, non reprise dans le musée). C'est là qu'on puise pour remplir `data/salles.json` et `data/pages.json`, sans inventer de faits. Mode d'emploi : `docs/README.md`.
 - Site : HTML, CSS et JavaScript vanilla, sans framework ni build.
 - Serveur : fonctions Node.js Vercel dans `api/` (ES modules, `"type": "module"`).
 - Routage : `routes` de `vercel.json` (avant les fichiers statiques). `scripts/routage-vercel.js` en reproduit les règles en local.
@@ -38,10 +38,10 @@ Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du
   - dans `data/salles.json`, `"resume"` facultatif par salle (affiché sous son nom).
   Le portail « Voir 2026 » prend la page de 2026 de la salle, sinon la plus récente avant 2026.
 - **Membre 1 (serveur) :** pages de fin (champ `fin`, sans `salle`) et `"vers": "plan" | "fin"` ne sont pas encore gérés par la version terminal. `js/audience.js` n'existe pas encore : l'ajouter dans `index.html` (`<script type="module" src="js/audience.js">`) quand il sera créé.
-- **Contenu de l'étape 7 (membre 3) : ce que les moteurs doivent encore gérer.** Champ `"type"` ajouté à chaque page : `accueil` (`le-retour`), `salle` (`salle-<slug>`, page d'entrée d'une salle, avec ses 3 portails en choix), `fiche`, `cachee` (`collection-insolite`, `hasards-heureux`), `fin`.
-  - Membres 1 et 2 : `le-retour` et les pages `cachee` ont `"salle": null` (affiché « SALLE null » en terminal et sur le web, et `console.warn` dans `js/app.js`) ; les pages de fin affichent « SALLE undefined » en terminal. Masquer la salle quand elle est absente.
+- **Contenu de l'étape 7 (membre 3) : ce que les moteurs doivent encore gérer.** Champ `"type"` ajouté à chaque page : `accueil` (`le-retour`), `salle` (`salle-<slug>`, page d'entrée d'une salle, avec ses 3 portails en choix), `fiche`, `cachee` (`hasards-heureux`), `fin`.
+  - Membres 1 et 2 : `le-retour` et la page `cachee` ont `"salle": null` (affiché « SALLE null » en terminal et sur le web, et `console.warn` dans `js/app.js`) ; les pages de fin affichent « SALLE undefined » en terminal. Masquer la salle quand elle est absente.
   - Membres 1 et 2 : les pages `type: "salle"` ne sont pas des inventions : les retirer des listes (« Toutes les archives », tableau du terminal) et de la jauge si possible.
-  - Membre 2 : statut `"a-verifier"` (pages cachées, sources manquantes) : le badge affiche aujourd'hui « Vérifié » par défaut, il faut un badge « À vérifier ». Le hall `#accueil` peut reprendre le texte de `le-retour`.
+  - Membre 2 : statut `"a-verifier"` (`hasards-heureux`, sources manquantes) : le badge affiche aujourd'hui « Vérifié » par défaut, il faut un badge « À vérifier ». Le hall `#accueil` peut reprendre le texte de `le-retour`.
   - Membre 1 : `tests/terminal.test.js` refuse `"vers": "fin"` et `"plan"` ; les données n'en contiennent donc pas (le web ajoute déjà « Terminer la visite » sur chaque page). À accepter quand le terminal gérera ces routes.
   - L'id `espace-2041` est gardé pour `docs/rendu-defi2.md`, mais la fiche porte l'année 2030 (scénario de base lunaire « années 2030 » du dossier).
 - **Étapes 8 et 9 :** `escape/index.html` (porte verrouillée de la salle IT) et `info-intox/index.html` (« Vrai souvenir ou faux souvenir ? », lien du hall) sont des emplacements provisoires à remplacer.
