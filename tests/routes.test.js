@@ -90,7 +90,7 @@ test('parcours : vrai contenu sur chaque écran', async () => {
   assert.ok(page.includes(`[1]`) && page.includes(`/page/${pages[0].choix[0].vers}`), 'choix numéroté avec sa commande');
   const salle = sansAnsi((await appeler('/salle/espace')).corps);
   for (const annee of ['PORTAIL 2006', 'PORTAIL 2026', 'PORTAIL 2046']) assert.ok(salle.includes(annee));
-  assert.ok(salle.includes('┬') && pages.filter((p) => p.salle === 6).every((p) => salle.includes(p.id)), 'tableau des inventions');
+  assert.ok(salle.includes('┬') && pages.filter((p) => p.salle === 6 && p.type !== 'salle').every((p) => salle.includes(p.id)) && !salle.includes('salle-espace'), 'tableau des inventions (sans la page d\'entrée de la salle)');
   const plan = (await appeler('/plan')).corps;
   assert.ok(plan.includes('\x1b[38;2;116;143;252m') && plan.includes('\x1b[38;2;255;169;77m'), 'couleurs des salles');
   assert.equal((await appeler('/salle/inconnue')).statusCode, 404);

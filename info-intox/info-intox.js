@@ -107,9 +107,9 @@ function afficherTexte(texte, analyse) {
   for (const z of indicesASurligner(analyse)) {
     if (z.debut > position) zone.append(texte.slice(position, z.debut));
     const marque = creer('mark', `indice ${z.signe === '+' ? 'indice-plus' : 'indice-moins'}`, texte.slice(z.debut, z.fin));
-    marque.title = `${z.critere} (${z.signe === '+' ? 'indice rassurant' : 'signal d\'alerte'})`;
+    marque.title = `${z.signe === '+' ? 'Indice rassurant' : 'Signal d\'alerte'} · critère : ${z.critere}`;
     // Pour les lecteurs d'écran : la nature de l'indice, juste après l'extrait
-    zone.append(marque, creer('span', 'sr-only', ` [${z.signe === '+' ? 'indice rassurant' : 'signal d\'alerte'} : ${z.critere}] `));
+    zone.append(marque, creer('span', 'sr-only', ` [${z.signe === '+' ? 'indice rassurant' : 'signal d\'alerte'}, critère : ${z.critere}] `));
     position = z.fin;
   }
   zone.append(texte.slice(position));

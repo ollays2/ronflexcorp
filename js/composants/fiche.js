@@ -21,6 +21,7 @@ import { creer, creerDecoratif, estFutur, separateur } from './outils.js';
 const STATUTS = {
   verifie: { libelle: 'Vérifié', explication: 'fait vérifié' },
   annonce: { libelle: 'Annoncé', explication: 'annoncé, pas encore réalisé' },
+  'a-verifier': { libelle: 'À vérifier', explication: 'source encore à confirmer' },
 };
 
 /** Statut d'une page : champ "statut", sinon déduit de l'année. */
@@ -44,7 +45,9 @@ export function creerFiche(page, { nomSalle, corrompue }) {
   const entete = creer('header', 'fiche-entete');
   const reference = creer('p', 'fiche-reference');
   reference.append(
-    creer('span', '', `Fiche d'archive · Salle ${page.salle} · ${nomSalle}`),
+    creer('span', '', Number.isInteger(page.salle)
+      ? `Fiche d'archive · Salle ${page.salle} · ${nomSalle}`
+      : 'Fiche d\'archive · Hors salle'), // accueil, page cachée
   );
 
   const titre = creer('h1', 'fiche-titre');
@@ -64,7 +67,7 @@ export function creerFiche(page, { nomSalle, corrompue }) {
   if (corrompue) aRestaurer.push(date);
   const statut = statutDe(page);
   const badge = creer('span', `badge badge-${statut}`);
-  badge.append(creerDecoratif('span', 'badge-icone', statut === 'verifie' ? '✓' : '◇'), STATUTS[statut].libelle);
+  badge.append(creerDecoratif('span', 'badge-icone', { verifie: '✓', 'a-verifier': '?' }[statut] ?? '◇'), STATUTS[statut].libelle);
   meta.append(creer('span', 'sr-only', 'Année '), date, separateur(), creer('span', 'sr-only', 'Statut : '), badge);
 
   entete.append(reference, titre, meta);
