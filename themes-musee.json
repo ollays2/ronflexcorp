@@ -1,0 +1,1619 @@
+{
+  "projet": "Musée du progrès 2006–2046",
+  "version": "2026-12-03",
+  "source": "Doc « Musée du progrès 2006–2046 — Dossiers thématiques »",
+  "conventions": {
+    "periodes": {
+      "histoire": "2006 à fin 2026 : faits vérifiables, à afficher nets",
+      "anticipation": "2027 à 2046 : à afficher « corrompus » et toujours avec un statut (prévu, objectif, scénario…)"
+    },
+    "types_de_jalon": {
+      "prevu": "Date annoncée par l'organisme concerné",
+      "objectif": "Objectif ou engagement officiel, peut glisser",
+      "en_cours": "Déjà commencé",
+      "incertain": "Attendu, en discussion ou en révision",
+      "scenario": "Hypothèse, pas de date officielle",
+      "question_ouverte": "Personne ne sait encore"
+    },
+    "a_verifier": "true = information non confirmée ou susceptible d'avoir changé : à relire avant affichage",
+    "voir_salle": "Lien naturel vers une autre salle (utile pour les choix du livre-jeu)"
+  },
+  "salles": [
+    {
+      "id": "physique-maths",
+      "numero": 1,
+      "nom": "Physique et maths",
+      "couleur": "#748ffc",
+      "resume": "Entre 2026 et 2046, trois chantiers dominent : l'IA qui commence à démontrer des théorèmes, le LHC reconstruit pour 2030, et la fusion nucléaire d'ITER attendue pour 2034–2039.",
+      "notions": [
+        {
+          "titre": "Physique quantique",
+          "texte": "À très petite échelle, une particule peut être dans plusieurs états à la fois (superposition), deux particules peuvent rester liées à distance (intrication), et mesurer change le système. Prix Nobel 2022 (Alain Aspect et al.) pour l'intrication, prix Nobel 2025 (John Clarke, Michel Devoret, John Martinis) pour des effets quantiques observés dans des circuits électriques, la base des ordinateurs quantiques supraconducteurs."
+        },
+        {
+          "titre": "Technologies quantiques",
+          "texte": "Ordinateurs quantiques (voir dossier IT), capteurs ultra-précis, horloges atomiques, communications cryptées par la physique."
+        },
+        {
+          "titre": "Matériaux",
+          "texte": "Graphène (une couche d'atomes de carbone), semi-conducteurs gravés à 2 nm, cellules solaires pérovskites, batteries « tout solide », supraconducteurs (courant sans perte). Exemple de prudence scientifique : le « supraconducteur à température ambiante » LK-99 annoncé en 2023 s'est révélé faux."
+        },
+        {
+          "titre": "Particules",
+          "texte": "Le modèle standard, le boson de Higgs découvert au CERN en 2012, et ce qu'on ne sait pas encore expliquer (matière noire, énergie noire, masse des neutrinos)."
+        },
+        {
+          "titre": "Ondes gravitationnelles",
+          "texte": "Des « vibrations » de l'espace-temps détectées depuis 2015, qui permettent d'écouter les trous noirs qui fusionnent."
+        },
+        {
+          "titre": "Fusion nucléaire",
+          "texte": "Reproduire l'énergie du Soleil en fusionnant des atomes légers (deutérium + tritium) dans un plasma à plus de 100 millions de degrés."
+        },
+        {
+          "titre": "Maths et IA",
+          "texte": "Une démonstration est une suite de raisonnements sans faille. Des logiciels comme Lean vérifient chaque étape automatiquement ; si la preuve « compile », elle est correcte."
+        }
+      ],
+      "frise_2006_2026": [
+        {
+          "annee": "2006",
+          "etape": "Grigori Perelman refuse la médaille Fields pour sa preuve de la conjecture de Poincaré, un des sept problèmes du millénaire"
+        },
+        {
+          "annee": "2008",
+          "etape": "Démarrage du LHC au CERN, près de Genève"
+        },
+        {
+          "annee": "2010",
+          "etape": "Prix Nobel pour le graphène, matériau d'un atome d'épaisseur"
+        },
+        {
+          "annee": "2012",
+          "etape": "Découverte du boson de Higgs au CERN"
+        },
+        {
+          "annee": "2014",
+          "etape": "Maryam Mirzakhani, première femme médaille Fields"
+        },
+        {
+          "annee": "2015",
+          "etape": "Première détection d'ondes gravitationnelles (annoncée en 2016)"
+        },
+        {
+          "annee": "2019",
+          "etape": "Première image d'un trou noir ; Google annonce la « suprématie quantique »"
+        },
+        {
+          "annee": "2022",
+          "etape": "Première fusion nucléaire qui produit plus d'énergie que celle envoyée par les lasers (NIF, États-Unis) ; Nobel pour Alain Aspect (intrication)"
+        },
+        {
+          "annee": "2025",
+          "etape": "Le tokamak français WEST tient un plasma 22 minutes, un record ; une IA atteint le niveau médaille d'or aux Olympiades internationales de maths"
+        },
+        {
+          "annee": "2026",
+          "etape": "Les IA résolvent des problèmes ouverts (voir ci-dessous) ; le LHC s'arrête pour sa transformation"
+        }
+      ],
+      "situation_fin_2026": [
+        {
+          "sujet": "LHC",
+          "texte": "Les derniers protons de la troisième période d'exploitation ont circulé le 27 juin 2026, puis le grand chantier « Long Shutdown 3 » a commencé. Le LHC à haute luminosité doit redémarrer en juin 2030, avec jusqu'à 10 fois plus de collisions.",
+          "sources": [
+            {
+              "titre": "DailyGeekShow",
+              "url": "https://dailygeekshow.com/?p=1019036"
+            },
+            {
+              "titre": "CERN",
+              "url": "https://home.cern/fr/new-schedule-cerns-accelerators/"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "ITER (Cadarache, Bouches-du-Rhône)",
+          "texte": "Le calendrier de 2024 repousse les premières opérations à 2034 et le combustible deutérium-tritium à 2039. Le but : produire 500 MW de fusion pendant au moins 400 secondes.",
+          "sources": [
+            {
+              "titre": "Physics World",
+              "url": "https://physicsworld.com/a/iter-fusion-reactor-hit-by-massive-decade-long-delay-and-e5bn-price-hike/"
+            },
+            {
+              "titre": "World Nuclear News",
+              "url": "https://world-nuclear-news.org/articles/iter-s-proposed-new-timeline-initial-phase-of-oper"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Maths et IA",
+          "texte": "2026 est l'année où des IA apportent des résultats de recherche nouveaux. Des problèmes d'Erdős vieux de plusieurs décennies ont été résolus avec des preuves vérifiées en Lean. Le 6 octobre 2026, OpenAI a publié 722 manuscrits mathématiques produits par un modèle.",
+          "sources": [
+            {
+              "titre": "Journal du Geek",
+              "url": "https://www.journaldugeek.com/2026/03/09/une-ia-dopenai-resout-un-probleme-qui-cassait-la-tete-des-matheux-depuis-des-decennies/"
+            },
+            {
+              "titre": "DataCamp",
+              "url": "https://www.datacamp.com/fr/blog/openai-math-breakthroughs-what-the-latest-results-mean"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Annonces à vérifier",
+          "texte": "Une IA d'OpenAI aurait résolu le problème de Navier-Stokes (un des sept « problèmes du millénaire ») en septembre 2026, et le 20 novembre 2026 un chercheur a annoncé une preuve de l'hypothèse de Riemann obtenue avec une IA d'Anthropic. Fin novembre, cette preuve n'était vérifiée par aucun autre mathématicien. Une très bonne salle pour expliquer comment la science valide (ou rejette) une découverte.",
+          "sources": [
+            {
+              "titre": "Paris Match / AFP",
+              "url": "https://www.parismatch.be/actualites/monde/2026/11/21/un-mathematicien-annonce-la-resolution-dun-des-plus-celebres-problemes-du-monde-avec-laide-de-lia-GGHK35QYOZB7VFLHTEKOIV2XSI/"
+            }
+          ],
+          "a_verifier": true
+        }
+      ],
+      "jalons_2026_2046": [
+        {
+          "date": "2026–2030",
+          "jalon": "Grand chantier du LHC (Long Shutdown 3)",
+          "statut": "En cours",
+          "type": "en_cours"
+        },
+        {
+          "date": "Juin 2030",
+          "jalon": "Démarrage du LHC à haute luminosité",
+          "statut": "Prévu par le CERN",
+          "type": "prevu"
+        },
+        {
+          "date": "Vers 2028",
+          "jalon": "Décision européenne sur le futur collisionneur circulaire (FCC, environ 91 km)",
+          "statut": "Attendu",
+          "type": "incertain"
+        },
+        {
+          "date": "2034",
+          "jalon": "Début des expériences scientifiques d'ITER",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2035",
+          "jalon": "Lancement de LISA, détecteur d'ondes gravitationnelles dans l'espace (ESA)",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2039",
+          "jalon": "ITER fonctionne au deutérium-tritium",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "Années 2040",
+          "jalon": "Premier prototype de centrale à fusion (projet DEMO) et éventuelle mise en service du FCC",
+          "statut": "Scénario",
+          "type": "scenario"
+        },
+        {
+          "date": "2026–2046",
+          "jalon": "Vérification ou réfutation des preuves annoncées par IA (Navier-Stokes, Riemann)",
+          "statut": "Question ouverte",
+          "type": "question_ouverte"
+        }
+      ],
+      "idees_scenographie": [
+        "Une chambre à brouillard faite maison : on y voit passer en direct les particules venues de l'espace.",
+        "L'expérience des fentes de Young avec un laser, pour montrer le comportement « bizarre » de la lumière.",
+        "Une maquette du tokamak d'ITER et une carte du tunnel de 27 km du LHC.",
+        "Un mur des problèmes du millénaire : chaque problème avec son statut (ouvert, annoncé résolu, vérifié), mis à jour comme un tableau de score.",
+        "Un écran qui montre une petite preuve vérifiée par Lean, ligne par ligne."
+      ]
+    },
+    {
+      "id": "biologie-sante",
+      "numero": 2,
+      "nom": "Biologie, santé, agriculture",
+      "couleur": "#51cf66",
+      "resume": "2026 marque le passage de la génétique du laboratoire à l'hôpital et au champ : premier vaccin anticancer à ARN réussi en phase 3, premier traitement CRISPR qui modifie les gènes directement dans le corps, et nouvelles règles européennes pour les plantes éditées.",
+      "notions": [
+        {
+          "titre": "ADN, gène, mutation",
+          "texte": "La base pour comprendre tout le reste."
+        },
+        {
+          "titre": "CRISPR-Cas9",
+          "texte": "Des « ciseaux moléculaires » qui coupent l'ADN à un endroit précis (prix Nobel de chimie 2020, Emmanuelle Charpentier et Jennifer Doudna). Ses successeurs, le base editing et le prime editing, changent une seule « lettre » de l'ADN sans le couper."
+        },
+        {
+          "titre": "Édition ex vivo et in vivo",
+          "texte": "On prélève des cellules, on les modifie puis on les réinjecte (ex vivo), ou on modifie les gènes directement dans le corps (in vivo)."
+        },
+        {
+          "titre": "ARN messager",
+          "texte": "Une « notice » qui fait fabriquer une protéine par nos cellules. Après les vaccins Covid (2020), on l'utilise pour apprendre au système immunitaire à reconnaître un cancer."
+        },
+        {
+          "titre": "Grandes maladies",
+          "texte": "Cancers, Alzheimer, maladies génétiques rares, VIH, et la résistance des bactéries aux antibiotiques."
+        },
+        {
+          "titre": "Biodiversité",
+          "texte": "L'érosion des espèces, les écosystèmes, les océans."
+        },
+        {
+          "titre": "Agriculture",
+          "texte": "Sélection classique, OGM, nouvelles techniques génomiques (NGT), sécheresse et eau."
+        }
+      ],
+      "frise_2006_2026": [
+        {
+          "annee": "2006",
+          "etape": "Cellules souches « iPS » : on transforme une cellule de peau en cellule capable de tout devenir (Nobel 2012) ; premier vaccin contre le papillomavirus"
+        },
+        {
+          "annee": "2009",
+          "etape": "Pandémie de grippe H1N1"
+        },
+        {
+          "annee": "2012",
+          "etape": "Publication de CRISPR-Cas9 par Emmanuelle Charpentier et Jennifer Doudna (Nobel 2020)"
+        },
+        {
+          "annee": "2014–2016",
+          "etape": "Épidémie d'Ebola en Afrique de l'Ouest"
+        },
+        {
+          "annee": "2018",
+          "etape": "Scandale des premiers bébés génétiquement modifiés en Chine"
+        },
+        {
+          "annee": "2019",
+          "etape": "Rapport de l'IPBES : environ un million d'espèces menacées d'extinction"
+        },
+        {
+          "annee": "2020",
+          "etape": "Pandémie de Covid-19 ; premiers vaccins à ARN messager en moins d'un an (Nobel 2023) ; AlphaFold prédit la forme des protéines (Nobel 2024)"
+        },
+        {
+          "annee": "2022",
+          "etape": "Accord mondial de Kunming-Montréal sur la biodiversité (objectif 30 % protégés en 2030)"
+        },
+        {
+          "annee": "2023",
+          "etape": "Premier traitement CRISPR approuvé (drépanocytose)"
+        },
+        {
+          "annee": "2026",
+          "etape": "Premier vaccin anticancer à ARN réussi en phase 3 ; traité sur la haute mer en vigueur"
+        }
+      ],
+      "situation_fin_2026": [
+        {
+          "sujet": "Cancer et ARN",
+          "texte": "Le 19 août 2026, Moderna et Merck ont annoncé que leur vaccin personnalisé à ARN contre le mélanome (intismeran) avait atteint ses objectifs en phase 3 sur plus de 1 100 patients. C'est le premier succès de phase 3 pour une thérapie anticancer à ARN. Il n'est pas encore disponible et doit être évalué sur le long terme.",
+          "sources": [
+            {
+              "titre": "Journal du Geek",
+              "url": "https://www.journaldugeek.com/2026/09/02/le-vaccin-anticancereux-de-moderna-franchit-une-etape-historique/"
+            },
+            {
+              "titre": "Medadom",
+              "url": "https://info.medadom.com/blog/melanome-vaccin-arnm-esmo"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "CRISPR",
+          "texte": "Casgevy, approuvé en Europe en 2024 pour la drépanocytose, coûte environ 2 millions d'euros par patient. En 2025, un bébé atteint d'une maladie rare a reçu un traitement d'édition de base fait sur mesure. Fin novembre 2026, la FDA américaine s'apprêtait à approuver lonvo-z, première thérapie CRISPR qui modifie les gènes à l'intérieur du corps en une seule perfusion.",
+          "sources": [
+            {
+              "titre": "Vidal",
+              "url": "https://www.vidal.fr/actualites/37347-editer-le-genome-pour-soigner-ou-en-sont-les-therapies-issues-de-crispr-et-ses-derives.html"
+            },
+            {
+              "titre": "Singularity Hub",
+              "url": "https://singularityhub.com/2026/11/24/fda-set-to-approve-first-crispr-therapy-that-edits-genes-inside-the-body/"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Agriculture",
+          "texte": "Le règlement européen sur les plantes issues de nouvelles techniques génomiques a été adopté le 17 juin 2026. Il doit s'appliquer à partir de mi-2028. Les plantes de catégorie 1 seront traitées presque comme des variétés classiques ; celles de catégorie 2 restent soumises aux règles OGM. Le sujet reste débattu (brevets, étiquetage, bio).",
+          "sources": [
+            {
+              "titre": "Commission européenne",
+              "url": "https://food.ec.europa.eu/plants/new-genomic-techniques_en"
+            },
+            {
+              "titre": "Réussir",
+              "url": "https://www.reussir.fr/feu-vert-aux-ngt-ou-nbt-le-parlement-europeen-valide-definitivement-laccord"
+            },
+            {
+              "titre": "EU Agri-Food Platform",
+              "url": "https://transition-pathways.europa.eu/agri-food/legislation/european-parliament-adopts-new-rules-genomic-techniques-plants"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Biodiversité",
+          "texte": "Le traité international sur la haute mer (accord BBNJ) est entré en vigueur le 17 janvier 2026, après plus de 60 ratifications. Il permet de créer des aires marines protégées dans les eaux internationales. L'objectif mondial adopté en 2022 (accord de Kunming-Montréal) est de protéger 30 % des terres et des mers d'ici 2030.",
+          "sources": [
+            {
+              "titre": "Vie publique",
+              "url": "https://www.vie-publique.fr/en-bref/288478-entree-en-vigueur-du-traite-sur-la-haute-mer-le-17-janvier-2026"
+            }
+          ],
+          "a_verifier": false
+        }
+      ],
+      "jalons_2026_2046": [
+        {
+          "date": "2027",
+          "jalon": "Première autorisation possible d'un vaccin anticancer à ARN (mélanome)",
+          "statut": "Espéré",
+          "type": "objectif"
+        },
+        {
+          "date": "2027",
+          "jalon": "Premières thérapies CRISPR in vivo sur le marché (angiœdème héréditaire)",
+          "statut": "En cours d'autorisation",
+          "type": "en_cours"
+        },
+        {
+          "date": "Mi-2028",
+          "jalon": "Application du règlement européen sur les NGT",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2030",
+          "jalon": "Objectif « 30 × 30 » : 30 % des terres et des mers protégées",
+          "statut": "Objectif mondial",
+          "type": "objectif"
+        },
+        {
+          "date": "Années 2030",
+          "jalon": "Vaccins ARN pour d'autres cancers, édition génétique de maladies plus fréquentes (cholestérol, cœur)",
+          "statut": "Scénario",
+          "type": "scenario"
+        },
+        {
+          "date": "2050",
+          "jalon": "Horizon des projections sur la résistance aux antibiotiques, qui pourrait devenir une des premières causes de décès",
+          "statut": "Scénario à éviter",
+          "type": "scenario"
+        }
+      ],
+      "idees_scenographie": [
+        "Une extraction d'ADN de fraise en direct (liquide vaisselle, sel, alcool) : on voit l'ADN à l'œil nu.",
+        "Une maquette géante de la double hélice avec des « ciseaux CRISPR » qui découpent une séquence.",
+        "Une frise « d'un vaccin Covid à un vaccin anticancer » : la même technologie en six ans.",
+        "Un mur de la biodiversité : espèces disparues, espèces sauvées, espèces de Charente-Maritime (marais, estran).",
+        "Un débat à voter : « Faut-il autoriser les plantes éditées génétiquement ? », avec les arguments des deux côtés."
+      ]
+    },
+    {
+      "id": "politique",
+      "numero": 3,
+      "nom": "Politique",
+      "couleur": "#ff6b6b",
+      "resume": "Fin 2026, le monde compte deux guerres majeures (Ukraine, Iran), une COP climat qui s'est terminée sans accord politique, et la France entre dans la campagne présidentielle d'avril 2027. Cette salle doit rester neutre : montrer les faits et les questions ouvertes, sans prendre parti.",
+      "notions": [
+        {
+          "titre": "Comment fonctionne une démocratie",
+          "texte": "Séparation des pouvoirs, élections, rôle des médias et de la justice."
+        },
+        {
+          "titre": "L'Union européenne",
+          "texte": "Commission, Parlement, Conseil ; ce qui se décide à Bruxelles et ce qui se décide à Paris ; l'élargissement."
+        },
+        {
+          "titre": "Les États-Unis",
+          "texte": "Président, Congrès (Chambre des représentants et Sénat), élections de mi-mandat."
+        },
+        {
+          "titre": "L'ordre mondial",
+          "texte": "ONU, OTAN, rivalité États-Unis–Chine, poids des pays émergents (BRICS)."
+        },
+        {
+          "titre": "Les COP",
+          "texte": "Chaque année, les pays de l'ONU négocient sur le climat. Les décisions se prennent au consensus, donc un petit groupe de pays peut tout bloquer."
+        },
+        {
+          "titre": "Démographie",
+          "texte": "Natalité, vieillissement, migrations, et leurs effets sur les retraites et la santé."
+        },
+        {
+          "titre": "Démocratie et numérique",
+          "texte": "Désinformation, fausses vidéos créées par IA (deepfakes), régulation des réseaux sociaux."
+        }
+      ],
+      "frise_2006_2026": [
+        {
+          "annee": "2007",
+          "etape": "Nicolas Sarkozy élu président ; signature du traité de Lisbonne (UE)"
+        },
+        {
+          "annee": "2008",
+          "etape": "Crise financière mondiale (faillite de Lehman Brothers) ; Barack Obama élu"
+        },
+        {
+          "annee": "2010–2011",
+          "etape": "Printemps arabe"
+        },
+        {
+          "annee": "2011",
+          "etape": "La population mondiale atteint 7 milliards"
+        },
+        {
+          "annee": "2012",
+          "etape": "François Hollande élu"
+        },
+        {
+          "annee": "2013",
+          "etape": "La Croatie devient le 28e membre de l'UE"
+        },
+        {
+          "annee": "2014",
+          "etape": "La Russie annexe la Crimée"
+        },
+        {
+          "annee": "2015",
+          "etape": "Attentats de Paris ; accord de Paris sur le climat (COP21)"
+        },
+        {
+          "annee": "2016",
+          "etape": "Référendum du Brexit ; Donald Trump élu"
+        },
+        {
+          "annee": "2017",
+          "etape": "Emmanuel Macron élu (réélu en 2022)"
+        },
+        {
+          "annee": "2020",
+          "etape": "Le Royaume-Uni quitte l'UE ; confinements liés au Covid"
+        },
+        {
+          "annee": "2022",
+          "etape": "La Russie envahit l'Ukraine ; la population mondiale atteint 8 milliards"
+        },
+        {
+          "annee": "2023",
+          "etape": "Attaque du Hamas le 7 octobre et guerre à Gaza"
+        },
+        {
+          "annee": "2024",
+          "etape": "Donald Trump réélu ; dissolution de l'Assemblée nationale en France"
+        },
+        {
+          "annee": "2025",
+          "etape": "En France, plus de décès que de naissances, une première depuis 1945"
+        },
+        {
+          "annee": "2026",
+          "etape": "Guerre en Iran ; échec de la COP31 ; élections de mi-mandat aux États-Unis"
+        }
+      ],
+      "situation_fin_2026": [
+        {
+          "sujet": "France",
+          "texte": "La présidentielle aura lieu le 18 avril 2027 (1er tour) et le 2 mai 2027 (2nd tour). Il faut être inscrit sur les listes électorales au plus tard le 12 mars 2027.",
+          "sources": [
+            {
+              "titre": "info.gouv.fr",
+              "url": "https://www.info.gouv.fr/actualite/tout-ce-qu-il-faut-savoir-sur-l-election-presidentielle"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Démographie française",
+          "texte": "En 2025, la France a compté 645 000 naissances pour 651 000 décès. C'est la première fois depuis la fin de la Seconde Guerre mondiale qu'il y a plus de décès que de naissances.",
+          "sources": [
+            {
+              "titre": "Insee",
+              "url": "https://www.insee.fr/fr/statistiques/8719824"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "États-Unis",
+          "texte": "Les élections de mi-mandat ont eu lieu le 3 novembre 2026, pour renouveler la Chambre des représentants et une partie du Sénat. Résultats à vérifier au moment de l'affichage, auprès d'une source officielle ou d'une agence de presse.",
+          "sources": [],
+          "a_verifier": true
+        },
+        {
+          "sujet": "Ukraine",
+          "texte": "La guerre lancée par la Russie en février 2022 continue. En novembre 2026, il n'y avait pas de cessez-le-feu général ; des négociations sous médiation américaine ont repris à Abou Dhabi après huit mois d'interruption, avec des positions encore très éloignées sur le Donbass.",
+          "sources": [
+            {
+              "titre": "Le360 / AFP",
+              "url": "https://fr.le360.ma/monde/guerre-en-ukraine-reprise-des-pourparlers-entre-kiev-et-moscou-a-abou-dhabi-sous-mediation_WOXZ4N2I6BGFLBQAMCJI4ATVDM/"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Moyen-Orient",
+          "texte": "Le 28 février 2026, les États-Unis et Israël ont bombardé l'Iran et tué le guide suprême Ali Khamenei. Le conflit a perturbé le détroit d'Ormuz et le prix du pétrole ; un accord États-Unis–Iran a été signé en juin, mais des affrontements ont repris pendant l'été.",
+          "sources": [
+            {
+              "titre": "El Universal",
+              "url": "https://www.eluniversal.com.co/mundo/2026/05/28/cronologia-de-la-guerra-en-iran-asi-transcurrieron-los-primeros-tres-meses-del-conflicto/"
+            },
+            {
+              "titre": "Universalis",
+              "url": "https://www.universalis.fr/chronologie/iran/"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Union européenne",
+          "texte": "Le rapport du 4 novembre 2026 place le Monténégro en tête des candidats ; il pourrait devenir le 28e État membre d'ici 2028. L'Albanie, la Moldavie et l'Ukraine suivent.",
+          "sources": [
+            {
+              "titre": "Vie publique",
+              "url": "https://www.vie-publique.fr/en-bref/305245-elargissement-de-lue-quelles-perspectives-apres-2026"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Climat",
+          "texte": "La COP31 d'Antalya (Turquie, 9–22 novembre 2026) s'est achevée sans accord sur le « Pacte d'Antalya », rejeté notamment par l'UE et le Royaume-Uni faute de références claires à la sortie des énergies fossiles. Des décisions ont tout de même été prises sur l'adaptation, la transition juste et la finance.",
+          "sources": [
+            {
+              "titre": "Carbon Brief",
+              "url": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya-"
+            },
+            {
+              "titre": "BBVA",
+              "url": "https://www.bbva.com/en/sustainability/conclusions-from-cop31-partial-agreements-and-differences-regarding-climate-goals/"
+            }
+          ],
+          "a_verifier": false
+        }
+      ],
+      "jalons_2026_2046": [
+        {
+          "date": "18 avril et 2 mai 2027",
+          "jalon": "Élection présidentielle française",
+          "statut": "Dates officielles",
+          "type": "prevu"
+        },
+        {
+          "date": "2027",
+          "jalon": "COP32",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "Novembre 2028",
+          "jalon": "Élection présidentielle américaine",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2028",
+          "jalon": "Adhésion possible du Monténégro, 28e membre de l'UE",
+          "statut": "Objectif",
+          "type": "objectif"
+        },
+        {
+          "date": "Juin 2029",
+          "jalon": "Élections européennes",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2030",
+          "jalon": "Échéance des objectifs de développement durable de l'ONU (Agenda 2030)",
+          "statut": "Échéance fixée",
+          "type": "objectif"
+        },
+        {
+          "date": "2032, 2037, 2042",
+          "jalon": "Présidentielles françaises suivantes (si le mandat reste de 5 ans)",
+          "statut": "Calendrier théorique",
+          "type": "prevu"
+        },
+        {
+          "date": "2035",
+          "jalon": "Objectif des pays de l'OTAN : 5 % du PIB consacré à la défense",
+          "statut": "Engagement de 2025",
+          "type": "objectif"
+        },
+        {
+          "date": "2026–2046",
+          "jalon": "Fin des guerres en Ukraine et au Moyen-Orient, évolution de l'UE, place de la Chine",
+          "statut": "Questions ouvertes",
+          "type": "question_ouverte"
+        }
+      ],
+      "idees_scenographie": [
+        "Une carte du monde interactive : guerres, alliances, pays membres de l'UE, à colorier année par année jusqu'en 2046.",
+        "Une pyramide des âges de la France en 2026 comparée à la projection de l'Insee pour 2046.",
+        "Un atelier « vrai ou deepfake ? » : reconnaître une image ou une vidéo créée par IA.",
+        "Une simulation de COP : chaque visiteur représente un pays et doit obtenir un consensus.",
+        "Un isoloir et une urne pour expliquer le vote, les deux tours et le rôle du Conseil constitutionnel."
+      ]
+    },
+    {
+      "id": "culture",
+      "numero": 4,
+      "nom": "Culture et mode de vie",
+      "couleur": "#f783ac",
+      "resume": "La culture de 2026 à 2046 se joue entre de grands événements sportifs (JO de 2028, 2030 et 2032), l'IA qui entre dans la création artistique, et un travail de plus en plus hybride.",
+      "notions": [
+        {
+          "titre": "Sport et société",
+          "texte": "Les grandes compétitions comme vitrines des pays, leur coût, leur bilan carbone."
+        },
+        {
+          "titre": "Esport",
+          "texte": "Compétitions de jeux vidéo professionnelles, clubs, salaires, audiences ; est-ce un sport ?"
+        },
+        {
+          "titre": "IA et création",
+          "texte": "Images, musiques, voix et vidéos générées par IA. Qui est l'auteur ? Faut-il payer les artistes dont les œuvres ont servi à entraîner l'IA ?"
+        },
+        {
+          "titre": "Travail",
+          "texte": "Télétravail, semaine de 4 jours, métiers qui changent avec l'IA et les robots."
+        },
+        {
+          "titre": "Consommation",
+          "texte": "Seconde main, réparation, abonnements et streaming, achats en ligne, « fast fashion »."
+        }
+      ],
+      "frise_2006_2026": [
+        {
+          "annee": "2006",
+          "etape": "Naissance de Twitter, Facebook s'ouvre à tous ; l'Italie gagne la Coupe du monde (coup de tête de Zidane)"
+        },
+        {
+          "annee": "2008",
+          "etape": "Lancement de Spotify, Airbnb et Vinted ; JO de Pékin"
+        },
+        {
+          "annee": "2009",
+          "etape": "Sortie de League of Legends, futur pilier de l'esport"
+        },
+        {
+          "annee": "2010",
+          "etape": "Lancement d'Instagram ; l'Espagne championne du monde"
+        },
+        {
+          "annee": "2011",
+          "etape": "Lancement de Twitch, la plateforme de streaming de jeux vidéo"
+        },
+        {
+          "annee": "2012",
+          "etape": "JO de Londres"
+        },
+        {
+          "annee": "2017",
+          "etape": "Fortnite ; TikTok se lance à l'international"
+        },
+        {
+          "annee": "2018",
+          "etape": "La France championne du monde de football"
+        },
+        {
+          "annee": "2020",
+          "etape": "Confinement : télétravail massif, explosion du streaming et du jeu en ligne"
+        },
+        {
+          "annee": "2022",
+          "etape": "ChatGPT rend l'IA accessible à tous ; l'Argentine championne du monde"
+        },
+        {
+          "annee": "2024",
+          "etape": "JO de Paris"
+        },
+        {
+          "annee": "2026",
+          "etape": "JO d'hiver de Milan-Cortina ; Coupe du monde à 48 équipes gagnée par l'Espagne ; accords entre maisons de disques et IA musicales"
+        }
+      ],
+      "situation_fin_2026": [
+        {
+          "sujet": "Football",
+          "texte": "L'Espagne a gagné la Coupe du monde 2026 (États-Unis, Canada, Mexique) en battant l'Argentine 1-0 après prolongation, le 19 juillet ; c'était la première édition à 48 équipes. L'Espagne devient le premier pays à détenir en même temps les titres mondiaux masculin et féminin.",
+          "sources": [
+            {
+              "titre": "FFF",
+              "url": "https://www.fff.fr/article/16957-tout-sur-la-coupe-du-monde-fifa-2026.html"
+            },
+            {
+              "titre": "FIFA",
+              "url": "https://inside.fifa.com/fr/news/coupe-du-monde-2026-nouveaux-records-double-inedit-espagne"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "JO",
+          "texte": "Les Jeux d'hiver de Milan-Cortina ont eu lieu en février 2026.",
+          "sources": [],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Esport",
+          "texte": "Les premiers Jeux olympiques de l'esport, prévus à Riyad en 2027, ont été abandonnés : le CIO et l'Arabie saoudite ont mis fin à leur partenariat fin 2025. En mai 2026, le projet était toujours à l'arrêt.",
+          "sources": [
+            {
+              "titre": "CIO",
+              "url": "https://www.olympics.com/cio/news/declaration-du-cio-concernant-les-jeux-olympiques-de-l-e-sport"
+            },
+            {
+              "titre": "Francs Jeux",
+              "url": "https://www.francsjeux.com/en/2026/05/19/The-Olympic-Games-of-sport%3A-a-construction-site-at-a-standstill/111028/"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "IA et musique",
+          "texte": "Après des procès lancés en 2024, les grandes maisons de disques ont signé des accords de licence avec les générateurs de musique Udio et Suno. En France, des sociétés d'artistes (Adami, Spedidam) contestent ces accords et demandent l'autorisation et la rémunération de chaque artiste.",
+          "sources": [
+            {
+              "titre": "Next",
+              "url": "https://next.ink/210772/ia-dans-la-musique-apres-udio-warner-signe-avec-suno/"
+            },
+            {
+              "titre": "Billboard France",
+              "url": "https://fr.billboard.com/ladami-et-la-spedidam-sopposent-a-laccord-entre-universal-music-et-udio"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Travail",
+          "texte": "En France, le télétravail se fait le plus souvent sur deux jours par semaine. Une étude Insee de mai 2026 montre qu'il a augmenté la productivité des entreprises qui l'ont gardé après le Covid.",
+          "sources": [
+            {
+              "titre": "Insee",
+              "url": "https://www.insee.fr/fr/statistiques/8990749"
+            }
+          ],
+          "a_verifier": false
+        }
+      ],
+      "jalons_2026_2046": [
+        {
+          "date": "Juillet 2028",
+          "jalon": "JO d'été de Los Angeles",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "Février 2030",
+          "jalon": "JO d'hiver dans les Alpes françaises",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2030",
+          "jalon": "Coupe du monde de football (Maroc, Espagne, Portugal), centenaire de la compétition",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2032",
+          "jalon": "JO d'été de Brisbane (Australie)",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2034",
+          "jalon": "Coupe du monde de football en Arabie saoudite",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "À définir",
+          "jalon": "Premiers Jeux olympiques de l'esport, nouveau format",
+          "statut": "En suspens",
+          "type": "incertain"
+        },
+        {
+          "date": "Années 2030",
+          "jalon": "Films, séries et jeux vidéo produits en grande partie avec l'IA ; règles sur les droits d'auteur",
+          "statut": "Scénario",
+          "type": "scenario"
+        },
+        {
+          "date": "2026–2046",
+          "jalon": "Semaine de 4 jours généralisée ou non, place du télétravail",
+          "statut": "Question ouverte",
+          "type": "question_ouverte"
+        }
+      ],
+      "idees_scenographie": [
+        "Un mur des médailles et des trophées 2026–2046, à compléter au fil des compétitions.",
+        "Une borne d'arcade qui retrace l'histoire de l'esport, avec un mini-tournoi pour les visiteurs.",
+        "Un quiz « humain ou IA ? » : deviner si un tableau, une musique ou un texte a été fait par une personne ou par une IA.",
+        "Un bureau de 2026 et un bureau de 2046 côte à côte : ce qui a changé dans la façon de travailler.",
+        "Une garde-robe circulaire : un vêtement neuf face à un vêtement réparé ou de seconde main, avec leur bilan en eau et en CO₂."
+      ]
+    },
+    {
+      "id": "it",
+      "numero": 5,
+      "nom": "IT : IA, robotique, réseaux, cybersécurité, quantique",
+      "couleur": "#b197fc",
+      "resume": "Entre 2026 et 2030, l'informatique franchit trois caps : l'IA encadrée par la loi européenne, les premiers robots humanoïdes en usine, et la course à l'ordinateur quantique qui oblige à changer toute la cryptographie d'ici 2030.",
+      "notions": [
+        {
+          "titre": "IA générative et agents",
+          "texte": "Un modèle de langage prédit la suite d'un texte ; un « agent » enchaîne des actions seul (chercher, coder, remplir un formulaire). Limites : erreurs (« hallucinations »), biais, consommation d'énergie des data centers."
+        },
+        {
+          "titre": "Robotique",
+          "texte": "Capteurs + actionneurs + programme. Des bras industriels classiques aux robots humanoïdes qui apprennent en observant."
+        },
+        {
+          "titre": "Réseaux",
+          "texte": "Fibre, 5G puis 6G, internet par satellite, câbles sous-marins (99 % du trafic intercontinental passe par eux)."
+        },
+        {
+          "titre": "Cybersécurité",
+          "texte": "Rançongiciels, hameçonnage, attaques contre les hôpitaux et les collectivités ; chiffrement, authentification à deux facteurs."
+        },
+        {
+          "titre": "Ordinateur quantique",
+          "texte": "Il calcule avec des qubits qui peuvent être 0 et 1 à la fois. Un qubit « physique » fait beaucoup d'erreurs ; il en faut des dizaines ou des centaines pour former un qubit « logique » fiable."
+        },
+        {
+          "titre": "Cryptographie post-quantique",
+          "texte": "De nouveaux algorithmes que même un ordinateur quantique ne saura pas casser."
+        },
+        {
+          "titre": "Puces",
+          "texte": "Gravure en 2 nm, dépendance mondiale à Taïwan, souveraineté numérique européenne."
+        }
+      ],
+      "frise_2006_2026": [
+        {
+          "annee": "2006",
+          "etape": "Amazon lance AWS : début du cloud"
+        },
+        {
+          "annee": "2007",
+          "etape": "Premier iPhone"
+        },
+        {
+          "annee": "2008",
+          "etape": "Premier téléphone Android ; publication du principe du Bitcoin"
+        },
+        {
+          "annee": "2010",
+          "etape": "Stuxnet, premier virus connu qui sabote des installations industrielles"
+        },
+        {
+          "annee": "2012",
+          "etape": "La 4G arrive en France ; l'apprentissage profond (réseau AlexNet) relance l'IA"
+        },
+        {
+          "annee": "2013",
+          "etape": "Révélations d'Edward Snowden sur la surveillance de masse"
+        },
+        {
+          "annee": "2016",
+          "etape": "L'IA AlphaGo bat le champion du monde de go"
+        },
+        {
+          "annee": "2017",
+          "etape": "Invention du « Transformer », la base des IA actuelles ; rançongiciel WannaCry"
+        },
+        {
+          "annee": "2018",
+          "etape": "Entrée en application du RGPD en Europe"
+        },
+        {
+          "annee": "2019",
+          "etape": "Premiers satellites Starlink ; Google annonce la « suprématie quantique »"
+        },
+        {
+          "annee": "2020",
+          "etape": "La 5G arrive en France"
+        },
+        {
+          "annee": "2022",
+          "etape": "Lancement de ChatGPT"
+        },
+        {
+          "annee": "2024",
+          "etape": "Adoption de l'AI Act européen"
+        },
+        {
+          "annee": "2026",
+          "etape": "Premiers robots humanoïdes Optimus de série ; report d'une partie de l'AI Act"
+        }
+      ],
+      "situation_fin_2026": [
+        {
+          "sujet": "Loi européenne sur l'IA (AI Act)",
+          "texte": "Les règles sur les grands modèles d'IA s'appliquent depuis août 2025. Le règlement « omnibus numérique », entré en vigueur le 27 juillet 2026, repousse au 2 décembre 2027 les obligations pour les IA à haut risque (recrutement, éducation, justice…) et au 2 août 2028 celles pour l'IA intégrée dans des produits comme les machines ou les jouets.",
+          "sources": [
+            {
+              "titre": "donneespersonnelles.fr",
+              "url": "https://donneespersonnelles.fr/omnibus-numerique-ia"
+            },
+            {
+              "titre": "Commission européenne",
+              "url": "https://digital-strategy.ec.europa.eu/fr/news/ai-omnibus-enters-force"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Robots humanoïdes",
+          "texte": "Tesla a lancé la fabrication de ses premiers robots Optimus « de série » à Fremont (Californie), sans calendrier de vente ni volumes annoncés. Des humanoïdes de Figure AI ont travaillé dans l'usine BMW de Spartanburg, mais des chercheurs doutent encore de leur rentabilité.",
+          "sources": [
+            {
+              "titre": "L'Automobiliste",
+              "url": "https://lautomobiliste.fr/22/11/2026/tesla-franchit-un-cap-avec-optimus-la-fabrication-des-premiers-robots-humanoides-est-lancee/"
+            },
+            {
+              "titre": "Clubic",
+              "url": "https://www.clubic.com/actualite-627361-les-robots-humanoides-dans-les-usines-automobiles-ne-seraient-finalement-pas-si-utiles-que-ca.html"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Quantique",
+          "texte": "IBM prévoit un système de 1 040 qubits en 2027 en reliant deux processeurs Nighthawk, et vise toujours son ordinateur tolérant aux erreurs Starling pour 2029. Starling doit compter 200 qubits logiques, puis Blue Jay 2 000 qubits logiques à partir de 2033. En mars 2026, Google a ajouté les atomes neutres à ses qubits supraconducteurs.",
+          "sources": [
+            {
+              "titre": "Le Monde Informatique",
+              "url": "https://lemondeinformatique.fr/donnees-ia/informatique-quantique-ibm-prepare-un-systeme-nigh"
+            },
+            {
+              "titre": "Next",
+              "url": "https://next.ink/187929/le-plan-dibm-pour-des-ordinateurs-quantiques-a-grande-echelle-et-tolerants-aux-erreurs/"
+            },
+            {
+              "titre": "Tech Insider",
+              "url": "https://tech-insider.org/fr/google-ordinateur-quantique-atomes-neutres-pasqal-2026/"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Cybersécurité et quantique",
+          "texte": "L'ANSSI ne qualifiera plus de produits de sécurité sans cryptographie post-quantique à partir de 2027, et demandera de ne plus acheter de solutions non résistantes au quantique en 2030. La raison : des pirates stockent dès aujourd'hui des données chiffrées pour les déchiffrer plus tard.",
+          "sources": [
+            {
+              "titre": "Le Monde Informatique",
+              "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/2025-10-08-l-anssi-lance-le-chantier-de-la-securite-post-quantique"
+            },
+            {
+              "titre": "Clubic",
+              "url": "https://www.clubic.com/actualite-617680-face-a-la-menace-quantique-l-anssi-renforce-ses-exigences-de-certification.html"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Maths et IA",
+          "texte": "Voir le dossier 1 (les IA commencent à produire des démonstrations vérifiées).",
+          "sources": [],
+          "voir_salle": "physique-maths",
+          "a_verifier": false
+        }
+      ],
+      "jalons_2026_2046": [
+        {
+          "date": "2027",
+          "jalon": "IBM : système quantique de plus de 1 000 qubits",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2027",
+          "jalon": "ANSSI : fin des qualifications de produits sans cryptographie post-quantique",
+          "statut": "Annoncé",
+          "type": "prevu"
+        },
+        {
+          "date": "2 décembre 2027",
+          "jalon": "AI Act : règles pour les IA à haut risque",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2028",
+          "jalon": "AI Act : règles pour l'IA intégrée aux produits",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2029",
+          "jalon": "IBM Starling, premier ordinateur quantique tolérant aux erreurs annoncé",
+          "statut": "Objectif",
+          "type": "objectif"
+        },
+        {
+          "date": "Vers 2030",
+          "jalon": "Premiers réseaux 6G ; fin du réseau téléphonique en cuivre en France",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2030",
+          "jalon": "Achats « quantum-safe » obligatoires recommandés par l'ANSSI",
+          "statut": "Annoncé",
+          "type": "prevu"
+        },
+        {
+          "date": "2033",
+          "jalon": "IBM Blue Jay, 2 000 qubits logiques",
+          "statut": "Objectif",
+          "type": "objectif"
+        },
+        {
+          "date": "Années 2030",
+          "jalon": "« Q-Day » : jour où un ordinateur quantique casse le chiffrement actuel",
+          "statut": "Scénario",
+          "type": "scenario"
+        },
+        {
+          "date": "2026–2046",
+          "jalon": "Robots humanoïdes à la maison, IA générale, impact sur l'emploi",
+          "statut": "Questions ouvertes",
+          "type": "question_ouverte"
+        }
+      ],
+      "idees_scenographie": [
+        "Un atelier hameçonnage : trouver les pièges dans de faux mails et SMS.",
+        "Une démo de chiffrement : chiffre de César à la main, puis explication de RSA et de pourquoi le quantique le menace.",
+        "Un robot Raspberry Pi programmé par le groupe (suivi de ligne, reconnaissance d'objets) pour montrer capteurs et actionneurs.",
+        "Un schéma géant d'internet : de la box à la fibre, aux câbles sous-marins et aux satellites.",
+        "Une « machine à qubits » : pièce qui tourne (superposition) puis tombe (mesure), pour expliquer le quantique simplement."
+      ]
+    },
+    {
+      "id": "espace",
+      "numero": 6,
+      "nom": "Espace",
+      "couleur": "#4dabf7",
+      "resume": "En avril 2026, des humains sont retournés autour de la Lune pour la première fois depuis 1972. La décennie suivante sera celle de la course à l'alunissage entre les États-Unis (2028) et la Chine (2030), et de la fin de la Station spatiale internationale (2030).",
+      "notions": [
+        {
+          "titre": "Orbite et gravité",
+          "texte": "Pourquoi un satellite « tombe » sans jamais toucher le sol ; vitesse d'environ 28 000 km/h en orbite basse."
+        },
+        {
+          "titre": "Fusées",
+          "texte": "Étages, carburant, et la révolution des fusées réutilisables qui font baisser les prix."
+        },
+        {
+          "titre": "Ravitaillement en orbite",
+          "texte": "Remplir le réservoir d'un vaisseau dans l'espace, indispensable pour aller loin."
+        },
+        {
+          "titre": "Fenêtres de tir vers Mars",
+          "texte": "La Terre et Mars ne sont bien alignées que tous les 26 mois ; le voyage dure 7 à 9 mois."
+        },
+        {
+          "titre": "Stations spatiales",
+          "texte": "Vivre en apesanteur, recherche scientifique, et passage du public au privé."
+        },
+        {
+          "titre": "Exploration robotique",
+          "texte": "Sondes, rovers, télescopes, et la recherche de vie ailleurs."
+        },
+        {
+          "titre": "Problèmes nouveaux",
+          "texte": "Débris spatiaux, méga-constellations de satellites, rivalités entre puissances."
+        }
+      ],
+      "frise_2006_2026": [
+        {
+          "annee": "2006",
+          "etape": "Pluton perd son statut de planète et devient « planète naine »"
+        },
+        {
+          "annee": "2008",
+          "etape": "SpaceX atteint l'orbite pour la première fois (Falcon 1)"
+        },
+        {
+          "annee": "2012",
+          "etape": "Le rover Curiosity se pose sur Mars ; saut de Felix Baumgartner depuis la stratosphère"
+        },
+        {
+          "annee": "2014",
+          "etape": "Le robot Philae (mission Rosetta) se pose sur une comète"
+        },
+        {
+          "annee": "2015",
+          "etape": "La sonde New Horizons survole Pluton ; premier atterrissage d'une fusée Falcon 9"
+        },
+        {
+          "annee": "2016–2017",
+          "etape": "Thomas Pesquet passe six mois dans l'ISS"
+        },
+        {
+          "annee": "2019",
+          "etape": "La Chine se pose sur la face cachée de la Lune (Chang'e 4)"
+        },
+        {
+          "annee": "2020",
+          "etape": "Premier vol habité d'une capsule privée (Crew Dragon)"
+        },
+        {
+          "annee": "2021",
+          "etape": "Le rover Perseverance et l'hélicoptère Ingenuity sur Mars ; lancement du télescope James Webb ; station chinoise Tiangong"
+        },
+        {
+          "annee": "2023",
+          "etape": "L'Inde se pose près du pôle sud de la Lune"
+        },
+        {
+          "annee": "2024",
+          "etape": "Premier vol d'Ariane 6 ; SpaceX rattrape un booster Starship avec les bras de sa tour"
+        },
+        {
+          "annee": "2026",
+          "etape": "Artemis II : des astronautes autour de la Lune pour la première fois depuis 1972"
+        }
+      ],
+      "situation_fin_2026": [
+        {
+          "sujet": "Artemis II",
+          "texte": "Partie le 1er avril 2026, la mission a duré 9 jours et 1 heure et a parcouru environ 1,12 million de km autour de la Lune. L'équipage a amerri sans problème dans le Pacifique.",
+          "sources": [
+            {
+              "titre": "NASA",
+              "url": "https://ntrs.nasa.gov/api/citations/20260008921/downloads/IAC-26-111000.pdf"
+            },
+            {
+              "titre": "ABC News",
+              "url": "https://www.goodmorningamerica.com/news/story/nasa-after-artemis-ii-crew-completes-historic-moon-132000198"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Programme Artemis réorganisé",
+          "texte": "Artemis III (2027) ne se posera pas sur la Lune ; ce sera un test de rendez-vous en orbite terrestre avec les atterrisseurs de SpaceX et Blue Origin. Le premier alunissage est désormais prévu avec Artemis IV en 2028.",
+          "sources": [
+            {
+              "titre": "Cité de l'espace",
+              "url": "https://www.cite-espace.com/actualites-spatiales/artemis-iii-ne-sera-posera-pas-sur-la-lune/"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Chine",
+          "texte": "En novembre 2026, la Chine a confirmé son objectif d'alunissage habité d'ici 2030, avec deux fusées Longue Marche 10 : l'une pour le vaisseau Mengzhou et ses trois astronautes, l'autre pour l'atterrisseur Lanyue.",
+          "sources": [
+            {
+              "titre": "Softonic",
+              "url": "https://fr.softonic.com/articles/la-chine-precise-sa-mission-lunaire-habitee-alunissage-vise-dici-2030"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Starship et Mars",
+          "texte": "Elon Musk annonçait un Starship non habité vers Mars à la fenêtre de fin 2026. En réalité, après treize vols d'essai sous-orbitaux, SpaceX ne tentait sa première mise en orbite qu'au 14e vol, fin septembre 2026. Bon exemple de l'écart entre annonces et réalité.",
+          "sources": [
+            {
+              "titre": "Futura",
+              "url": "https://www.futura-sciences.com/sciences/actualites/astronautique-elon-musk-promet-voyage-vers-mars-2026-mais-son-starship-il-vraiment-pret-129787/"
+            },
+            {
+              "titre": "Cité de l'espace",
+              "url": "https://www.cite-espace.com/actualites-spatiales/spacex-starship-sur-orbite/"
+            }
+          ],
+          "a_verifier": true
+        },
+        {
+          "sujet": "ISS",
+          "texte": "La station, habitée sans interruption depuis 25 ans, doit être désorbitée en 2030. La première station privée, Haven-1 de Vast, n'est plus attendue avant le premier trimestre 2027.",
+          "sources": [
+            {
+              "titre": "Dawn / AFP",
+              "url": "https://www.dawn.com/news/amp/2005309"
+            },
+            {
+              "titre": "ISDC",
+              "url": "https://isdc.nss.org/?p=8768"
+            }
+          ],
+          "a_verifier": false
+        }
+      ],
+      "jalons_2026_2046": [
+        {
+          "date": "2027",
+          "jalon": "Artemis III : test de rendez-vous en orbite terrestre",
+          "statut": "Prévu par la NASA",
+          "type": "prevu"
+        },
+        {
+          "date": "2027",
+          "jalon": "Haven-1, première station spatiale privée ; premier module d'Axiom",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2028",
+          "jalon": "Artemis IV : premiers humains sur la Lune depuis 1972",
+          "statut": "Objectif NASA",
+          "type": "objectif"
+        },
+        {
+          "date": "2029",
+          "jalon": "Chine : vol d'essai non habité Mengzhou + Lanyue vers la Lune",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2030",
+          "jalon": "Chine : premiers taikonautes sur la Lune",
+          "statut": "Objectif",
+          "type": "objectif"
+        },
+        {
+          "date": "2030",
+          "jalon": "Désorbitation de l'ISS au-dessus du Pacifique",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2030–2031",
+          "jalon": "Arrivée des sondes Europa Clipper (NASA) et JUICE (ESA) autour de Jupiter",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "Années 2030",
+          "jalon": "Base lunaire permanente, missions annuelles vers la Lune",
+          "statut": "Scénario",
+          "type": "scenario"
+        },
+        {
+          "date": "Années 2030–2040",
+          "jalon": "Premiers humains sur Mars",
+          "statut": "Scénario lointain",
+          "type": "scenario"
+        }
+      ],
+      "idees_scenographie": [
+        "Une maquette à l'échelle des fusées : Saturn V, SLS, Starship, Ariane 6, Longue Marche 10, à côté d'une silhouette humaine.",
+        "Une frise « course à la Lune 2.0 » : États-Unis et Chine, mission par mission, avec les dates prévues et les dates réelles.",
+        "Une fusée à eau lancée dans la cour pour expliquer l'action-réaction.",
+        "Un coin « vivre dans l'ISS » : nourriture lyophilisée, toilettes spatiales, sommeil en apesanteur.",
+        "Une carte des débris autour de la Terre, avec le nombre de satellites lancés chaque année."
+      ]
+    },
+    {
+      "id": "energie-climat",
+      "numero": 7,
+      "nom": "Énergie, climat, électricité et transport",
+      "couleur": "#ffa94d",
+      "resume": "2026 devrait être la deuxième année la plus chaude jamais mesurée et dépasser +1,5 °C, alors que les grandes décisions énergétiques françaises (EPR2, éolien en mer au large d'Oléron) se jouent entre fin 2026 et 2038. C'est la salle la plus proche de La Rochelle.",
+      "notions": [
+        {
+          "titre": "Effet de serre",
+          "texte": "Le CO₂ et le méthane retiennent la chaleur ; la Terre s'est réchauffée d'environ 1,3 à 1,5 °C depuis l'ère préindustrielle.",
+          "categorie": "Climat et environnement"
+        },
+        {
+          "titre": "Couche d'ozone",
+          "texte": "Ce n'est pas la même chose que l'effet de serre. Le trou dans la couche d'ozone, causé par les CFC (anciens gaz de frigos et aérosols), se répare depuis le protocole de Montréal (1987). Selon l'ONU, elle devrait retrouver son niveau de 1980 vers 2040 sur la plupart du globe, 2045 en Arctique et 2066 en Antarctique. C'est un exemple rare de problème mondial en voie de résolution.",
+          "categorie": "Climat et environnement"
+        },
+        {
+          "titre": "Fonte des glaces",
+          "texte": "Les glaciers de montagne et les calottes du Groenland et de l'Antarctique fondent ; le niveau de la mer est monté d'environ 20 cm depuis 1900. La banquise qui fond ne fait pas monter la mer, contrairement aux glaciers terrestres.",
+          "categorie": "Climat et environnement"
+        },
+        {
+          "titre": "Biodiversité et pollution",
+          "texte": "Voir aussi le dossier 2.",
+          "categorie": "Climat et environnement",
+          "voir_salle": "biologie-sante"
+        },
+        {
+          "titre": "Les COP",
+          "texte": "Voir le dossier 3 pour l'échec de la COP31.",
+          "categorie": "Climat et environnement",
+          "voir_salle": "politique"
+        },
+        {
+          "titre": "Éolien terrestre et en mer",
+          "texte": "Plus de vent et plus régulier en mer ; éolien « posé » (fixé au fond) ou « flottant ».",
+          "categorie": "Électricité"
+        },
+        {
+          "titre": "Solaire",
+          "texte": "Panneaux photovoltaïques, la source d'électricité qui progresse le plus vite au monde.",
+          "categorie": "Électricité"
+        },
+        {
+          "titre": "Géothermie",
+          "texte": "Récupérer la chaleur du sous-sol pour chauffer des villes (réseaux de chaleur en Île-de-France) ou produire de l'électricité ; en Alsace, on peut aussi en extraire du lithium.",
+          "categorie": "Électricité"
+        },
+        {
+          "titre": "Nucléaire",
+          "texte": "Fission (centrales actuelles, EPR2, petits réacteurs modulaires) et fusion (dossier 1).",
+          "categorie": "Électricité",
+          "voir_salle": "physique-maths"
+        },
+        {
+          "titre": "Stockage et réseau",
+          "texte": "Batteries, stations de pompage, hydrogène ; équilibrer production et consommation à chaque seconde.",
+          "categorie": "Électricité"
+        },
+        {
+          "titre": "Transports en commun",
+          "texte": "Trains, RER métropolitains, bus, vélo. La Rochelle a lancé en 1976 l'un des premiers services de vélos en libre-service au monde.",
+          "categorie": "Transports et ressources"
+        },
+        {
+          "titre": "Nouvelles technologies",
+          "texte": "Voitures électriques, batteries solides, camions à hydrogène, avions à carburants durables, conduite autonome.",
+          "categorie": "Transports et ressources"
+        },
+        {
+          "titre": "Ressources",
+          "texte": "Lithium, cobalt, cuivre, terres rares (souvent raffinées en Chine), recyclage, eau.",
+          "categorie": "Transports et ressources"
+        }
+      ],
+      "frise_2006_2026": [
+        {
+          "annee": "2006",
+          "etape": "Le film d'Al Gore Une vérité qui dérange popularise le réchauffement (Nobel de la paix 2007 avec le GIEC)"
+        },
+        {
+          "annee": "2007",
+          "etape": "Le TGV bat le record du monde de vitesse sur rail (574,8 km/h) ; lancement de Vélib' à Paris"
+        },
+        {
+          "annee": "2008",
+          "etape": "Première voiture de Tesla, le Roadster"
+        },
+        {
+          "annee": "2009",
+          "etape": "Échec de la COP15 à Copenhague"
+        },
+        {
+          "annee": "2010",
+          "etape": "Tempête Xynthia, très meurtrière en Charente-Maritime"
+        },
+        {
+          "annee": "2011",
+          "etape": "Catastrophe nucléaire de Fukushima (Japon)"
+        },
+        {
+          "annee": "2015",
+          "etape": "Accord de Paris : limiter le réchauffement bien en dessous de 2 °C"
+        },
+        {
+          "annee": "2018",
+          "etape": "Mouvement des gilets jaunes, parti d'une taxe sur les carburants"
+        },
+        {
+          "annee": "2019",
+          "etape": "Premières « funérailles » d'un glacier, l'Okjökull en Islande"
+        },
+        {
+          "annee": "2020",
+          "etape": "Fermeture de la centrale nucléaire de Fessenheim"
+        },
+        {
+          "annee": "2022",
+          "etape": "Crise de l'énergie en Europe ; premier parc éolien en mer français, à Saint-Nazaire"
+        },
+        {
+          "annee": "2023",
+          "etape": "La COP28 appelle pour la première fois à s'éloigner des énergies fossiles"
+        },
+        {
+          "annee": "2024",
+          "etape": "Première année au-delà de +1,5 °C ; l'EPR de Flamanville raccordé au réseau avec douze ans de retard"
+        },
+        {
+          "annee": "2026",
+          "etape": "Deuxième année la plus chaude ; éolien d'Oléron relancé ; révision de la fin du moteur thermique"
+        }
+      ],
+      "situation_fin_2026": [
+        {
+          "sujet": "Température",
+          "texte": "2026 sera très probablement la 2e année la plus chaude jamais mesurée, après 2024, et il est « quasi certain » qu'elle dépasse +1,5 °C, à cause d'un El Niño exceptionnel qui s'ajoute au réchauffement. Octobre 2026 a été le mois d'octobre le plus chaud jamais enregistré. L'objectif de Paris n'est pas officiellement dépassé : il se mesure sur une moyenne d'une vingtaine d'années.",
+          "sources": [
+            {
+              "titre": "DH / AFP",
+              "url": "https://www.dhnet.be/dernieres-depeches/2026/11/06/climat-2026-sera-probablement-la-2e-annee-la-plus-chaude-apres-2024-ZHIJOGLNRBEUJD3K2ECSZAZBUY/"
+            },
+            {
+              "titre": "Anadolu",
+              "url": "https://aa.com.tr/en/environment/2026-set-to-become-2nd-warmest-year-on-record-eus-climate-service-warns/4113924"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Éolien en mer à Oléron",
+          "texte": "Le parc Oléron 1 (1,2 GW), à plus de 35 km des côtes, est relancé dans un nouvel appel d'offres après un premier appel d'offres sans aucun candidat en 2025. Le choix des constructeurs est prévu pour mars 2027. Le projet est contesté par des associations qui craignent pour la faune marine.",
+          "sources": [
+            {
+              "titre": "Préfecture Nouvelle-Aquitaine",
+              "url": "https://www.prefectures-regions.gouv.fr/nouvelle-aquitaine/Grands-dossiers/L-eolien-en-mer-sur-la-facade-Sud-Atlantique"
+            },
+            {
+              "titre": "DREAL Nouvelle-Aquitaine",
+              "url": "https://www.dirm.sud-atlantique.developpement-durable.gouv.fr/IMG/pdf/point_no1_-_actualites_eolien_en_mer.pdf"
+            },
+            {
+              "titre": "Sud Ouest",
+              "url": "https://www.syndicat-energies-renouvelables.fr/wp-content/uploads/2026/05/Sud-Ouest-03-04-2026-Page-12.pdf"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Nucléaire",
+          "texte": "EDF prévoit six réacteurs EPR2 (Penly, Gravelines, Bugey) pour un coût estimé à 72,8 milliards d'euros ; le premier, à Penly, doit démarrer en 2038. La décision finale d'investissement est attendue fin 2026, après le feu vert de Bruxelles sur l'aide de l'État.",
+          "sources": [
+            {
+              "titre": "EDF",
+              "url": "https://www.edf.fr/groupe-edf/espaces-dedies/journalistes/tous-les-communiques-de-presse/edf-presente-son-devis-previsionnel-du-programme-epr2-a-hauteur-de-728-mdeu"
+            },
+            {
+              "titre": "Opera Énergie",
+              "url": "https://opera-energie.com/media/epr2-divergences-entre-france-et-ue/"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "Voitures",
+          "texte": "L'interdiction de vendre des voitures thermiques neuves en 2035 est en cours de révision. Fin 2025, la Commission a proposé de la remplacer par une baisse de 90 % des émissions ; le 4 novembre 2026, la commission environnement du Parlement européen a voté un compromis à 87,5 %. Le texte final n'est pas encore adopté.",
+          "sources": [
+            {
+              "titre": "Futura",
+              "url": "https://www.futura-sciences.com/automobile/actualites/categories-voiture-fin-thermique-2035-ce-revirement-rebat-il-cartes-automobile-129344/"
+            },
+            {
+              "titre": "Économie Matin",
+              "url": "https://www.economiematin.fr/?p=238459"
+            }
+          ],
+          "a_verifier": false
+        },
+        {
+          "sujet": "COP31",
+          "texte": "Échec du « Pacte d'Antalya » en novembre 2026 (voir dossier 3).",
+          "sources": [],
+          "voir_salle": "politique",
+          "a_verifier": false
+        }
+      ],
+      "jalons_2026_2046": [
+        {
+          "date": "Fin 2026",
+          "jalon": "Décision finale d'investissement d'EDF pour les EPR2",
+          "statut": "Attendu",
+          "type": "incertain"
+        },
+        {
+          "date": "Mars 2027",
+          "jalon": "Désignation des constructeurs du parc éolien Oléron 1",
+          "statut": "Prévu",
+          "type": "prevu"
+        },
+        {
+          "date": "2030",
+          "jalon": "Objectif européen : −55 % d'émissions par rapport à 1990",
+          "statut": "Objectif fixé",
+          "type": "objectif"
+        },
+        {
+          "date": "2035",
+          "jalon": "Fin (ou forte réduction) des ventes de voitures thermiques neuves en Europe",
+          "statut": "Règle en révision",
+          "type": "incertain"
+        },
+        {
+          "date": "2038",
+          "jalon": "Mise en service du premier EPR2 à Penly",
+          "statut": "Prévu par EDF",
+          "type": "prevu"
+        },
+        {
+          "date": "2039",
+          "jalon": "ITER fonctionne au deutérium-tritium (dossier 1)",
+          "statut": "Prévu",
+          "type": "prevu",
+          "voir_salle": "physique-maths"
+        },
+        {
+          "date": "Vers 2040",
+          "jalon": "Couche d'ozone revenue à son niveau de 1980 (hors pôles)",
+          "statut": "Prévision ONU",
+          "type": "prevu"
+        },
+        {
+          "date": "2040",
+          "jalon": "Objectif européen intermédiaire autour de −90 % d'émissions",
+          "statut": "En discussion",
+          "type": "incertain"
+        },
+        {
+          "date": "Années 2030–2040",
+          "jalon": "Réchauffement durable au-delà de +1,5 °C (moyenne sur 20 ans)",
+          "statut": "Scénario probable",
+          "type": "scenario"
+        },
+        {
+          "date": "2050",
+          "jalon": "Neutralité carbone de l'UE et de la France ; 45 GW d'éolien en mer visés en France",
+          "statut": "Objectif",
+          "type": "objectif"
+        }
+      ],
+      "idees_scenographie": [
+        "Une éolienne et un panneau solaire miniatures reliés à un multimètre ou à un Raspberry Pi qui affiche la production en direct.",
+        "Une carte de la Charente-Maritime en 2046 : trait de côte, zones submersibles (souvenir de la tempête Xynthia en 2010), parc éolien d'Oléron.",
+        "Les « warming stripes » (bandes de couleur d'Ed Hawkins) qui montrent chaque année de température de 1850 à 2026, à prolonger jusqu'en 2046.",
+        "Un mix électrique à construire : le visiteur choisit nucléaire, éolien, solaire, gaz… et voit le prix et le CO₂.",
+        "Une expérience glaçon : un glaçon qui fond dans un verre d'eau (banquise : le niveau ne monte pas) contre un glaçon posé sur une pierre (glacier : le niveau monte)."
+      ]
+    }
+  ],
+  "collection_insolite": {
+    "description": "Inventions réelles de 2026, pour une page cachée. Détails et sources à compléter avant affichage.",
+    "a_verifier": true,
+    "objets": [
+      {
+        "nom": "Lollipop Star",
+        "description": "Sucette musicale"
+      },
+      {
+        "nom": "iPolish",
+        "description": "Faux ongles qui changent de couleur"
+      },
+      {
+        "nom": "Throne",
+        "description": "Toilettes connectées"
+      },
+      {
+        "nom": "MyPersonas",
+        "description": "Clone numérique d'une personne créé par IA"
+      },
+      {
+        "nom": "Œuf artificiel de Colossal Biosciences",
+        "description": "Œuf artificiel"
+      },
+      {
+        "nom": "Écran anti-curieux Samsung",
+        "description": "Écran qui masque le contenu aux regards voisins"
+      },
+      {
+        "nom": "Dumbphone 2",
+        "description": "Téléphone volontairement simplifié"
+      }
+    ]
+  }
+}
