@@ -748,7 +748,7 @@
     "annee": 2026,
     "titre": "Les robots Optimus",
     "statut": "verifie",
-    "texte": "2026. Tesla lance la fabrication de ses premiers robots humanoïdes Optimus « de série », à Fremont, en Californie. Sans calendrier de vente ni volumes annoncés.\n\nDes humanoïdes de Figure AI ont travaillé dans l'usine BMW de Spartanburg. Mais des chercheurs doutent encore de leur rentabilité.\n\nPsst… derrière les robots, il y a une réserve pleine d'objets bizarres de 2026.",
+    "texte": "2026. Tesla lance la fabrication de ses premiers robots humanoïdes Optimus « de série », à Fremont, en Californie. Sans calendrier de vente ni volumes annoncés.\n\nDes humanoïdes de Figure AI ont travaillé dans l'usine BMW de Spartanburg. Mais des chercheurs doutent encore de leur rentabilité.",
     "image": null,
     "source": {
       "texte": "L'Automobiliste",
@@ -756,8 +756,8 @@
     },
     "choix": [
       {
-        "label": "Fouiller la réserve des objets insolites",
-        "vers": "collection-insolite"
+        "label": "Portail vers 2027 : le quantique menace",
+        "vers": "it-2027"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -1177,33 +1177,6 @@
     ]
   },
   {
-    "id": "collection-insolite",
-    "type": "cachee",
-    "salle": null,
-    "annee": 2026,
-    "titre": "La collection insolite",
-    "statut": "a-verifier",
-    "texte": "Psst. La réserve. Ici, je cache les inventions de 2026 les plus bizarres. Toutes réelles, paraît-il.\n\nUne sucette musicale : Lollipop Star. Des faux ongles qui changent de couleur : iPolish. Des toilettes connectées : Throne. Un clone numérique d'une personne, créé par IA : MyPersonas. Un œuf artificiel, de Colossal Biosciences. Un écran anti-curieux, chez Samsung. Et Dumbphone 2, un téléphone volontairement simplifié.\n\nDétails et sources : À VÉRIFIER.",
-    "image": null,
-    "source": {
-      "texte": "À VÉRIFIER : détails et sources de chaque objet (collection insolite du dossier)"
-    },
-    "choix": [
-      {
-        "label": "Une porte marquée « Hasards heureux »",
-        "vers": "hasards-heureux"
-      },
-      {
-        "label": "Retourner en salle IT",
-        "vers": "salle-it"
-      },
-      {
-        "label": "Revenir au hall du musée",
-        "vers": "accueil"
-      }
-    ]
-  },
-  {
     "id": "hasards-heureux",
     "type": "cachee",
     "salle": null,
@@ -1216,10 +1189,6 @@
       "texte": "À VÉRIFIER : aucune découverte de ce type dans le dossier"
     },
     "choix": [
-      {
-        "label": "Fouiller la collection insolite",
-        "vers": "collection-insolite"
-      },
       {
         "label": "Retourner en salle 1",
         "vers": "salle-physique"
