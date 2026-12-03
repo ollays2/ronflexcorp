@@ -10,7 +10,7 @@ Dans `frise_2006_2026`, les étapes marquées `"ajout"` ont leur propre `source`
 
 Champs à connaître :
 
-- `type` d'un jalon : `prevu`, `objectif`, `en_cours`, `incertain`, `scenario` ou `question_ouverte`. Il donne le badge à afficher à côté d'une date future.
+- `type` d'un jalon : `prevu`, `objectif`, `en_cours`, `incertain`, `prevision`, `scenario` ou `question_ouverte`. Les jalons ajoutés le 2026-12-04 (prévisions les plus probables jusqu'en 2046) ont aussi `source` et `base` (sur quoi repose la date). Il donne le badge à afficher à côté d'une date future.
 - `a_verifier: true` : information fragile ou qui a pu changer. À relire avant de l'afficher.
 - `voir_salle` : lien naturel vers une autre salle, utile pour les choix du livre-jeu.
 
