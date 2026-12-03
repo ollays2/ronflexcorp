@@ -56,6 +56,9 @@ Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le mot
 | `data/salles.json` | Les 7 salles (numéro, nom, couleur), lues par le site et par le serveur |
 | `api/terminal.js` | Fonction Vercel : le musée en texte pour `curl`, `wget` et HTTPie (défi 2) |
 | `lib/pages.js` | Lecture de `data/` côté serveur, partagée par toutes les fonctions |
+| `lib/souvenirs.js` | Mémoire collective (compteur Upstash Redis, délai court) |
+| `api/souvenirs.js` | `GET /api/souvenirs` : la mémoire collective en JSON |
+| `docs/rendu-defi2.md` | Rendu du défi 2 : URL et commandes pour le jury |
 | `lib/terminal/` | Mise en forme terminal : couleurs ANSI, largeur visible, cadres, titre, écrans |
 | `scripts/` | Serveur de développement et reproduction locale des routes de `vercel.json` |
 | `tests/` | Tests `npm test` (aucune balise, 80 colonnes, Content-Type, routage) |
@@ -71,7 +74,21 @@ La même adresse sert deux versions. La racine `/` est envoyée vers `api/termin
 
 Ce routage utilise `routes` et non `rewrites` : sur Vercel, les fichiers statiques passent avant les `rewrites`, et `index.html` gagnerait toujours sur `/`.
 
-La réponse est en `text/plain; charset=utf-8` avec des couleurs ANSI 24 bits. Elle ne contient jamais de balise HTML et aucune ligne ne dépasse 80 colonnes : `npm test` le vérifie.
+La réponse est en `text/plain; charset=utf-8` avec des couleurs ANSI 24 bits. Elle ne contient jamais de balise HTML et aucune ligne ne dépasse 80 colonnes : `npm test` le vérifie pour toutes les routes.
+
+| Chemin | Écran |
+| --- | --- |
+| `/` | Accueil (pour un terminal) |
+| `/plan` | Plan ASCII du musée |
+| `/salle/{nom}` | Une salle (`physique`, `biologie`, `politique`, `culture`, `it`, `espace`, `energie`, ou son numéro) : 3 portails et tableau des inventions |
+| `/page/{id}` | Une page du livre-jeu et ses choix, avec la commande de chacun |
+| `/aide` | Toutes les commandes |
+| `POST /souvenir` | Restaure un souvenir (`curl -d "id=espace-2041" …/souvenir`) : +1 à la mémoire collective (Redis) |
+| `/api/souvenirs` | La mémoire collective en JSON, pour le site |
+
+Commandes à donner au jury : voir `docs/rendu-defi2.md`.
+
+En local, sans les variables Redis, la mémoire collective s'affiche « hors ligne ». Pour la brancher, récupérer les variables avec `npx vercel env pull .env.local` (compte Vercel du projet), puis lancer `node --env-file=.env.local scripts/serveur-dev.js`.
 
 ## Ajouter une page
 

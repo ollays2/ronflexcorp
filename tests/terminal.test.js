@@ -12,6 +12,10 @@ import { envelopper, largeurVisible, LARGEUR_MAX } from '../lib/terminal/largeur
 import { destination } from '../scripts/routage-vercel.js';
 import { creerServeur } from '../scripts/serveur-dev.js';
 
+// Ces tests n'utilisent pas Redis : on s'assure qu'aucune configuration ne traîne
+delete process.env.KV_REST_API_URL;
+delete process.env.UPSTASH_REDIS_REST_URL;
+
 /** Appelle la fonction comme Vercel, avec une fausse réponse. */
 async function appelerTerminal(entetes = { 'user-agent': 'curl/8.5.0', accept: '*/*' }) {
   const reponse = {

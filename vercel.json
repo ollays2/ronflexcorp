@@ -4,16 +4,44 @@
     {
       "src": "^/$",
       "has": [
-        { "type": "header", "key": "user-agent", "value": ".*([Cc][Uu][Rr][Ll]|[Ww][Gg][Ee][Tt]|[Hh][Tt][Tt][Pp][Ii][Ee]).*" }
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Cc][Uu][Rr][Ll]|[Ww][Gg][Ee][Tt]|[Hh][Tt][Tt][Pp][Ii][Ee]).*"
+        }
       ],
       "dest": "/api/terminal"
     },
     {
       "src": "^/$",
       "missing": [
-        { "type": "header", "key": "accept", "value": ".*[Tt][Ee][Xx][Tt]/[Hh][Tt][Mm][Ll].*" }
+        {
+          "type": "header",
+          "key": "accept",
+          "value": ".*[Tt][Ee][Xx][Tt]/[Hh][Tt][Mm][Ll].*"
+        }
       ],
       "dest": "/api/terminal"
+    },
+    {
+      "src": "^/plan/?$",
+      "dest": "/api/terminal?vue=plan"
+    },
+    {
+      "src": "^/aide/?$",
+      "dest": "/api/terminal?vue=aide"
+    },
+    {
+      "src": "^/salle/([^/]+)/?$",
+      "dest": "/api/terminal?vue=salle&nom=$1"
+    },
+    {
+      "src": "^/page/([^/]+)/?$",
+      "dest": "/api/terminal?vue=page&id=$1"
+    },
+    {
+      "src": "^/souvenir/?$",
+      "dest": "/api/terminal?vue=souvenir"
     }
   ],
   "headers": [
@@ -24,12 +52,21 @@
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
       ]
     }
   ],
   "functions": {
-    "api/terminal.js": { "includeFiles": "data/**" }
+    "api/*.js": {
+      "includeFiles": "data/**",
+      "maxDuration": 10
+    }
   }
 }
