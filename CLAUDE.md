@@ -13,6 +13,7 @@ Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du
 ## Organisation
 
 - Données : `data/salles.json` et `data/pages.json` sont la seule source de contenu, lue par le navigateur (`js/app.js`) et par le serveur (`lib/pages.js`). Ne jamais recopier de contenu en dur.
+- Contenu source des salles : `docs/themes-musee.json` (notions, frises 2006–2026, situation fin 2026 avec sources, jalons 2026–2046, idées de scénographie, collection insolite). C'est là qu'on puise pour remplir `data/salles.json` et `data/pages.json`, sans inventer de faits. Mode d'emploi : `docs/README.md`.
 - Site : HTML, CSS et JavaScript vanilla, sans framework ni build.
 - Serveur : fonctions Node.js Vercel dans `api/` (ES modules, `"type": "module"`).
 - Routage : `routes` de `vercel.json` (avant les fichiers statiques). `scripts/routage-vercel.js` en reproduit les règles en local.
