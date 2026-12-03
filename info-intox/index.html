@@ -4,23 +4,140 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vrai souvenir ou faux souvenir ? · Musée du progrès 2006–2046</title>
+  <meta name="description" content="Info ou intox : colle un texte, le module repère les indices de fiabilité, explique son estimation et montre ce qui reste à vérifier.">
+  <link rel="canonical" href="https://ronflexcorp.vercel.app/info-intox/">
+  <meta name="theme-color" content="#0b0f1a">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <!-- Tout est servi par le site lui-même : aucun CDN, aucune police externe, aucun traceur. -->
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/composants.css">
+  <link rel="stylesheet" href="info-intox.css">
+  <script type="module" src="info-intox.js"></script>
 </head>
 <body>
-  <!-- Emplacement réservé : étape 9, Info ou intox. Ce fichier sera remplacé par le défi. -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
   <div class="fond-grille" aria-hidden="true"></div>
-  <main id="contenu">
-    <div class="vue">
-      <div class="panneau biseau accueil-intro" data-salle="4">
-        <p class="surtitre">Le jeu du tri</p>
-        <h1>Vrai souvenir ou faux souvenir ?</h1>
-        <p class="accueil-texte">Parmi tes souvenirs de 2046, certains sont faux. Sauras-tu les démasquer ?</p>
-        <p class="accueil-texte">Cette partie du musée est encore en construction.</p>
+
+  <!-- Bandeau : le même que le musée (jauge de mémoire, thème) -->
+  <header class="bandeau">
+    <div class="bandeau-interieur">
+      <a class="marque" href="../#accueil">
+        <span class="marque-titre">Musée du progrès</span>
+        <span class="marque-dates date">2006–2046</span>
+      </a>
+      <div class="jauge">
+        <span class="jauge-libelle" id="jauge-libelle">Ta mémoire</span>
+        <div class="jauge-segments" id="jauge" role="meter"
+             aria-labelledby="jauge-libelle"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+             aria-valuetext="Aucun souvenir restauré pour l'instant">
+          <span class="segment"></span><span class="segment"></span>
+          <span class="segment"></span><span class="segment"></span>
+          <span class="segment"></span><span class="segment"></span>
+          <span class="segment"></span><span class="segment"></span>
+          <span class="segment"></span><span class="segment"></span>
+        </div>
+        <span class="jauge-valeur date" id="jauge-valeur" aria-hidden="true">0 %</span>
+        <span class="jauge-collective" id="jauge-collective">Mémoire collective…</span>
       </div>
-      <p><a class="bouton biseau" href="../#accueil">Revenir au musée</a></p>
+      <button type="button" class="bouton-theme" id="bouton-theme" aria-pressed="false">
+        <span class="bouton-theme-icone" aria-hidden="true"></span>
+        <span class="bouton-theme-texte">Thème clair</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <div class="vue intox" data-salle="4">
+
+      <!-- ===================== INTRODUCTION ===================== -->
+      <section class="panneau biseau intox-intro" aria-labelledby="page-titre">
+        <p class="surtitre">Info ou intox · atelier de l'esprit critique</p>
+        <h1 id="page-titre" tabindex="-1">Vrai souvenir ou faux souvenir ?</h1>
+        <p>Depuis mon retour de 2046, mes souvenirs se mélangent avec tout ce que je lis. Certains textes sont solides, d'autres sont des rumeurs. <strong>Aide-moi à faire le tri</strong> : colle un texte, et examinons ensemble ses indices.</p>
+        <p class="intox-precision">Le module ne dit jamais « vrai » ou « faux » : il estime la <strong>fiabilité apparente</strong> du texte avec une grille de 8 critères, explique chaque point, et montre ce qu'il reste à vérifier toi-même.</p>
+      </section>
+
+      <!-- ===================== SAISIE ===================== -->
+      <section class="panneau biseau intox-saisie" aria-labelledby="titre-saisie">
+        <h2 id="titre-saisie">Le texte à examiner</h2>
+
+        <div class="intox-exemples" role="group" aria-labelledby="titre-exemples" aria-describedby="note-exemples">
+          <p class="intox-sous-titre" id="titre-exemples">Charger un texte de démonstration</p>
+          <p class="intox-note" id="note-exemples">Ces trois textes ont été écrits par l'équipe pour montrer la méthode : ce ne sont pas de vrais articles.</p>
+          <div class="intox-exemples-boutons" id="exemples"></div>
+        </div>
+
+        <form id="formulaire" novalidate>
+          <label for="texte">Colle ici un article, un message ou une publication (5 000 caractères au plus)</label>
+          <textarea id="texte" name="texte" rows="10" maxlength="5000" spellcheck="false" aria-describedby="compteur conseil-perso"></textarea>
+          <p class="intox-note" id="compteur" aria-live="off">0 / 5 000 caractères</p>
+          <p class="intox-note" id="conseil-perso">Ne colle pas de données personnelles (nom, adresse, message privé…).</p>
+
+          <div class="intox-ia">
+            <input type="checkbox" id="utiliser-ia" name="ia" aria-describedby="explication-ia">
+            <label for="utiliser-ia">Utiliser l'IA pour repérer les affirmations et le ton</label>
+            <p class="intox-note" id="explication-ia">Case décochée : l'analyse se fait entièrement dans ton navigateur, rien n'est envoyé. Case cochée : à chaque clic sur « Analyser », le texte est envoyé à notre serveur (Vercel, Paris), puis à l'API Claude d'<strong>Anthropic (États-Unis)</strong>, pour cette seule analyse ; il n'est stocké nulle part. L'IA ne donne jamais le score.</p>
+          </div>
+
+          <p class="intox-actions">
+            <button class="bouton biseau" type="submit" id="analyser">Analyser</button>
+            <button class="bouton bouton-secondaire biseau" type="button" id="effacer">Effacer</button>
+          </p>
+          <p class="intox-statut" id="statut" role="status"></p>
+        </form>
+      </section>
+
+      <!-- ===================== RÉSULTAT ===================== -->
+      <section class="panneau biseau intox-resultat" id="resultat" aria-labelledby="titre-resultat" hidden>
+        <p class="surtitre" id="mode-analyse"></p>
+        <h2 id="titre-resultat" tabindex="-1"></h2>
+
+        <!-- Jauge de fiabilité : 3 niveaux, jamais « vrai » ni « faux » -->
+        <ol class="fiabilite" id="fiabilite" aria-label="Niveau de fiabilité estimé">
+          <li class="fiabilite-niveau" data-niveau="douteux"><span class="fiabilite-segment" aria-hidden="true"></span>Douteux <span class="fiabilite-borne date">0–39</span></li>
+          <li class="fiabilite-niveau" data-niveau="a-verifier"><span class="fiabilite-segment" aria-hidden="true"></span>À vérifier <span class="fiabilite-borne date">40–64</span></li>
+          <li class="fiabilite-niveau" data-niveau="plutot-fiable"><span class="fiabilite-segment" aria-hidden="true"></span>Plutôt fiable <span class="fiabilite-borne date">65–100</span></li>
+        </ol>
+        <p class="intox-score" id="score"></p>
+        <p class="message" id="avertissement" hidden></p>
+
+        <h3>Le texte et ses indices</h3>
+        <p class="intox-note">Légende : <mark class="indice indice-plus">indice rassurant</mark> <mark class="indice indice-moins">signal d'alerte</mark>. Chaque indice est expliqué dans le tableau des critères.</p>
+        <div class="intox-texte" id="texte-surligne"></div>
+
+        <h3 id="titre-criteres">Les critères, un par un</h3>
+        <div class="intox-tableau">
+          <table aria-labelledby="titre-criteres">
+            <thead>
+              <tr><th scope="col">Critère</th><th scope="col">Points</th><th scope="col">Explication et extraits</th></tr>
+            </thead>
+            <tbody id="criteres"></tbody>
+            <tfoot>
+              <tr><th scope="row">Total</th><td id="total" class="date"></td><td>Score = somme des points (sur 100). Plutôt fiable à partir de 65, à vérifier de 40 à 64, douteux en dessous de 40.</td></tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <h3>Ce qui reste incertain</h3>
+        <p class="intox-note">Des affirmations qu'aucune grille ne peut vérifier automatiquement : à toi de remonter à la source.</p>
+        <ul class="intox-incertain" id="incertain"></ul>
+
+        <h3>Pour vérifier toi-même</h3>
+        <ul class="intox-conseils" id="conseils"></ul>
+
+        <details class="intox-methode">
+          <summary>Comment le score est calculé</summary>
+          <p>Une grille déterministe (<code>lib/fiabilite.js</code>) : le même texte donne toujours le même résultat. 8 critères pondérés, total 100 : source citée ou lien (20), auteur identifiable (10), date précise (10), chiffres avec unité et origine (10), ton mesuré (20), pas d'affirmations absolues (10), cohérence interne (10), affirmations rattachées à une source (10).</p>
+          <p>Avec l'IA, Claude repère seulement les affirmations vérifiables et les mots qui jouent sur l'émotion. Chaque extrait est revérifié (il doit figurer mot pour mot dans le texte), puis compté par la grille avec les mêmes règles. L'IA ne donne ni score ni verdict.</p>
+          <p>Limites : la grille juge la forme, pas le fond. Un texte bien présenté peut être faux, et une vraie information mal écrite peut paraître douteuse. Le résultat est un point de départ pour vérifier, pas une réponse.</p>
+        </details>
+      </section>
+
+      <p><a class="bouton bouton-secondaire biseau" href="../#accueil">← Revenir au musée</a></p>
+      <noscript><p class="message">Ce module a besoin de JavaScript dans le navigateur.</p></noscript>
     </div>
   </main>
 
@@ -44,6 +161,29 @@
       </ul>
     </div>
     <p>Nuit de l'Info 2026 · Sujet « Musée 2026 »</p>
+    <p>Aucun cookie, aucun traceur. Sans la case « Utiliser l'IA », ton texte ne quitte pas ce navigateur ; avec elle, il est analysé puis oublié, jamais stocké.</p>
   </footer>
+
+  <!-- Canal du guide (js/composants/guide.js) -->
+  <aside class="guide-canal" id="guide" aria-labelledby="guide-nom">
+    <div class="guide-canal-interieur">
+      <svg class="guide-portrait" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 6"/>
+        <path d="M60 22c-15 0-26 11-26 26v8c0 15 11 28 26 28s26-13 26-28v-8c0-15-11-26-26-26z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M36 50h48v10H36z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M30 104c4-12 16-18 30-18s26 6 30 18" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M44 68c5 5 27 5 32 0" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      </svg>
+      <div class="guide-corps">
+        <p class="guide-nom" id="guide-nom">Le Voyageur <span class="date">· canal 2046</span></p>
+        <div class="guide-message" id="guide-message" aria-hidden="true"></div>
+        <p class="sr-only" id="guide-annonce" aria-live="polite"></p>
+      </div>
+      <div class="guide-actions">
+        <button type="button" class="bouton-mini" id="guide-passer">Passer <span class="touche" aria-hidden="true">Entrée</span></button>
+        <button type="button" class="bouton-mini" id="guide-replier" aria-expanded="true" aria-controls="guide-message">Réduire</button>
+      </div>
+    </div>
+  </aside>
 </body>
 </html>

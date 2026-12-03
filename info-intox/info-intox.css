@@ -1,0 +1,293 @@
+/* =============================================================================
+   « Vrai souvenir ou faux souvenir ? » : styles propres au module.
+   Tout le reste (bandeau, jauge, guide, boutons, thèmes) vient de
+   css/style.css et css/composants.css.
+
+   Couleurs des 3 niveaux : --succes (plutôt fiable), --annonce (à vérifier)
+   et --alerte (douteux, défini ici pour les deux thèmes). La couleur n'est
+   jamais seule : le niveau est écrit en toutes lettres, et les indices
+   surlignés se distinguent aussi par leur soulignement (plein ou ondulé).
+   ============================================================================= */
+
+:root {
+  --alerte: #ff8f8f; /* ≥ 4,5:1 sur --panneau sombre */
+}
+:root[data-theme="clair"] {
+  --alerte: #b3261e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --alerte: #b3261e;
+  }
+}
+
+.intox {
+  display: grid;
+  gap: var(--e3);
+}
+
+.intox h1,
+.intox h2 {
+  margin: 0 0 var(--e2);
+}
+
+.intox h3 {
+  margin: var(--e4) 0 var(--e2);
+}
+
+.intox p,
+.intox li {
+  max-width: 75ch;
+}
+
+.intox-note {
+  margin: var(--e1) 0;
+  font-size: 0.9375rem;
+  color: var(--texte-doux);
+}
+
+.intox-sous-titre {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* --- Saisie ------------------------------------------------------------------ */
+.intox-exemples {
+  margin-bottom: var(--e3);
+}
+
+.intox-exemples-boutons,
+.intox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+#formulaire label {
+  display: block;
+  margin-bottom: var(--e1);
+  font-weight: 700;
+}
+
+#texte {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 12rem;
+  padding: var(--e2);
+  font: 1rem/1.5 var(--police-texte);
+  color: var(--texte);
+  background: var(--panneau-clair);
+  border: 2px solid var(--accent);
+  border-radius: 0;
+  resize: vertical;
+}
+
+#texte:focus-visible,
+#utiliser-ia:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.intox-ia {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--e2);
+  align-items: start;
+  margin: var(--e3) 0;
+  padding: var(--e2);
+  border: 1px dashed var(--accent);
+}
+
+#utiliser-ia {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--cyan);
+}
+
+.intox-ia label {
+  margin: 0;
+}
+
+.intox-ia .intox-note {
+  grid-column: 2;
+}
+
+.intox-statut {
+  min-height: 1.5em;
+  margin: var(--e2) 0 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* --- Jauge de fiabilité : 3 niveaux --------------------------------------------- */
+.fiabilite {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--e1);
+  margin: var(--e2) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fiabilite-niveau {
+  display: grid;
+  gap: var(--e1);
+  font-weight: 700;
+  color: var(--texte-doux);
+}
+
+.fiabilite-segment {
+  display: block;
+  height: var(--e3);
+  border: 2px solid var(--texte-doux);
+  transform: skewX(-20deg);
+}
+
+.fiabilite-borne {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.fiabilite-niveau[data-niveau="douteux"] { --niveau: var(--alerte); }
+.fiabilite-niveau[data-niveau="a-verifier"] { --niveau: var(--annonce); }
+.fiabilite-niveau[data-niveau="plutot-fiable"] { --niveau: var(--succes); }
+
+.fiabilite-niveau.est-actif {
+  color: var(--niveau);
+}
+
+.fiabilite-niveau.est-actif .fiabilite-segment {
+  background: var(--niveau);
+  border-color: var(--niveau);
+}
+
+.fiabilite-niveau.est-actif::before {
+  content: "▼ estimation";
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+}
+
+.intox-resultat[hidden] {
+  display: none;
+}
+
+#titre-resultat {
+  font-size: 1.5rem;
+}
+
+.intox-score {
+  margin: var(--e2) 0;
+}
+
+/* --- Texte surligné --------------------------------------------------------- */
+.intox-texte {
+  padding: var(--e2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--panneau-clair);
+  border-left: 4px solid var(--accent);
+}
+
+.indice {
+  padding: 0 2px;
+  color: var(--texte);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.indice-plus {
+  background: color-mix(in srgb, var(--succes) 22%, transparent);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--succes);
+}
+
+.indice-moins {
+  background: color-mix(in srgb, var(--alerte) 22%, transparent);
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--alerte);
+}
+
+/* --- Tableau des critères ------------------------------------------------------ */
+.intox-tableau {
+  overflow-x: auto;
+}
+
+.intox-tableau table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.intox-tableau th,
+.intox-tableau td {
+  padding: var(--e1) var(--e2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, var(--texte-doux) 35%, transparent);
+}
+
+.intox-tableau td p {
+  margin: 0;
+}
+
+.intox-points {
+  white-space: nowrap;
+}
+
+.intox-tableau tr[data-etat="bon"] .intox-points {
+  color: var(--succes);
+}
+
+.intox-tableau tr[data-etat="faible"] .intox-points {
+  color: var(--alerte);
+}
+
+.intox-etiquette {
+  display: inline-block;
+  margin-left: var(--e1);
+  padding: 0 var(--e1);
+  font-size: 0.75rem;
+  font-weight: 400;
+  border: 1px solid var(--cyan);
+}
+
+.intox-extraits {
+  margin: var(--e1) 0 0;
+  padding-left: var(--e3);
+  font-size: 0.9375rem;
+  color: var(--texte-doux);
+}
+
+/* --- Incertain, conseils, méthode -------------------------------------------- */
+.intox-incertain,
+.intox-conseils {
+  display: grid;
+  gap: var(--e2);
+  padding-left: var(--e3);
+}
+
+.intox-incertain q {
+  font-style: italic;
+}
+
+.intox-methode {
+  margin-top: var(--e4);
+}
+
+.intox-methode summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.intox-methode summary:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .fiabilite-niveau {
+    font-size: 0.875rem;
+  }
+}
