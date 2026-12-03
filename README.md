@@ -55,8 +55,8 @@ Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le mot
 | `mentions-legales.html`, `confidentialite.html` | Informations légales et politique de confidentialité (défi 1) |
 | `docs/registre-traitements.md`, `docs/choix-conformite.md` | Registre des traitements et justification des choix (partage, audience, stockage) |
 | `escape/`, `api/escape/`, `lib/escape/` | Cyber Escape Challenge (défi 3) : jeu, vérification serveur, empreintes (voir `docs/cyber-escape.md`) |
-| `info-intox/` | Emplacement du défi « Vrai ou faux souvenir ? » |
-| `data/pages.json` | Le contenu du livre-jeu (3 pages d'exemple dans la salle Espace) |
+| `info-intox/`, `api/analyse.js`, `lib/fiabilite.js` | « Vrai souvenir ou faux souvenir ? » (défi 4) : grille de fiabilité, aide facultative de l'IA |
+| `data/pages.json` | Le contenu du livre-jeu (49 pages, voir `npm run valider`) |
 | `images/` | Illustrations des pages (SVG locaux) |
 | `fonts/` | Polices woff2 hébergées dans le dépôt, avec leurs licences OFL |
 | `data/salles.json` | Les 7 salles (numéro, nom, couleur), lues par le site et par le serveur |
@@ -95,6 +95,65 @@ La réponse est en `text/plain; charset=utf-8` avec des couleurs ANSI 24 bits. E
 Commandes à donner au jury : voir `docs/rendu-defi2.md`.
 
 En local, sans les variables Redis, la mémoire collective s'affiche « hors ligne ». Pour la brancher, récupérer les variables avec `npx vercel env pull .env.local` (compte Vercel du projet), puis lancer `node --env-file=.env.local scripts/serveur-dev.js`.
+
+## Défi 4 · Info ou intox : « Vrai souvenir ou faux souvenir ? »
+
+**Adresse publique :** https://ronflexcorp.vercel.app/info-intox/ (aussi depuis le hall du musée).
+
+Le Voyageur, revenu de 2046, ne sait plus trier ses souvenirs. Le visiteur colle un texte (5 000 caractères au plus) et clique sur « Analyser ». Le module :
+
+- place le texte sur une **jauge à 3 niveaux** : *douteux* (0–39), *à vérifier* (40–64), *plutôt fiable* (65–100). Il ne dit jamais « vrai » ni « faux » : il estime une fiabilité apparente ;
+- **surligne les indices** dans le texte (fond vert et soulignement plein pour un indice rassurant, fond rouge et soulignement ondulé pour un signal d'alerte ; le nom du critère est aussi annoncé aux lecteurs d'écran) ;
+- détaille chaque **critère** dans un tableau : points obtenus sur le poids, explication, extraits du texte ;
+- liste **ce qui reste incertain** : les affirmations qu'aucune grille ne peut vérifier (sans source précise, ou seulement « annoncées » : *aurait*, *pas encore*, *selon ses auteurs*…) ;
+- donne des **conseils concrets** pour vérifier soi-même, choisis selon les critères faibles.
+
+### Démonstration : 3 textes d'exemple
+
+Trois boutons chargent des textes **écrits par l'équipe pour la démonstration** (ce ne sont pas de vrais articles ; `lib/fiabilite-exemples.js`) :
+
+| Exemple | Résultat de la grille | Ce qui l'explique |
+| --- | --- | --- |
+| 1 · Une information sourcée (bilan démographique Insee 2025) | **plutôt fiable**, 100 / 100 | lien vers l'Insee, auteur, date précise, chiffres sourcés, ton neutre, nuance (« provisoires ») |
+| 2 · Une rumeur alarmiste (« vaccin anticancer ») | **douteux**, 9 / 100 | « URGENT !!! », MAJUSCULES, « PROUVÉ à 100 % », source vague (« d'autres témoins »), 3 000 puis 12 000 patients |
+| 3 · Une annonce non vérifiée (preuve de l'hypothèse de Riemann) | **à vérifier**, 59 / 100 | ton mesuré et date précise, mais annonce « sur un forum », pas encore relue, pas d'auteur ni de source indépendante |
+
+Captures à ajouter : `docs/captures/intox-fiable.png`, `docs/captures/intox-trompeuse.png`, `docs/captures/intox-incertaine.png`.
+
+### La méthode : une grille déterministe et explicable
+
+`lib/fiabilite.js` est un module JavaScript sans dépendance, utilisé tel quel par le navigateur et par le serveur. Le même texte donne toujours le même score : somme des points des 8 critères (sur 100).
+
+| Critère | Poids | Comment les points sont donnés |
+| --- | --- | --- |
+| Source citée ou lien | 20 | lien : 20 ; source précise nommée (« selon l'Insee », « source : ») : 12 ; source vague (« selon certains », « sur un forum ») : 4 ; aucune : 0 |
+| Auteur identifiable | 10 | « Par Prénom Nom », « Auteur : … » : 10 ; sinon 0 |
+| Date précise | 10 | jour, mois et année : 10 ; mois ou année seuls : 5 ; « récemment » ou rien : 0 |
+| Chiffres avec unité et origine | 10 | par chiffre (hors années) : unité et source dans la phrase = 1, unité seule = ½, nombre nu = ¼ ; moyenne × 10 ; aucun chiffre : 5 (neutre) |
+| Ton mesuré | 20 | 20 − 4 par signal : mot-choc (« urgent », « scandale », « partagez »…), « ! » (2 pour « !! »), mot en MAJUSCULES (hors sigles connus) |
+| Pas d'affirmations absolues | 10 | 10 − 4 par « toujours », « jamais », « 100 % », « prouvé », « sans exception »… |
+| Cohérence interne | 10 | 0 si date impossible (30 février), même chose comptée deux fois avec des valeurs différentes, ou plus de 100 % d'un groupe ; sinon 10 |
+| Affirmations rattachées à une source | 10 | part des affirmations (phrases avec chiffre ou verbe d'affirmation) qui ont une source précise dans leur phrase et aucune marque d'incertitude ; aucune affirmation : 5 |
+
+Chaque critère renvoie son poids, ses points, une explication en une phrase et les extraits du texte (positions de début et de fin) qui la justifient.
+
+### Rôle exact de l'IA
+
+- **Facultative** : la case « Utiliser l'IA » est **décochée par défaut**. Décochée, tout se passe dans le navigateur, sans aucun appel réseau. Cochée, la page dit où part le texte : notre serveur (Vercel, Paris) puis l'API Claude d'**Anthropic (États-Unis)**, pour cette seule analyse.
+- **Ce qu'elle fait** (`api/analyse.js`, modèle Claude Opus 5.5, sortie JSON imposée par un schéma) : extraire les affirmations vérifiables (extrait, type, ce qu'il faudrait vérifier) et qualifier le ton (catégorie et mots qui jouent sur l'émotion).
+- **Ce qu'elle ne fait jamais** : donner un score ou un verdict. Ses extraits sont revérifiés (ils doivent figurer mot pour mot dans le texte, sinon ils sont ignorés), puis comptés par la grille avec les mêmes règles : ils remplacent la liste d'affirmations du critère « affirmations » et ajoutent des signaux au critère « ton ». Les critères concernés portent l'étiquette « avec l'IA ».
+- **Repli** : sans clé (`ANTHROPIC_API_KEY`), en cas d'erreur, de délai dépassé (25 s) ou de refus, le serveur renvoie la grille seule, et la page affiche « Mode : grille seule » avec la raison. Si le modèle est surchargé, l'API d'Anthropic bascule d'elle-même sur un modèle de secours (option `fallbacks: "default"`).
+- **Données** : le texte n'est ni stocké ni journalisé, ni par notre serveur ni dans le navigateur (pas de sessionStorage). Il est conseillé de ne pas coller de données personnelles.
+
+### Limites de la méthode
+
+- La grille juge la **forme**, pas le fond : un faux texte bien présenté (faux auteur, lien vers un site trompeur) peut obtenir un bon score, et une vraie information mal écrite un mauvais.
+- Elle ne vérifie pas que la source citée existe ni qu'elle dit la même chose : c'est au lecteur de cliquer.
+- Les lexiques sont en français et ne couvrent pas tout (ironie, satire, sous-entendus) ; l'IA aide sur le ton, sans décider.
+- Les seuils (65 et 40) et les poids sont des choix de l'équipe, assumés et affichés.
+- Textes très courts (moins de 80 caractères) : le résultat est signalé comme peu significatif.
+
+Tests : `tests/fiabilite.test.js` (les 3 exemples au bon niveau, un test par critère, revérification des extraits de l'IA, repli de l'API sans clé).
 
 ## Ajouter une page
 

@@ -9,5 +9,8 @@
     "valider": "node scripts/valider-pages.js",
     "empreintes": "node scripts/empreintes.js",
     "exif": "node scripts/generer-exif.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
   }
 }
