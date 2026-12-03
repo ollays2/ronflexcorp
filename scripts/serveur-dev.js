@@ -9,11 +9,12 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import souvenirs from '../api/souvenirs.js';
 import terminal from '../api/terminal.js';
 import { destination, entetesCommuns } from './routage-vercel.js';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
-const FONCTIONS = { '/api/terminal': terminal };
+const FONCTIONS = { '/api/terminal': terminal, '/api/souvenirs': souvenirs };
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
@@ -24,12 +25,18 @@ const TYPES = {
 /** Crée le serveur (exporté pour les tests). */
 export function creerServeur() {
   return createServer(async (requete, reponse) => {
-    const chemin = decodeURIComponent(new URL(requete.url, 'http://local').pathname);
+    const adresse = new URL(requete.url, 'http://local');
+    const chemin = decodeURIComponent(adresse.pathname);
     for (const { key, value } of entetesCommuns) reponse.setHeader(key, value);
 
-    // 1. Routes de vercel.json (terminal…), puis fonctions appelées directement
-    const cible = destination(chemin, requete.headers) ?? chemin;
-    if (FONCTIONS[cible]) return FONCTIONS[cible](requete, reponse);
+    // 1. Routes de vercel.json (terminal…), puis fonctions appelées directement.
+    //    Comme sur Vercel, la fonction reçoit les paramètres de la destination.
+    const cible = new URL(destination(chemin, requete.headers) ?? chemin, 'http://local');
+    for (const [cle, valeur] of adresse.searchParams) if (!cible.searchParams.has(cle)) cible.searchParams.set(cle, valeur);
+    if (FONCTIONS[cible.pathname]) {
+      requete.url = cible.pathname + cible.search;
+      return FONCTIONS[cible.pathname](requete, reponse);
+    }
 
     // 2. Fichiers statiques (sans sortir du dossier du projet)
     const fichier = normalize(join(RACINE, chemin.endsWith('/') ? `${chemin}index.html` : chemin));

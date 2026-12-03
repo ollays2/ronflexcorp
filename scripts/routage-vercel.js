@@ -20,15 +20,19 @@ function conditionRemplie({ type, key, value }, entetes) {
 
 /**
  * Destination d'une requête selon vercel.json, ou null (fichier statique).
- * @param {string} chemin            ex. « / »
+ * Les groupes capturés ($1, $2…) sont remplacés dans la destination.
+ * @param {string} chemin            ex. « /page/espace-2012 »
  * @param {Record<string,string>} entetes  en-têtes en minuscules
  */
 export function destination(chemin, entetes) {
   for (const route of config.routes ?? []) {
-    if (!new RegExp(route.src).test(chemin)) continue;
+    const correspondance = chemin.match(new RegExp(route.src));
+    if (!correspondance) continue;
     const has = (route.has ?? []).every((c) => conditionRemplie(c, entetes));
     const missing = (route.missing ?? []).every((c) => !conditionRemplie(c, entetes));
-    if (has && missing) return route.dest;
+    if (has && missing) {
+      return route.dest.replace(/\$(\d+)/g, (_, n) => encodeURIComponent(correspondance[Number(n)] ?? ''));
+    }
   }
   return null;
 }

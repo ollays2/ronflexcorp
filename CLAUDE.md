@@ -8,7 +8,7 @@ Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du
 
 - [x] Étape 1 : site statique de départ (`index.html`, `css/`, `js/app.js`), `data/pages.json` (3 pages d'exemple), `vercel.json`
 - [x] Étape 2 : version terminal (défi 2) : `curl -sL --max-time 10 https://ronflexcorp.vercel.app/` renvoie le musée en texte (`api/terminal.js`, `lib/pages.js`, `lib/terminal/`, `npm test`)
-- [ ] Étape 3 : routes terminal annoncées « bientôt » sur l'écran d'accueil : `/salles`, `/salle/{n}`, `/page/{id}`
+- [x] Étape 3 : routes terminal `/page/{id}`, `/salle/{nom}`, `/plan`, `/aide` ; action partagée `POST /souvenir` (compteur Redis) ; `GET /api/souvenirs` (JSON pour le web) ; rendu du défi dans `docs/rendu-defi2.md`
 
 ## Organisation
 
@@ -17,6 +17,14 @@ Pitch : une IA nous a projetés en 2046 puis ramenés en 2026 ; nos souvenirs du
 - Serveur : fonctions Node.js Vercel dans `api/` (ES modules, `"type": "module"`).
 - Routage : `routes` de `vercel.json` (avant les fichiers statiques). `scripts/routage-vercel.js` en reproduit les règles en local.
 - Commandes : `npm run dev` (site + terminal en local sur le port 3000), `npm test`.
+- Mémoire collective : `lib/souvenirs.js` (Upstash Redis via son API REST, variables `KV_REST_API_URL` et `KV_REST_API_TOKEN` posées par Vercel). Chaque appel est coupé après 2,5 s ; si Redis manque, les écrans l'indiquent clairement.
+
+## Notes pour l'équipe
+
+- **Membre 2 (interface) : afficher la mémoire collective dans la jauge du site.** `GET /api/souvenirs` renvoie, sans cache :
+  `{ "disponible": true, "total": 37, "palier": 10, "niveau": 4, "progression": 7, "pourcentage": 70, "pages": { "espace-2041": 5 } }`.
+  La jauge a 10 segments : remplir `progression` segments et afficher « niveau N ». Si Redis est indisponible, la réponse est un 503 avec `{ "disponible": false, "message": "…" }` : garder alors la jauge locale. `pages[id]` donne le nombre de restaurations d'une page ; en terminal, une page du futur perd 2 points de brouillage par restauration (12 % au départ, nette après 6) et le web peut faire de même. Une restauration se fait en `POST /souvenir` avec `id=<id>` (formulaire ou JSON).
+- **Membre 3 (contenu) :** un champ facultatif `"titre"` par page (ex. « Le robot Curiosity ») sert de nom d'invention dans les tableaux du terminal ; sans lui, le terminal prend le début du texte alternatif de l'image. `docs/rendu-defi2.md` utilise les pages `espace-2041` et la salle `espace` : prévenir si elles changent.
 
 ## Règles
 
