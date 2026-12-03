@@ -1,0 +1,921 @@
+/* =============================================================================
+   Musée du progrès 2006–2046 · Direction artistique « Archives de 2046 »
+   -----------------------------------------------------------------------------
+   Le visiteur consulte la borne holographique du musée telle qu'elle existera
+   en 2046.
+
+   Sommaire
+     1. Polices (hébergées dans /fonts, jamais de CDN : contrainte RGPD)
+     2. Variables (couleurs, espacements, polices)
+     3. Base et accessibilité (focus, lien d'évitement, texte masqué)
+     4. Décor : grille en perspective
+     5. Composants : biseau, panneau, bouton
+     6. Bandeau et jauge de mémoire
+     7. Accueil : guide et salles
+     8. Lecteur de pages : page, choix, parcours
+     9. Effet « le futur s'efface » (données corrompues)
+    10. Pied de page, messages
+    11. Préférences utilisateur (mouvement réduit, transparence réduite)
+
+   Règles de la DA
+     - Grille de 8 px : tous les espacements sont des multiples de --u (8 px).
+     - Cyan (#66d9e8) : UNIQUEMENT sélection, focus et portails temporels.
+     - Magenta (#f06595) : UNIQUEMENT la jauge de mémoire.
+     - Chaque salle a sa couleur néon, exposée dans --accent via [data-salle].
+   ============================================================================= */
+
+
+/* -----------------------------------------------------------------------------
+   1. Polices
+   Fichiers woff2 (sous-ensemble latin, licence SIL OFL : voir fonts/OFL-*.txt).
+   font-display: swap → le texte s'affiche tout de suite avec la police de repli.
+   ----------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Orbitron";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/orbitron-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Orbitron";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/orbitron-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+}
+
+
+/* -----------------------------------------------------------------------------
+   2. Variables
+   Contrastes vérifiés (WCAG) : toutes les couleurs de texte ci-dessous
+   dépassent 4,5:1 sur --fond, --panneau et --panneau-clair.
+   ----------------------------------------------------------------------------- */
+:root {
+  /* Fonds et texte */
+  --fond: #0b0f1a;
+  --panneau: #121a2b;
+  --panneau-clair: #1a2438;
+  --panneau-translucide: rgba(18, 26, 43, 0.72);
+  --texte: #e6edf7;          /* 16,2:1 sur --fond */
+  --texte-doux: #a9b6cc;     /*  9,3:1 sur --fond, 7,6:1 sur --panneau-clair */
+
+  /* Couleurs réservées */
+  --cyan: #66d9e8;           /* sélection, focus, portails temporels */
+  --magenta: #f06595;        /* jauge de mémoire */
+
+  /* Couleurs néon des 7 salles */
+  --salle-1: #748ffc;        /* Physique et maths */
+  --salle-2: #51cf66;        /* Biologie, santé, agriculture */
+  --salle-3: #ff6b6b;        /* Politique */
+  --salle-4: #f783ac;        /* Culture */
+  --salle-5: #b197fc;        /* IT */
+  --salle-6: #4dabf7;        /* Espace */
+  --salle-7: #ffa94d;        /* Énergie, climat, transport */
+
+  /* Couleur d'accent courante : neutre par défaut, couleur de salle sinon */
+  --accent: #8b9bb4;
+
+  /* Grille de 8 px */
+  --u: 8px;
+  --e1: calc(var(--u) * 1);  /*  8 px */
+  --e2: calc(var(--u) * 2);  /* 16 px */
+  --e3: calc(var(--u) * 3);  /* 24 px */
+  --e4: calc(var(--u) * 4);  /* 32 px */
+  --e6: calc(var(--u) * 6);  /* 48 px */
+  --e8: calc(var(--u) * 8);  /* 64 px */
+  --largeur-max: 1120px;     /* 140 × 8 px */
+
+  /* Biseaux (coins coupés) */
+  --biseau: 16px;
+
+  /* Polices (avec repli système si les fichiers ne se chargent pas) */
+  --police-titre: "Orbitron", "Eurostile", "Segoe UI", system-ui, sans-serif;
+  --police-texte: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --police-date: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Durées d'animation (toutes coupées par prefers-reduced-motion) */
+  --duree-rapide: 160ms;
+  --duree-lente: 1200ms;
+}
+
+/* Une couleur par salle : il suffit de poser data-salle="1" à "7" sur un élément */
+[data-salle="1"] { --accent: var(--salle-1); }
+[data-salle="2"] { --accent: var(--salle-2); }
+[data-salle="3"] { --accent: var(--salle-3); }
+[data-salle="4"] { --accent: var(--salle-4); }
+[data-salle="5"] { --accent: var(--salle-5); }
+[data-salle="6"] { --accent: var(--salle-6); }
+[data-salle="7"] { --accent: var(--salle-7); }
+
+
+/* -----------------------------------------------------------------------------
+   3. Base et accessibilité
+   ----------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--fond);
+  color: var(--texte);
+  /* Le bandeau est collant : on réserve sa hauteur pour qu'il ne masque
+     jamais l'élément qui reçoit le focus. */
+  scroll-padding-top: var(--e8);
+}
+@media (max-width: 640px) {
+  html {
+    /* Sur mobile, le bandeau passe sur deux lignes */
+    scroll-padding-top: calc(var(--u) * 16);
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--police-texte);
+  font-size: 17px;
+  line-height: 1.5;
+  background: transparent; /* le fond est porté par <html> et .fond-grille */
+}
+
+/* L'attribut hidden doit toujours gagner sur les display: flex/grid */
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0 0 var(--e2);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Dates : toujours en JetBrains Mono */
+.date,
+time {
+  font-family: var(--police-date);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Sélection de texte : cyan (couleur de sélection) */
+::selection {
+  background: var(--cyan);
+  color: var(--fond);
+}
+
+/* Focus clavier : contour cyan de 3 px, toujours visible */
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Texte réservé aux lecteurs d'écran */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Lien d'évitement : hors écran tant qu'il n'a pas le focus */
+.lien-evitement {
+  position: absolute;
+  top: var(--e1);
+  left: var(--e1);
+  z-index: 100;
+  padding: var(--e1) var(--e2);
+  background: var(--fond);
+  color: var(--texte);
+  border: 1px solid var(--cyan);
+  transform: translateY(-200%);
+}
+.lien-evitement:focus {
+  transform: none;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: var(--e4) var(--e2) var(--e6);
+}
+main:focus {
+  outline: none; /* cible du lien d'évitement, pas un élément interactif */
+}
+
+
+/* -----------------------------------------------------------------------------
+   4. Décor : grille en perspective
+   La couleur suit --accent (posé sur <body> par app.js dans une salle).
+   ----------------------------------------------------------------------------- */
+.fond-grille {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    var(--fond);
+}
+/* Le sol quadrillé */
+.fond-grille::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  top: 55%;
+  height: 90%;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px);
+  background-size: var(--e6) var(--e6);
+  transform: perspective(400px) rotateX(62deg);
+  transform-origin: top center;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%);
+  mask-image: linear-gradient(to bottom, transparent, #000 40%);
+  animation: grille-defile 8s linear infinite;
+}
+/* La ligne d'horizon */
+.fond-grille::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 55%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--accent) 45%, transparent), transparent);
+}
+
+/* Défilement lent et continu (aucun clignotement) */
+@keyframes grille-defile {
+  to {
+    background-position: 0 var(--e6);
+  }
+}
+
+
+/* -----------------------------------------------------------------------------
+   5. Composants
+
+   .biseau : coins haut-gauche et bas-droit coupés, bordure fine lumineuse.
+   L'élément lui-même n'est PAS découpé (sinon le contour de focus serait
+   coupé) : le fond est dessiné par ::before et la bordure par ::after.
+   Variables réglables : --b (taille du biseau), --fond-biseau, --bord-biseau.
+   ----------------------------------------------------------------------------- */
+.biseau {
+  --b: var(--biseau);
+  --k: calc(var(--b) + 0.5px); /* biseau intérieur, décalé de l'épaisseur du trait */
+  position: relative;
+  isolation: isolate;
+}
+.biseau::before,
+.biseau::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Fond découpé */
+.biseau::before {
+  background: var(--fond-biseau, var(--panneau));
+  clip-path: polygon(
+    var(--b) 0, 100% 0, 100% calc(100% - var(--b)),
+    calc(100% - var(--b)) 100%, 0 100%, 0 var(--b)
+  );
+}
+/* Bordure de 1 px : contour extérieur moins contour intérieur (evenodd) */
+.biseau::after {
+  background: var(--bord-biseau, color-mix(in srgb, var(--accent) 60%, transparent));
+  clip-path: polygon(
+    evenodd,
+    var(--b) 0, 100% 0, 100% calc(100% - var(--b)),
+    calc(100% - var(--b)) 100%, 0 100%, 0 var(--b), var(--b) 0,
+    var(--k) 1px, calc(100% - 1px) 1px, calc(100% - 1px) calc(100% - var(--k)),
+    calc(100% - var(--k)) calc(100% - 1px), 1px calc(100% - 1px), 1px var(--k), var(--k) 1px
+  );
+  transition: background var(--duree-rapide) ease;
+}
+
+/* .panneau : surface translucide floutée + léger halo de la couleur d'accent */
+.panneau {
+  --fond-biseau:
+    radial-gradient(ellipse 70% 60% at 0 0, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+    var(--panneau-translucide);
+  padding: var(--e4);
+}
+.panneau::before {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+/* Repli opaque si le navigateur ne sait pas flouter l'arrière-plan */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panneau {
+    --fond-biseau:
+      radial-gradient(ellipse 70% 60% at 0 0, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+      var(--panneau);
+  }
+}
+
+/* .bouton : bouton ou lien d'action, hauteur minimale 48 px (cible tactile) */
+.bouton {
+  --b: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  min-height: var(--e6);
+  padding: var(--e1) var(--e3);
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter var(--duree-rapide) ease;
+}
+.bouton:hover {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+/* Élément sélectionné au clavier : la bordure passe au cyan */
+.bouton:focus-visible,
+.salle-carte:focus-visible,
+.choix-lien:focus-visible {
+  --bord-biseau: var(--cyan);
+}
+
+
+/* -----------------------------------------------------------------------------
+   6. Bandeau et jauge de mémoire
+   ----------------------------------------------------------------------------- */
+.bandeau {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 15, 26, 0.8);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bandeau {
+    background: var(--fond);
+  }
+}
+
+.bandeau-interieur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e1) var(--e3);
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: var(--e1) var(--e2);
+}
+
+.marque {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--e1);
+  padding: var(--e1) 0;
+  text-decoration: none;
+}
+.marque-titre {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.marque-dates {
+  color: var(--texte-doux);
+  font-size: 0.875rem;
+}
+
+/* Jauge segmentée magenta */
+.jauge {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+}
+.jauge-libelle {
+  font-family: var(--police-titre);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--magenta);
+  white-space: nowrap;
+}
+.jauge-segments {
+  display: flex;
+  gap: 4px;
+}
+.segment {
+  width: 12px;
+  height: var(--e2);
+  border: 1px solid color-mix(in srgb, var(--magenta) 55%, transparent);
+  transform: skewX(-20deg);
+  transition: background var(--duree-lente) ease, box-shadow var(--duree-lente) ease;
+}
+.segment.est-plein {
+  background: var(--magenta);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--magenta) 60%, transparent);
+}
+@media (max-width: 480px) {
+  .jauge {
+    gap: var(--e1);
+  }
+  .segment {
+    width: var(--e1);
+  }
+}
+.jauge-valeur {
+  min-width: 5ch;
+  text-align: right;
+  color: var(--magenta);
+  font-size: 0.875rem;
+}
+
+
+/* -----------------------------------------------------------------------------
+   7. Accueil : guide et salles
+   ----------------------------------------------------------------------------- */
+.vue {
+  display: grid;
+  gap: var(--e4);
+}
+
+.surtitre {
+  margin-bottom: var(--e1);
+  color: var(--texte-doux);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Panneau du guide : texte en 20 px */
+.guide {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--e3) var(--e4);
+  align-items: start;
+}
+.guide h1 {
+  margin-bottom: var(--e3);
+}
+.guide-portrait {
+  width: 120px;
+  height: 120px;
+  color: var(--accent);
+  animation: hologramme 6s ease-in-out infinite;
+}
+.guide-texte {
+  max-width: 62ch;
+  font-size: 20px;
+  line-height: 1.6;
+}
+.guide-appel {
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
+/* Lévitation douce du portrait (un cycle toutes les 6 s) */
+@keyframes hologramme {
+  50% {
+    transform: translateY(calc(var(--u) * -1));
+  }
+}
+
+@media (max-width: 640px) {
+  .guide {
+    grid-template-columns: 1fr;
+  }
+  .guide-portrait {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+/* Grille des 7 salles */
+.salles h2 {
+  margin-bottom: var(--e2);
+}
+.salles-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--e2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.salles-liste > li {
+  display: flex;
+}
+
+.salle-carte {
+  --fond-biseau:
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
+    var(--panneau);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--e1);
+  min-height: 176px;
+  padding: var(--e3);
+  text-decoration: none;
+  transition: filter var(--duree-rapide) ease;
+}
+a.salle-carte:hover {
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+.salle-numero {
+  color: var(--accent);
+  font-family: var(--police-date);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+.salle-nom {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+.salle-etat {
+  margin-top: auto;
+  color: var(--texte-doux);
+  font-size: 0.9375rem;
+}
+/* Salle encore sans contenu : bordure en pointillés simulée par une opacité plus faible */
+.salle-carte.est-vide {
+  --bord-biseau: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* Frise 2006 → 2046 de chaque salle (décorative, le vrai texte est en sr-only) */
+.frise {
+  display: flex;
+  align-items: center;
+  gap: var(--e1);
+  font-family: var(--police-date);
+  font-size: 0.875rem;
+  color: var(--texte-doux);
+}
+.frise-trait {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--accent) 50%, color-mix(in srgb, var(--accent) 30%, transparent) 50%);
+}
+
+
+/* -----------------------------------------------------------------------------
+   8. Lecteur de pages
+   ----------------------------------------------------------------------------- */
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+.lecteur {
+  display: grid;
+  gap: var(--e3);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .lecteur {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+
+.page {
+  display: grid;
+  gap: var(--e3);
+}
+.page-entete h1 {
+  color: var(--texte);
+}
+.page-entete .date {
+  color: var(--accent);
+}
+
+.page-image {
+  margin: 0;
+}
+.page-image img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--fond);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.page-texte {
+  max-width: 68ch;
+}
+.page-texte p:last-child {
+  margin-bottom: 0;
+}
+
+/* Les choix du livre-jeu */
+.choix h2 {
+  margin-bottom: var(--e2);
+  font-size: 1rem;
+  color: var(--texte-doux);
+}
+.choix-liste {
+  display: grid;
+  gap: var(--e2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.choix-lien {
+  --b: 12px;
+  --fond-biseau: var(--panneau-clair);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e1) var(--e2);
+  min-height: 56px;
+  padding: var(--e2) var(--e3);
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter var(--duree-rapide) ease;
+}
+.choix-lien:hover {
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+.choix-destination {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  color: var(--texte-doux);
+  font-family: var(--police-date);
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+/* Portail temporel : choix qui mène au-delà de 2026 → cyan */
+.choix-lien.est-portail {
+  --accent: var(--cyan);
+  --bord-biseau: var(--cyan);
+  --fond-biseau:
+    radial-gradient(ellipse 60% 120% at 100% 50%, color-mix(in srgb, var(--cyan) 18%, transparent), transparent 70%),
+    var(--panneau-clair);
+}
+.portail-mention {
+  color: var(--cyan);
+  font-family: var(--police-titre);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Historique du parcours */
+.parcours {
+  --fond-biseau: var(--panneau-translucide);
+  padding: var(--e3);
+}
+.parcours h2 {
+  margin-bottom: var(--e2);
+  font-size: 1rem;
+}
+.parcours-liste {
+  display: grid;
+  gap: var(--e1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+.parcours-liste li {
+  display: flex;
+  gap: var(--e1);
+  align-items: baseline;
+  padding-left: var(--e2);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--texte-doux);
+}
+/* Étape courante : marquée en cyan (sélection) */
+.parcours-liste li[aria-current="step"] {
+  border-left-color: var(--cyan);
+  color: var(--texte);
+  font-weight: 700;
+}
+.parcours-liste .date {
+  color: var(--accent);
+}
+
+
+/* -----------------------------------------------------------------------------
+   9. Effet « le futur s'efface »
+   Tout ce qui est daté après 2026 s'affiche comme une donnée corrompue :
+   texte brouillé + lignes de balayage. À l'ouverture de la page, app.js
+   « décode » le texte de gauche à droite et retire la classe .est-corrompu.
+
+   Accessibilité : le texte brouillé (.corrompu) est TOUJOURS aria-hidden ;
+   le vrai texte est fourni à côté en .sr-only (voir creerTexteCorrompu).
+   Aucun clignotement : le brouillage est fixe, seul un balayage lent défile.
+   ----------------------------------------------------------------------------- */
+.corrompu {
+  font-family: var(--police-date);
+  color: var(--texte-doux);
+  letter-spacing: 0.02em;
+}
+
+.est-corrompu {
+  position: relative;
+}
+/* Lignes de balayage par-dessus le contenu */
+.est-corrompu::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(11, 15, 26, 0.55) 2px 4px
+  );
+  animation: balayage 4s linear infinite;
+}
+@keyframes balayage {
+  to {
+    background-position: 0 var(--e4);
+  }
+}
+
+/* Variante inline (dates dans un titre, une frise, un choix) */
+span.est-corrompu {
+  display: inline-block;
+}
+
+/* Image d'une page du futur : désaturée et floue tant qu'elle n'est pas restaurée */
+.page-image {
+  position: relative;
+}
+.page-image img {
+  transition: filter var(--duree-lente) ease;
+}
+.page-image.est-corrompu img {
+  filter: grayscale(1) blur(3px) contrast(1.3);
+}
+
+/* Bloc qui vient d'être restauré : bref halo d'accent qui s'éteint */
+.est-restaure {
+  animation: restauration var(--duree-lente) ease-out;
+}
+@keyframes restauration {
+  from {
+    text-shadow: 0 0 12px var(--accent);
+  }
+}
+
+
+/* -----------------------------------------------------------------------------
+   10. Pied de page et messages
+   ----------------------------------------------------------------------------- */
+.pied {
+  padding: var(--e3) var(--e2);
+  border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--texte-doux);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.pied p {
+  margin: 0 0 var(--e1);
+}
+
+.message {
+  margin: 0;
+  color: var(--texte-doux);
+}
+.message:empty {
+  display: none;
+}
+.message.est-erreur {
+  padding: var(--e2);
+  border: 1px solid var(--salle-3);
+  color: var(--texte);
+}
+
+
+/* -----------------------------------------------------------------------------
+   11. Préférences utilisateur
+   ----------------------------------------------------------------------------- */
+
+/* Mouvement réduit : TOUTES les animations et transitions sont coupées.
+   (app.js saute aussi l'animation de décodage dans ce cas.) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Transparence réduite : panneaux opaques, pas de flou */
+@media (prefers-reduced-transparency: reduce) {
+  .panneau,
+  .parcours {
+    --fond-biseau: var(--panneau);
+  }
+  .panneau::before,
+  .bandeau {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .bandeau {
+    background: var(--fond);
+  }
+}
+
+/* Contraste élevé forcé (Windows) : on laisse le système dessiner les bordures */
+@media (forced-colors: active) {
+  .biseau {
+    border: 1px solid CanvasText;
+  }
+  .biseau::before,
+  .biseau::after,
+  .fond-grille {
+    display: none;
+  }
+  .segment.est-plein {
+    background: Highlight;
+  }
+}

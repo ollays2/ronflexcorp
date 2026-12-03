@@ -1,0 +1,44 @@
+[
+  {
+    "id": "espace-2012",
+    "salle": 6,
+    "annee": 2012,
+    "texte": "6 août 2012. Sur Mars, un robot de la taille d'une voiture se pose dans le cratère Gale. Il s'appelle Curiosity.\n\nPour le poser, une grue volante le descend au bout de câbles. Sept minutes de descente. Impossible de piloter en direct : le signal met trop longtemps à arriver.\n\nSa mission ? Savoir si Mars a pu accueillir la vie. Réponse : oui, il y a eu là-bas de l'eau liquide, et un environnement habitable. Incroyable, non ?",
+    "image": {
+      "src": "images/espace-2012.svg",
+      "alt": "Le robot Curiosity, à six roues, sur le sol rocheux de Mars, dessiné en traits lumineux."
+    },
+    "choix": [
+      { "label": "Regarder plus loin, vers les premières galaxies", "vers": "espace-2021" },
+      { "label": "Revenir au hall du musée", "vers": "accueil" }
+    ]
+  },
+  {
+    "id": "espace-2021",
+    "salle": 6,
+    "annee": 2021,
+    "texte": "25 décembre 2021. Une fusée Ariane 5 décolle de Kourou, en Guyane. À bord : le télescope spatial James-Webb.\n\nSon miroir mesure 6,5 mètres. Trop grand pour la fusée ! Alors on l'a plié, comme un origami. Une fois dans l'espace, il s'est déplié, pièce par pièce.\n\nIl voit l'infrarouge. Il capte la lumière de galaxies nées peu après le Big Bang. Un vrai voyage dans le temps. Comme moi !",
+    "image": {
+      "src": "images/espace-2021.svg",
+      "alt": "Le miroir doré du télescope James-Webb, fait de 18 hexagones, déplié devant un ciel étoilé."
+    },
+    "choix": [
+      { "label": "Franchir le portail vers le futur", "vers": "espace-2041" },
+      { "label": "Revoir l'atterrissage sur Mars", "vers": "espace-2012" }
+    ]
+  },
+  {
+    "id": "espace-2041",
+    "salle": 6,
+    "annee": 2041,
+    "texte": "2041. Attends… ça revient. Une base, au pôle Sud de la Lune. Des équipes s'y relaient toute l'année.\n\nElles tirent de l'eau de la glace cachée au fond des cratères. Avec cette eau, on boit, on respire, on fabrique du carburant.\n\nJe revois la Terre, toute petite, posée sur l'horizon. Le reste est flou. Vite, retiens-le pour moi !",
+    "image": {
+      "src": "images/espace-2041.svg",
+      "alt": "Des modules de base lunaire au bord d'un cratère, avec la Terre basse sur l'horizon."
+    },
+    "choix": [
+      { "label": "Revenir au hall du musée", "vers": "accueil" },
+      { "label": "Recommencer la salle depuis 2012", "vers": "espace-2012" }
+    ]
+  }
+]
