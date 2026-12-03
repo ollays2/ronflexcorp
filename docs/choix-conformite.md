@@ -30,27 +30,26 @@ Pages CNIL de référence (non consultables depuis l'environnement où ce docume
 - Test automatique `tests/pages.test.js` : au moins 2 liens de partage par page, tous en `target="_blank"` et `rel="noopener noreferrer"`, aucune ressource externe dans aucune page.
 - **Captures à faire** : outils du navigateur, onglet Réseau, filtre « domaines tiers », page rechargée : aucune requête hors de `ronflexcorp.vercel.app` ; onglet Application > Cookies : vide. Puis survol (sans clic) des liens de partage : toujours aucune requête.
 
-## 2. Mesure d'audience → **dispensée de consentement** (**À CONFIRMER** sur le code de l'étape 4)
+## 2. Mesure d'audience → **sans traceur, donc sans consentement**
 
-**Pourquoi.** Deux cas, selon le code de `js/audience.js` :
+**Ce que fait le code (étape 4).**
 
-1. Si le script se contente d'envoyer la page vue au serveur, **sans rien lire ni écrire dans le navigateur** (ni cookie, ni stockage, ni calcul d'empreinte), il n'y a aucun traceur : l'article 82 ne s'applique pas. Il reste un traitement au sens du RGPD seulement si une donnée personnelle (adresse IP par exemple) est conservée, ce qui ne doit pas être le cas.
-2. S'il utilise un stockage local (par exemple pour ne pas compter deux fois la même visite), c'est un traceur, dispensé de consentement **à condition** de respecter les conditions de la CNIL pour les outils de mesure d'audience (à revérifier sur la page citée) :
-   - finalité strictement limitée à la mesure d'audience du site, pour le compte de l'éditeur seul ;
-   - production de statistiques anonymes uniquement, sans recoupement avec d'autres données ni transmission à des tiers ;
-   - pas de suivi de la navigation sur d'autres sites ;
-   - durée de vie des traceurs limitée à 13 mois, conservation des informations collectées 25 mois au plus ;
-   - information des visiteurs (page `confidentialite.html`).
+- `js/audience.js` : à chaque vue, une seule requête `POST /api/hit` vers notre propre domaine, avec pour seul contenu `{"vue": "salle-3"}`. Il ne lit ni n'écrit rien dans le navigateur : ni `document.cookie`, ni `localStorage`, ni `sessionStorage`, ni information servant à fabriquer une empreinte (écran, langue, User-Agent, référent). Il n'envoie rien si le navigateur émet Global Privacy Control ou Do Not Track.
+- `api/hit.js` : ne lit **aucun en-tête** (ni `x-forwarded-for`, ni `user-agent`), vérifie que la vue fait partie d'une liste fermée (vues fixes et identifiants de `data/pages.json`), puis ajoute 1 au compteur du mois (`lib/audience.js`, Redis `musee:audience:AAAA-MM`). Rien n'est écrit dans les journaux ; réponse toujours `204`.
+- Conservation : chaque compteur mensuel expire automatiquement 25 mois après le début de son mois (`EXPIREAT`).
+- `stats.html` (et `GET /api/stats`) : accès public en lecture, chiffres agrégés seulement (par mois, par salle, pages les plus vues).
 
-**À vérifier dans le code de l'étape 4** (puis retirer les « À CONFIRMER » de `confidentialite.html` et de `docs/registre-traitements.md`) :
+**Pourquoi aucun consentement n'est nécessaire.** L'article 82 de la loi Informatique et Libertés vise la lecture ou l'écriture d'informations dans le terminal de l'utilisateur. Notre script n'en fait aucune : ce n'est pas un traceur. Et aucune donnée personnelle n'est conservée (ni IP, ni identifiant), donc les compteurs ne sont pas des données personnelles. Nous respectons de plus les conditions de la CNIL pour les outils de mesure d'audience dispensés de consentement : finalité limitée à la mesure d'audience du site, pour l'éditeur seul ; statistiques anonymes, sans recoupement ni transmission à des tiers ; aucun suivi sur d'autres sites ; conservation de 25 mois au plus ; information des visiteurs (`confidentialite.html`, point 2).
 
-- [ ] `js/audience.js` : aucun `document.cookie`, `localStorage`, `sessionStorage`, ni lecture d'informations du navigateur pour fabriquer un identifiant ;
-- [ ] `api/hit.js` : n'enregistre ni l'adresse IP (`x-forwarded-for`), ni le User-Agent, ni un identifiant ; seulement des compteurs agrégés ;
-- [ ] durée de conservation des compteurs écrite et ≤ 25 mois (expiration des clés Redis ou purge) ;
-- [ ] `stats.html` : n'affiche que des chiffres agrégés ;
-- [ ] `docs/audience.md` cohérent avec `confidentialite.html`.
+**Contrôles (faits) :**
 
-**Preuves à rassembler.** Extraits de `js/audience.js` et `api/hit.js` montrant ce qui est envoyé et stocké ; capture de l'onglet Réseau (une seule requête vers `ronflexcorp.vercel.app`, aucun cookie dans la requête ni dans la réponse) ; capture d'Application > Stockage.
+- [x] `js/audience.js` : aucun `document.cookie`, `localStorage`, `sessionStorage`, ni lecture d'informations du navigateur (vérifié par `tests/audience.test.js`) ;
+- [x] `api/hit.js` et `lib/audience.js` : aucun en-tête lu, aucun `console.` (vérifié par `tests/audience.test.js`) ; seulement des compteurs agrégés ;
+- [x] durée de conservation écrite (25 mois) et appliquée par l'expiration des clés Redis (test de `expiration()`) ;
+- [x] `stats.html` : n'affiche que des chiffres agrégés ;
+- [x] `docs/audience.md` cohérent avec `confidentialite.html`.
+
+**Preuves.** Extraits de `js/audience.js` et `api/hit.js` ; `tests/audience.test.js` ; test dans Chromium : chaque vue produit une seule requête `POST /api/hit` vers `ronflexcorp.vercel.app`, de contenu `{"vue":"…"}`, sans en-tête `Cookie` ; après la visite, `document.cookie` est vide et `localStorage` est vide (le `sessionStorage` ne contient que les clés du jeu, point 3).
 
 ## 3. Progression, thème et Cyber Escape (sessionStorage) → **dispensés de consentement**
 

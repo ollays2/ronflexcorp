@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistiques de visite · Musée du progrès 2006–2046</title>
+  <meta name="description" content="Statistiques de visite du Musée du progrès 2006–2046 : compteurs agrégés, sans cookie ni donnée personnelle, en accès libre.">
+  <meta name="theme-color" content="#0b0f1a">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Tout est servi par le site lui-même : aucun CDN, aucune police externe, aucun traceur. -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/composants.css">
+  <link rel="stylesheet" href="css/stats.css">
+  <script type="module" src="js/stats.js"></script>
+  <script type="module" src="js/audience.js"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <div class="fond-grille" aria-hidden="true"></div>
+  <header class="bandeau bandeau-simple">
+    <div class="bandeau-interieur">
+      <a class="marque" href="./">
+        <span class="marque-titre">Musée du progrès</span>
+        <span class="marque-dates date">2006–2046</span>
+      </a>
+      <a class="bouton bouton-secondaire biseau" href="./#accueil">↩ Retour au musée</a>
+    </div>
+  </header>
+  <main id="contenu" tabindex="-1">
+    <article class="document panneau biseau">
+      <header>
+        <p class="surtitre">Accès public en lecture</p>
+        <h1>Statistiques de visite</h1>
+        <p>Les chiffres de fréquentation du musée, ouverts à tous. Ce sont de simples compteurs : <strong>nombre de vues par mois et par page</strong>, sans cookie, sans adresse IP, sans identifiant. Méthode : <a href="confidentialite.html">politique de confidentialité</a>, point 2.</p>
+      </header>
+
+      <section aria-labelledby="t-resume">
+        <h2 id="t-resume">En bref</h2>
+        <p id="stats-etat" role="status">Chargement des statistiques…</p>
+        <dl class="stats-resume" id="stats-resume" hidden>
+          <div><dt>Vues comptées</dt><dd class="date" id="stats-total"></dd></div>
+          <div><dt>Mois conservés</dt><dd class="date" id="stats-nb-mois"></dd></div>
+          <div><dt>Durée de conservation</dt><dd id="stats-conservation"></dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="t-mois" id="section-mois" hidden>
+        <h2 id="t-mois">Vues par mois</h2>
+        <div class="stats-tableau">
+          <table>
+            <caption class="sr-only">Nombre de vues par mois</caption>
+            <thead><tr><th scope="col">Mois</th><th scope="col">Vues</th></tr></thead>
+            <tbody id="stats-mois"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-salles" id="section-salles" hidden>
+        <h2 id="t-salles">Vues par salle</h2>
+        <p>Pour chaque salle : la page d'entrée et ses fiches.</p>
+        <div class="stats-tableau">
+          <table>
+            <caption class="sr-only">Nombre de vues par salle du musée</caption>
+            <thead><tr><th scope="col">Salle</th><th scope="col">Vues</th></tr></thead>
+            <tbody id="stats-salles"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-pages" id="section-pages" hidden>
+        <h2 id="t-pages">Les pages les plus vues</h2>
+        <div class="stats-tableau">
+          <table>
+            <caption class="sr-only">Les 20 pages les plus vues</caption>
+            <thead><tr><th scope="col">Page</th><th scope="col">Vues</th></tr></thead>
+            <tbody id="stats-pages"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-methode">
+        <h2 id="t-methode">Comment ces chiffres sont produits</h2>
+        <ul>
+          <li>À chaque vue, le script <code>js/audience.js</code> envoie une seule information à notre serveur : le nom de la vue (par exemple <code>salle-3</code>). Il ne lit et n'écrit rien dans ton navigateur.</li>
+          <li>Le serveur (<code>api/hit.js</code>) ajoute 1 au compteur du mois. Il ne lit ni ton adresse IP, ni ton navigateur, ni la page d'où tu viens.</li>
+          <li>Chaque compteur mensuel s'efface tout seul 25 mois après le début de son mois.</li>
+          <li>Si ton navigateur envoie le signal « Global Privacy Control » ou « Do Not Track », rien n'est compté.</li>
+          <li>Les données brutes sont aussi en JSON : <a href="/api/stats">/api/stats</a>.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <!-- Pied de page commun (identique sur toutes les pages, à part le préfixe
+       des liens) : tests/pages.test.js vérifie qu'il est partout. -->
+  <footer class="pied">
+    <nav class="pied-liens" aria-label="Informations sur le site">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="stats.html">Statistiques</a>
+    </nav>
+    <div class="partage">
+      <p class="partage-titre" id="titre-partage">Partager le musée</p>
+      <!-- Simples liens : aucun script ni image des réseaux, rien n'est chargé
+           avant le clic. no-referrer (vercel.json) : l'adresse de départ n'est pas transmise. -->
+      <ul class="partage-liste" aria-labelledby="titre-partage">
+        <li><a class="partage-lien" href="https://x.com/intent/tweet?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046&amp;url=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://bsky.app/intent/compose?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046%20https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">Bluesky<span class="sr-only"> (nouvel onglet)</span></a></li>
+      </ul>
+    </div>
+    <p>Nuit de l'Info 2026 · Sujet « Musée 2026 »</p>
+  </footer>
+</body>
+</html>

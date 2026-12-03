@@ -14,6 +14,8 @@ import terminal from '../api/terminal.js';
 import escapeReserve from '../api/escape/reserve.js';
 import escapeVerifier from '../api/escape/verifier.js';
 import analyse from '../api/analyse.js';
+import hit from '../api/hit.js';
+import stats from '../api/stats.js';
 import { destination, entetesCommuns } from './routage-vercel.js';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
@@ -23,6 +25,8 @@ const FONCTIONS = {
   '/api/escape/verifier': escapeVerifier, // Cyber Escape (étape 8)
   '/api/escape/reserve': escapeReserve,
   '/api/analyse': analyse, // Info ou intox (étape 9)
+  '/api/hit': hit, // mesure d'audience (étape 4)
+  '/api/stats': stats,
 };
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
