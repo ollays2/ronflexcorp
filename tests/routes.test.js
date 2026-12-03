@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import souvenirs from '../api/souvenirs.js';
 import terminal from '../api/terminal.js';
 import { chargerArchives } from '../lib/pages.js';
+import { configuration } from '../lib/souvenirs.js';
 import { sansAnsi } from '../lib/terminal/ansi.js';
 import { slugSalle } from '../lib/terminal/commun.js';
 import { largeurVisible, LARGEUR_MAX } from '../lib/terminal/largeur.js';
@@ -171,4 +172,12 @@ test('vercel.json : chaque chemin terminal mène à la bonne vue', () => {
 test('navigateur sur une route terminal : texte sans codes ANSI', async () => {
   const reponse = await appeler('/plan', { entetes: { 'user-agent': 'Mozilla/5.0 Chrome/131', accept: 'text/html,*/*' } });
   assert.ok(!reponse.corps.includes('\x1b['));
+});
+
+test('configuration Redis : noms de variables possibles', () => {
+  assert.deepEqual(configuration({ KV_REST_API_URL: 'https://a.upstash.io/', KV_REST_API_TOKEN: 't' }), { url: 'https://a.upstash.io', jeton: 't' });
+  assert.deepEqual(configuration({ MUSEE_UPSTASH_REDIS_REST_URL: 'https://b', MUSEE_UPSTASH_REDIS_REST_TOKEN: 'u' }), { url: 'https://b', jeton: 'u' });
+  assert.deepEqual(configuration({ REDIS_URL: 'rediss://default:abc%3D@eu1-x.upstash.io:6379' }), { url: 'https://eu1-x.upstash.io', jeton: 'abc=' });
+  assert.equal(configuration({ REDIS_URL: 'redis://localhost:6379' }), null);
+  assert.equal(configuration({}), null);
 });
