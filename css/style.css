@@ -85,8 +85,12 @@
   --panneau: #121a2b;
   --panneau-clair: #1a2438;
   --panneau-translucide: rgba(18, 26, 43, 0.72);
+  --fond-translucide: rgba(11, 15, 26, 0.8);   /* bandeau, canal du guide */
+  --voile: rgba(11, 15, 26, 0.55);             /* lignes de balayage */
   --texte: #e6edf7;          /* 16,2:1 sur --fond */
   --texte-doux: #a9b6cc;     /*  9,3:1 sur --fond, 7,6:1 sur --panneau-clair */
+  --succes: #51cf66;         /* badge « Vérifié » */
+  --annonce: #ffa94d;        /* badge « Annoncé » */
 
   /* Couleurs réservées */
   --cyan: #66d9e8;           /* sélection, focus, portails temporels */
@@ -127,6 +131,61 @@
   --duree-lente: 1200ms;
 }
 
+/* Thème clair : contrastes recalculés (tous ≥ 4,5:1 sur --fond #eef2f8,
+   --panneau #ffffff et --panneau-clair #e8edf5). Appliqué par js/composants/theme.js
+   (data-theme="clair"), ou par le système tant que le JS n'a pas tourné. */
+:root[data-theme="clair"] {
+  color-scheme: light;
+  --fond: #eef2f8;
+  --panneau: #ffffff;
+  --panneau-clair: #e8edf5;
+  --panneau-translucide: rgba(255, 255, 255, 0.86);
+  --fond-translucide: rgba(238, 242, 248, 0.88);
+  --voile: rgba(238, 242, 248, 0.6);
+  --texte: #121a2b;          /* 16,0:1 sur --fond */
+  --texte-doux: #46536b;     /*  7,0:1 sur --fond */
+  --succes: #1e6b2e;
+  --annonce: #a3390b;
+  --cyan: #0a6577;           /* 6,4:1 sur --fond */
+  --magenta: #b01e52;        /* 5,9:1 sur --fond */
+  --salle-1: #3451c9;
+  --salle-2: #1e6b2e;
+  --salle-3: #b02525;
+  --salle-4: #a61e66;
+  --salle-5: #6741d9;
+  --salle-6: #1864ab;
+  --salle-7: #a3390b;
+  --accent: #4f5d75;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --fond: #eef2f8;
+    --panneau: #ffffff;
+    --panneau-clair: #e8edf5;
+    --panneau-translucide: rgba(255, 255, 255, 0.86);
+    --fond-translucide: rgba(238, 242, 248, 0.88);
+    --voile: rgba(238, 242, 248, 0.6);
+    --texte: #121a2b;
+    --texte-doux: #46536b;
+    --succes: #1e6b2e;
+    --annonce: #a3390b;
+    --cyan: #0a6577;
+    --magenta: #b01e52;
+    --salle-1: #3451c9;
+    --salle-2: #1e6b2e;
+    --salle-3: #b02525;
+    --salle-4: #a61e66;
+    --salle-5: #6741d9;
+    --salle-6: #1864ab;
+    --salle-7: #a3390b;
+    --accent: #4f5d75;
+  }
+}
+:root[data-theme="sombre"] {
+  color-scheme: dark;
+}
+
 /* Une couleur par salle : il suffit de poser data-salle="1" à "7" sur un élément */
 [data-salle="1"] { --accent: var(--salle-1); }
 [data-salle="2"] { --accent: var(--salle-2); }
@@ -152,6 +211,8 @@ html {
   /* Le bandeau est collant : on réserve sa hauteur pour qu'il ne masque
      jamais l'élément qui reçoit le focus. */
   scroll-padding-top: var(--e8);
+  /* Le canal du guide est fixé en bas : même réserve en bas */
+  scroll-padding-bottom: calc(var(--hauteur-guide, 0px) + var(--e2));
 }
 @media (max-width: 640px) {
   html {
@@ -169,6 +230,7 @@ body {
   font-size: 17px;
   line-height: 1.5;
   background: transparent; /* le fond est porté par <html> et .fond-grille */
+  padding-bottom: var(--hauteur-guide, 0px); /* rien ne passe sous le guide */
 }
 
 /* L'attribut hidden doit toujours gagner sur les display: flex/grid */
@@ -408,9 +470,7 @@ main:focus {
   filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 55%, transparent));
 }
 /* Élément sélectionné au clavier : la bordure passe au cyan */
-.bouton:focus-visible,
-.salle-carte:focus-visible,
-.choix-lien:focus-visible {
+.bouton:focus-visible {
   --bord-biseau: var(--cyan);
 }
 
@@ -422,7 +482,7 @@ main:focus {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(11, 15, 26, 0.8);
+  background: var(--fond-translucide);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
@@ -510,7 +570,7 @@ main:focus {
 
 
 /* -----------------------------------------------------------------------------
-   7. Accueil : guide et salles
+   7. Vues (structure commune) : voir css/composants.css pour les composants
    ----------------------------------------------------------------------------- */
 .vue {
   display: grid;
@@ -525,121 +585,20 @@ main:focus {
   text-transform: uppercase;
 }
 
-/* Panneau du guide : texte en 20 px */
-.guide {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--e3) var(--e4);
-  align-items: start;
-}
-.guide h1 {
-  margin-bottom: var(--e3);
-}
+/* Portrait du guide : lévitation douce (un cycle toutes les 6 s) */
 .guide-portrait {
-  width: 120px;
-  height: 120px;
   color: var(--accent);
   animation: hologramme 6s ease-in-out infinite;
 }
-.guide-texte {
-  max-width: 62ch;
-  font-size: 20px;
-  line-height: 1.6;
-}
-.guide-appel {
-  margin-bottom: 0;
-  font-weight: 700;
-}
-
-/* Lévitation douce du portrait (un cycle toutes les 6 s) */
 @keyframes hologramme {
   50% {
-    transform: translateY(calc(var(--u) * -1));
+    transform: translateY(-4px);
   }
-}
-
-@media (max-width: 640px) {
-  .guide {
-    grid-template-columns: 1fr;
-  }
-  .guide-portrait {
-    width: 88px;
-    height: 88px;
-  }
-}
-
-/* Grille des 7 salles */
-.salles h2 {
-  margin-bottom: var(--e2);
-}
-.salles-liste {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: var(--e2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.salles-liste > li {
-  display: flex;
-}
-
-.salle-carte {
-  --fond-biseau:
-    linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
-    var(--panneau);
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--e1);
-  min-height: 176px;
-  padding: var(--e3);
-  text-decoration: none;
-  transition: filter var(--duree-rapide) ease;
-}
-a.salle-carte:hover {
-  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 55%, transparent));
-}
-.salle-numero {
-  color: var(--accent);
-  font-family: var(--police-date);
-  font-size: 0.875rem;
-  text-transform: uppercase;
-}
-.salle-nom {
-  font-family: var(--police-titre);
-  font-weight: 700;
-  font-size: 1.0625rem;
-  line-height: 1.3;
-}
-.salle-etat {
-  margin-top: auto;
-  color: var(--texte-doux);
-  font-size: 0.9375rem;
-}
-/* Salle encore sans contenu : bordure en pointillés simulée par une opacité plus faible */
-.salle-carte.est-vide {
-  --bord-biseau: color-mix(in srgb, var(--accent) 30%, transparent);
-}
-
-/* Frise 2006 → 2046 de chaque salle (décorative, le vrai texte est en sr-only) */
-.frise {
-  display: flex;
-  align-items: center;
-  gap: var(--e1);
-  font-family: var(--police-date);
-  font-size: 0.875rem;
-  color: var(--texte-doux);
-}
-.frise-trait {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(to right, var(--accent) 50%, color-mix(in srgb, var(--accent) 30%, transparent) 50%);
 }
 
 
 /* -----------------------------------------------------------------------------
-   8. Lecteur de pages
+   8. Lecteur de pages : image, parcours
    ----------------------------------------------------------------------------- */
 .outils {
   display: flex;
@@ -652,21 +611,15 @@ a.salle-carte:hover {
   gap: var(--e3);
   align-items: start;
 }
+.lecteur-principal {
+  display: grid;
+  gap: var(--e4);
+  min-width: 0;
+}
 @media (min-width: 960px) {
   .lecteur {
     grid-template-columns: minmax(0, 1fr) 280px;
   }
-}
-
-.page {
-  display: grid;
-  gap: var(--e3);
-}
-.page-entete h1 {
-  color: var(--texte);
-}
-.page-entete .date {
-  color: var(--accent);
 }
 
 .page-image {
@@ -680,61 +633,6 @@ a.salle-carte:hover {
   clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
 }
 
-.page-texte {
-  max-width: 68ch;
-}
-.page-texte p:last-child {
-  margin-bottom: 0;
-}
-
-/* Les choix du livre-jeu */
-.choix h2 {
-  margin-bottom: var(--e2);
-  font-size: 1rem;
-  color: var(--texte-doux);
-}
-.choix-liste {
-  display: grid;
-  gap: var(--e2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.choix-lien {
-  --b: 12px;
-  --fond-biseau: var(--panneau-clair);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e1) var(--e2);
-  min-height: 56px;
-  padding: var(--e2) var(--e3);
-  font-weight: 700;
-  text-decoration: none;
-  transition: filter var(--duree-rapide) ease;
-}
-.choix-lien:hover {
-  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 55%, transparent));
-}
-.choix-destination {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--e1);
-  color: var(--texte-doux);
-  font-family: var(--police-date);
-  font-weight: 400;
-  font-size: 0.875rem;
-}
-
-/* Portail temporel : choix qui mène au-delà de 2026 → cyan */
-.choix-lien.est-portail {
-  --accent: var(--cyan);
-  --bord-biseau: var(--cyan);
-  --fond-biseau:
-    radial-gradient(ellipse 60% 120% at 100% 50%, color-mix(in srgb, var(--cyan) 18%, transparent), transparent 70%),
-    var(--panneau-clair);
-}
 .portail-mention {
   color: var(--cyan);
   font-family: var(--police-titre);
@@ -759,7 +657,6 @@ a.salle-carte:hover {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: etape;
 }
 .parcours-liste li {
   display: flex;
@@ -808,7 +705,7 @@ a.salle-carte:hover {
   background: repeating-linear-gradient(
     to bottom,
     transparent 0 2px,
-    rgba(11, 15, 26, 0.55) 2px 4px
+    var(--voile) 2px 4px
   );
   animation: balayage 4s linear infinite;
 }
@@ -892,15 +789,18 @@ span.est-corrompu {
 /* Transparence réduite : panneaux opaques, pas de flou */
 @media (prefers-reduced-transparency: reduce) {
   .panneau,
-  .parcours {
+  .parcours,
+  .fiche {
     --fond-biseau: var(--panneau);
   }
   .panneau::before,
-  .bandeau {
+  .bandeau,
+  .guide-canal {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .bandeau {
+  .bandeau,
+  .guide-canal {
     background: var(--fond);
   }
 }
@@ -918,4 +818,13 @@ span.est-corrompu {
   .segment.est-plein {
     background: Highlight;
   }
+  .plan-salle:focus-visible .plan-focus {
+    stroke: Highlight;
+  }
+}
+
+/* Titres qui reçoivent le focus après une navigation (tabindex="-1") :
+   ce ne sont pas des éléments interactifs, pas de contour. */
+[tabindex="-1"]:focus {
+  outline: none;
 }

@@ -1,0 +1,574 @@
+/* =============================================================================
+   Musée du progrès 2006–2046 · Composants de l'interface
+   -----------------------------------------------------------------------------
+   Complète css/style.css (variables, biseaux, panneaux, effet de corruption).
+   Toutes les couleurs viennent des variables : les deux thèmes marchent seuls.
+
+   Sommaire
+     1. Bandeau : bascule de thème, mémoire collective
+     2. Canal du guide (panneau holographique en bas d'écran)
+     3. Menu à sélecteur lumineux
+     4. Fiche d'archive et badges
+     5. Plan holographique (SVG)
+     6. Salle : résumé, porte verrouillée
+     7. Restauration collective, fin, messages
+   ============================================================================= */
+
+
+/* -----------------------------------------------------------------------------
+   1. Bandeau
+   ----------------------------------------------------------------------------- */
+.jauge {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.jauge-collective {
+  flex-basis: 100%;
+  color: var(--texte-doux);
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+.bouton-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  min-height: 40px;
+  padding: 4px var(--e2);
+  border: 1px solid color-mix(in srgb, var(--texte-doux) 60%, transparent);
+  background: var(--panneau);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.bouton-theme:hover {
+  border-color: var(--texte);
+}
+/* Icône : demi-disque (aucune police d'icônes) */
+.bouton-theme-icone {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+@media (max-width: 640px) {
+  /* Sur téléphone : l'icône seule, le texte reste pour les lecteurs d'écran */
+  .bouton-theme-texte {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .jauge-collective {
+    text-align: left;
+  }
+}
+
+
+/* -----------------------------------------------------------------------------
+   2. Canal du guide
+   ----------------------------------------------------------------------------- */
+.guide-canal {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: var(--fond-translucide);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  /* Halo holographique (décor) */
+  box-shadow: 0 -8px 24px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.guide-canal-interieur {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--e2) var(--e3);
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: var(--e2);
+}
+.guide-canal .guide-portrait {
+  width: var(--e8);
+  height: var(--e8);
+}
+.guide-nom {
+  margin: 0 0 4px;
+  font-family: var(--police-titre);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.guide-nom .date {
+  color: var(--texte-doux);
+  text-transform: none;
+}
+.guide-message {
+  position: relative;
+  max-width: 72ch;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+/* Le texte complet, invisible, réserve la place ; le texte écrit le recouvre */
+.guide-fantome {
+  visibility: hidden;
+}
+.guide-ecrit {
+  position: absolute;
+  inset: 0;
+}
+.guide-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e1);
+}
+.bouton-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e1);
+  min-height: 40px;
+  min-width: 96px;
+  padding: 4px var(--e2);
+  border: 1px solid color-mix(in srgb, var(--texte-doux) 60%, transparent);
+  background: var(--panneau);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.bouton-mini:hover {
+  border-color: var(--texte);
+}
+.touche {
+  padding: 0 4px;
+  border: 1px solid color-mix(in srgb, var(--texte-doux) 60%, transparent);
+  color: var(--texte-doux);
+  font-family: var(--police-date);
+  font-size: 0.75rem;
+}
+
+/* Canal réduit : seulement le nom et les boutons */
+.guide-canal.est-replie .guide-message,
+.guide-canal.est-replie .guide-portrait {
+  display: none;
+}
+.guide-canal.est-replie .guide-actions {
+  flex-direction: row;
+}
+
+@media (max-width: 640px) {
+  .guide-canal-interieur {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--e1) var(--e2);
+    padding: var(--e1) var(--e2);
+  }
+  .guide-canal .guide-portrait {
+    display: none;
+  }
+  .guide-message {
+    font-size: 0.9375rem;
+  }
+  .bouton-mini {
+    min-width: 0;
+  }
+  .bouton-mini .touche {
+    display: none;
+  }
+}
+
+
+/* -----------------------------------------------------------------------------
+   3. Menu à sélecteur lumineux
+   Sélection (focus clavier ou survol) : bordure, repère ▶ et halo en cyan.
+   ----------------------------------------------------------------------------- */
+.menu-titre {
+  margin-bottom: var(--e2);
+  color: var(--texte-doux);
+  font-size: 1rem;
+}
+.menu-liste {
+  display: grid;
+  gap: var(--e1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu-element {
+  --b: 12px;
+  --fond-biseau: var(--panneau-clair);
+  --bord-biseau: color-mix(in srgb, var(--accent) 55%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e1) var(--e2);
+  min-height: 56px;
+  padding: var(--e1) var(--e3) var(--e1) var(--e2);
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter var(--duree-rapide) ease;
+}
+.menu-repere {
+  width: 1em;
+  color: var(--cyan);
+  font-size: 0.875rem;
+  opacity: 0;
+  transition: opacity var(--duree-rapide) ease;
+}
+.menu-label {
+  flex: 1 1 16ch;
+}
+.menu-detail {
+  margin-left: auto;
+  color: var(--texte-doux);
+  font-family: var(--police-date);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.menu-annee .date {
+  color: var(--texte);
+}
+
+/* L'élément sélectionné s'allume */
+a.menu-element:hover,
+a.menu-element:focus-visible {
+  --bord-biseau: var(--cyan);
+  --fond-biseau:
+    linear-gradient(90deg, color-mix(in srgb, var(--cyan) 16%, transparent), transparent 70%),
+    var(--panneau-clair);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--cyan) 45%, transparent));
+}
+a.menu-element:hover .menu-repere,
+a.menu-element:focus-visible .menu-repere {
+  opacity: 1;
+}
+
+/* Portail temporel : bordure cyan permanente */
+.menu-element.est-portail {
+  --bord-biseau: color-mix(in srgb, var(--cyan) 70%, transparent);
+  --fond-biseau:
+    radial-gradient(ellipse 60% 120% at 100% 50%, color-mix(in srgb, var(--cyan) 12%, transparent), transparent 70%),
+    var(--panneau-clair);
+}
+
+/* Élément scellé (pas encore d'archive) : non cliquable */
+.menu-element.est-scelle {
+  --fond-biseau: var(--panneau);
+  --bord-biseau: color-mix(in srgb, var(--texte-doux) 35%, transparent);
+  color: var(--texte-doux);
+  font-weight: 400;
+  cursor: not-allowed;
+}
+
+.menu-aide {
+  margin: var(--e1) 0 0;
+  color: var(--texte-doux);
+  font-family: var(--police-date);
+  font-size: 0.8125rem;
+}
+
+.bouton-secondaire {
+  --fond-biseau: var(--panneau-clair);
+}
+
+
+/* -----------------------------------------------------------------------------
+   4. Fiche d'archive
+   ----------------------------------------------------------------------------- */
+.fiche {
+  --fond-biseau:
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 50%),
+    var(--panneau-translucide);
+  display: grid;
+  gap: var(--e3);
+  padding: var(--e4);
+  overflow: hidden;
+}
+@media (max-width: 640px) {
+  .fiche {
+    padding: var(--e3) var(--e2);
+  }
+}
+
+/* Balayage du scanner : une seule passe de haut en bas à l'ouverture */
+.fiche-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 16px 4px color-mix(in srgb, var(--accent) 45%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: scan 1.6s ease-in-out 1;
+}
+@keyframes scan {
+  0% {
+    top: 0;
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.fiche-entete {
+  display: grid;
+  gap: var(--e1);
+}
+.fiche-reference {
+  margin: 0;
+  color: var(--texte-doux);
+  font-family: var(--police-date);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.fiche-titre {
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+}
+.fiche-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2);
+  margin: 0;
+}
+.fiche-meta .date {
+  color: var(--accent);
+  font-size: 1.125rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--e1);
+  border: 1px solid currentColor;
+  font-family: var(--police-titre);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badge-verifie {
+  color: var(--succes);
+}
+.badge-annonce {
+  color: var(--annonce);
+  border-style: dashed;
+}
+
+.fiche-texte {
+  max-width: 68ch;
+}
+.fiche-texte p:last-child {
+  margin-bottom: 0;
+}
+
+.fiche-source {
+  margin: 0;
+  padding-top: var(--e2);
+  border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--texte-doux);
+  font-size: 0.9375rem;
+}
+.fiche-source-libelle {
+  font-weight: 700;
+}
+
+
+/* -----------------------------------------------------------------------------
+   5. Plan holographique
+   Chaque salle prend sa couleur via [data-salle] (variable --accent).
+   Focus : contour cyan de 3 px (non mis à l'échelle avec le dessin).
+   ----------------------------------------------------------------------------- */
+.plan-cadre {
+  display: grid;
+  gap: var(--e2);
+  padding: var(--e3);
+}
+.plan {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.plan-hall {
+  fill: color-mix(in srgb, var(--texte-doux) 8%, transparent);
+  stroke: color-mix(in srgb, var(--texte-doux) 60%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  vector-effect: non-scaling-stroke;
+}
+.plan-hall-texte {
+  fill: var(--texte);
+  font-family: var(--police-titre);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.plan-hall-sous {
+  fill: var(--texte-doux);
+  font-family: var(--police-date);
+  font-size: 20px;
+}
+.plan-couloir {
+  stroke: color-mix(in srgb, var(--texte-doux) 45%, transparent);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.plan-salle {
+  cursor: pointer;
+}
+.plan-textes {
+  pointer-events: none;
+}
+.plan-salle:focus {
+  outline: none; /* remplacé par .plan-focus, visible au clavier */
+}
+.plan-contour {
+  fill: color-mix(in srgb, var(--accent) 12%, var(--panneau));
+  stroke: var(--accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  transition: fill var(--duree-rapide) ease;
+}
+.plan-focus {
+  fill: none;
+  stroke: none;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.plan-salle:hover .plan-contour {
+  fill: color-mix(in srgb, var(--accent) 24%, var(--panneau));
+}
+.plan-salle:focus-visible .plan-focus {
+  stroke: var(--cyan);
+}
+.plan-salle:focus-visible .plan-contour {
+  fill: color-mix(in srgb, var(--accent) 24%, var(--panneau));
+}
+.plan-numero {
+  fill: var(--accent);
+  font-family: var(--police-date);
+  font-size: 22px;
+}
+.plan-nom {
+  fill: var(--texte);
+  font-family: var(--police-titre);
+  font-size: 30px;
+  font-weight: 700;
+}
+.plan-detail {
+  fill: var(--texte-doux);
+  font-family: var(--police-texte);
+  font-size: 22px;
+}
+@media (max-width: 640px) {
+  .plan-cadre {
+    padding: var(--e1);
+  }
+  /* Dessin réduit : textes un peu plus gros pour rester lisibles */
+  .plan-nom {
+    font-size: 36px;
+  }
+  .plan-detail {
+    font-size: 26px;
+  }
+}
+
+
+/* -----------------------------------------------------------------------------
+   6. Salle
+   ----------------------------------------------------------------------------- */
+.vue-entete h1 {
+  color: var(--texte);
+}
+.vue-salle .vue-entete .surtitre {
+  color: var(--accent);
+}
+.salle-resume {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Porte verrouillée de la salle IT (emplacement du Cyber Escape) */
+.porte {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--e1) var(--e3);
+  align-items: start;
+}
+.porte-icone {
+  grid-row: span 3;
+  color: var(--accent);
+  font-size: 3rem;
+  line-height: 1;
+}
+.porte p {
+  margin: 0;
+}
+.porte .bouton {
+  justify-self: start;
+}
+
+/* Accueil */
+.accueil-intro {
+  display: grid;
+  gap: var(--e2);
+}
+.accueil-texte {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+
+/* -----------------------------------------------------------------------------
+   7. Restauration collective, fin, messages
+   ----------------------------------------------------------------------------- */
+.collectif {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e1) var(--e3);
+}
+.collectif-etat {
+  margin: 0;
+  color: var(--texte-doux);
+}
+.bouton:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.fin {
+  display: grid;
+  gap: var(--e2);
+  max-width: 72ch;
+}
+.fin p {
+  margin: 0;
+}
+.fin-bilan {
+  color: var(--texte-doux);
+  font-family: var(--police-date);
+}
+.fin-image {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.vue-fin > .bouton {
+  justify-self: start;
+}

@@ -18,11 +18,12 @@
   <meta property="og:url" content="https://ronflexcorp.vercel.app/">
 
   <meta name="theme-color" content="#0b0f1a">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <!-- Tout est servi par le site lui-même : aucun CDN, aucune police externe, aucun traceur. -->
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/composants.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -33,7 +34,7 @@
   <div class="fond-grille" aria-hidden="true"></div>
 
   <!-- =====================================================================
-       BANDEAU : nom du musée + jauge de mémoire (mise à jour par js/app.js)
+       BANDEAU : nom du musée, jauge de mémoire, bascule de thème
        ===================================================================== -->
   <header class="bandeau">
     <div class="bandeau-interieur">
@@ -42,9 +43,9 @@
         <span class="marque-dates date">2006–2046</span>
       </a>
 
+      <!-- Jauge de mémoire (js/composants/jauge.js) -->
       <div class="jauge">
-        <span class="jauge-libelle" id="jauge-libelle">Mémoire du futur</span>
-        <!-- 10 segments ; app.js allume les segments et met à jour les attributs ARIA -->
+        <span class="jauge-libelle" id="jauge-libelle">Ta mémoire</span>
         <div class="jauge-segments" id="jauge" role="meter"
              aria-labelledby="jauge-libelle"
              aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
@@ -55,86 +56,59 @@
           <span class="segment"></span><span class="segment"></span>
           <span class="segment"></span><span class="segment"></span>
         </div>
-        <!-- Valeur affichée : masquée aux lecteurs d'écran (déjà annoncée par aria-valuetext) -->
         <span class="jauge-valeur date" id="jauge-valeur" aria-hidden="true">0 %</span>
+        <!-- Compteur collectif de /api/souvenirs -->
+        <span class="jauge-collective" id="jauge-collective">Mémoire collective…</span>
       </div>
+
+      <!-- Bascule de thème (js/composants/theme.js) -->
+      <button type="button" class="bouton-theme" id="bouton-theme" aria-pressed="false">
+        <span class="bouton-theme-icone" aria-hidden="true"></span>
+        <span class="bouton-theme-texte">Thème clair</span>
+      </button>
     </div>
   </header>
 
+  <!-- =====================================================================
+       CONTENU : une seule zone, remplie par js/app.js selon l'adresse
+       (#accueil, #plan, #salle=6, #page=espace-2012, #fin)
+       ===================================================================== -->
   <main id="contenu" tabindex="-1">
-
-    <!-- ===================================================================
-         VUE 1 : ACCUEIL « Le retour » (le guide + les 7 salles)
-         =================================================================== -->
-    <section class="vue vue-accueil" id="vue-accueil" aria-labelledby="titre-accueil">
-
-      <div class="guide panneau biseau">
-        <!-- Portrait holographique du guide (décoratif) -->
-        <svg class="guide-portrait" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-          <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 6"/>
-          <path d="M60 22c-15 0-26 11-26 26v8c0 15 11 28 26 28s26-13 26-28v-8c0-15-11-26-26-26z" fill="none" stroke="currentColor" stroke-width="2.5"/>
-          <path d="M36 50h48v10H36z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2"/>
-          <path d="M30 104c4-12 16-18 30-18s26 6 30 18" fill="none" stroke="currentColor" stroke-width="2.5"/>
-          <path d="M44 68c5 5 27 5 32 0" fill="none" stroke="currentColor" stroke-width="2"/>
-        </svg>
-
-        <div class="guide-corps">
-          <p class="surtitre">
-            Transmission reçue ·
-            <span class="date">2046</span> <span aria-hidden="true">→</span><span class="sr-only">vers</span> <span class="date">2026</span>
-          </p>
-          <h1 id="titre-accueil" tabindex="-1">Le retour</h1>
-
-          <!-- Texte du guide : ton enthousiaste, tutoiement, phrases courtes -->
-          <div class="guide-texte">
-            <p>Salut&nbsp;! Enfin, te voilà.</p>
-            <p>Je reviens de 2046. Une IA m'y a projeté. Puis elle m'a ramené ici, en 2026.</p>
-            <p>Le problème&nbsp;? Mes souvenirs du futur s'effacent. Vite.</p>
-            <p>Ce musée, c'est tout ce qu'il me reste. Quarante ans de réussites humaines, de 2006 à 2046.</p>
-            <p>Sept salles. À chaque page, c'est toi qui choisis la suite. Plus tu explores, plus je me souviens.</p>
-            <p class="guide-appel">Alors, on y va&nbsp;? Choisis une salle&nbsp;!</p>
-          </div>
-        </div>
-      </div>
-
-      <nav class="salles" aria-labelledby="titre-salles">
-        <h2 id="titre-salles">Les 7 salles</h2>
-        <!-- Liste remplie par js/app.js à partir de SALLES et de data/pages.json -->
-        <ol class="salles-liste" id="liste-salles"></ol>
-      </nav>
-
-      <!-- Messages de chargement / d'erreur (annoncés aux lecteurs d'écran) -->
+    <div id="vue" class="vue">
       <p class="message" id="message-etat" role="status">Chargement des archives…</p>
-    </section>
-
-    <!-- ===================================================================
-         VUE 2 : LECTEUR DE PAGES (un seul moteur pour toutes les pages)
-         =================================================================== -->
-    <section class="vue vue-page" id="vue-page" aria-labelledby="page-titre" hidden>
-      <nav class="outils" aria-label="Navigation de la visite">
-        <button type="button" class="bouton biseau" id="bouton-retour">
-          <span aria-hidden="true">←</span> Retour
-        </button>
-        <a class="bouton biseau" href="#accueil">Hall du musée</a>
-      </nav>
-
-      <div class="lecteur">
-        <!-- Contenu de la page courante, généré par js/app.js -->
-        <article class="page panneau biseau" id="page"></article>
-
-        <!-- Historique du parcours (le chemin suivi dans le livre) -->
-        <aside class="parcours panneau biseau" aria-labelledby="titre-parcours">
-          <h2 id="titre-parcours">Ton parcours</h2>
-          <ol class="parcours-liste" id="liste-parcours"></ol>
-        </aside>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer class="pied">
     <p>Nuit de l'Info 2026 · Sujet « Musée 2026 » · Équipe RonflexCorp</p>
-    <p>Aucun cookie, aucun traceur, aucune ressource externe&nbsp;: tout est hébergé sur ce site.</p>
+    <p>Aucun cookie, aucun traceur, aucune ressource externe. Ta progression reste dans cet onglet (sessionStorage) et disparaît à sa fermeture.</p>
   </footer>
+
+  <!-- =====================================================================
+       CANAL DU GUIDE : panneau holographique en bas d'écran
+       (js/composants/guide.js)
+       ===================================================================== -->
+  <aside class="guide-canal" id="guide" aria-labelledby="guide-nom">
+    <div class="guide-canal-interieur">
+      <svg class="guide-portrait" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 6"/>
+        <path d="M60 22c-15 0-26 11-26 26v8c0 15 11 28 26 28s26-13 26-28v-8c0-15-11-26-26-26z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M36 50h48v10H36z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M30 104c4-12 16-18 30-18s26 6 30 18" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M44 68c5 5 27 5 32 0" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      </svg>
+      <div class="guide-corps">
+        <p class="guide-nom" id="guide-nom">Le Voyageur <span class="date">· canal 2046</span></p>
+        <!-- Texte qui s'écrit (visuel) ; le texte complet est annoncé à part -->
+        <div class="guide-message" id="guide-message" aria-hidden="true"></div>
+        <p class="sr-only" id="guide-annonce" aria-live="polite"></p>
+      </div>
+      <div class="guide-actions">
+        <button type="button" class="bouton-mini" id="guide-passer">Passer <span class="touche" aria-hidden="true">Entrée</span></button>
+        <button type="button" class="bouton-mini" id="guide-replier" aria-expanded="true" aria-controls="guide-message">Réduire</button>
+      </div>
+    </div>
+  </aside>
 
   <noscript>
     <p class="message">Le musée a besoin de JavaScript pour afficher les salles et les pages.</p>

@@ -4,7 +4,8 @@
    Réponse (200) :
      { "disponible": true, "total": 37, "palier": 10, "niveau": 4,
        "progression": 7, "pourcentage": 70, "pages": { "espace-2041": 5 } }
-   Si Redis est indisponible (503) :
+   Si Redis est indisponible (200 aussi, pour ne pas remplir la console du
+   navigateur d'erreurs réseau) :
      { "disponible": false, "message": "…" }
    Toujours sous 10 s : Redis est coupé après un délai court.
    ============================================================================= */
@@ -20,7 +21,7 @@ export default async function souvenirs(requete, reponse) {
     reponse.end(JSON.stringify(memoire));
   } catch (erreur) {
     if (!(erreur instanceof MemoireIndisponible)) console.error('[api/souvenirs]', erreur);
-    reponse.statusCode = 503;
+    reponse.statusCode = 200;
     reponse.end(JSON.stringify({
       disponible: false,
       message: erreur instanceof MemoireIndisponible ? erreur.message : 'mémoire collective indisponible',

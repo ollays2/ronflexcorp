@@ -1,241 +1,122 @@
 /* =============================================================================
    Musée du progrès 2006–2046 · Moteur du « livre dont tu es le héros »
    -----------------------------------------------------------------------------
-   Un seul moteur affiche n'importe quelle page décrite dans data/pages.json.
+   Une seule page (index.html) ; l'adresse dit quelle vue afficher :
+     #accueil          le hall : le guide et le menu principal
+     #plan             le plan holographique des 7 salles
+     #salle=6          une salle : 3 portails (2006, 2026, 2046) et ses archives
+     #page=espace-2012 une page du livre (fiche d'archive + choix)
+     #fin              la fin de la visite (dépend de la jauge de mémoire)
 
-   Format d'une page (voir aussi le README) :
-     {
-       "id": "espace-2012",                 identifiant unique (lettres, chiffres, tirets)
-       "salle": 6,                          numéro de salle, de 1 à 7
-       "annee": 2012,                       année (après 2026 → « donnée corrompue »)
-       "texte": "Paragraphe 1\n\nParagraphe 2",   paragraphes séparés par une ligne vide
-       "image": { "src": "images/x.svg", "alt": "Description" },   ou null
-       "choix": [ { "label": "Texte du choix", "vers": "id-cible" } ]
-     }
-   "vers": "accueil" ramène au hall du musée.
+   Données : data/salles.json et data/pages.json (seule source de contenu,
+   aussi lue par la version terminal). Format d'une page : voir le README.
+   Dans "vers", trois identifiants spéciaux : "accueil", "plan" et "fin".
 
-   Navigation : l'adresse porte la page courante (#page=espace-2012), donc les
-   boutons Précédent/Suivant du navigateur marchent et chaque page a un lien.
-   Le parcours (historique du livre) est rangé dans history.state : aucun
-   cookie, aucun stockage local.
+   Progression : sessionStorage uniquement, sans identifiant
+   (js/composants/progression.js). Aucun cookie.
+
+   Composants (js/composants/) :
+     guide.js        canal du guide (texte qui s'écrit, Entrée pour passer)
+     menu.js         menu à sélecteur lumineux (flèches + Entrée)
+     fiche.js        fiche d'archive (titre, année, image, texte, source, badge)
+     jauge.js        jauge de mémoire (personnelle + collective /api/souvenirs)
+     plan.js         plan holographique SVG
+     corruption.js   effet « le futur s'efface »
+     theme.js        thème clair / sombre
+     progression.js  pages déjà ouvertes (sessionStorage)
 
    Sommaire
-     1. Configuration
-     2. État
-     3. Outils DOM
-     4. Effet « le futur s'efface »
-     5. Chargement et vérification des données
-     6. Jauge de mémoire
-     7. Vue accueil (les 7 salles)
-     8. Vue page (le moteur)
-     9. Navigation et historique
+     1. Configuration et état
+     2. Chargement et vérification des données
+     3. Outils de navigation
+     4. Vue accueil
+     5. Vue plan
+     6. Vue salle
+     7. Vue page
+     8. Vue fin
+     9. Routeur et historique
     10. Démarrage
    ============================================================================= */
 
+import { creerDate, restaurer } from './composants/corruption.js';
+import { creerFiche } from './composants/fiche.js';
+import { dire, initialiserGuide } from './composants/guide.js';
+import { chargerCollective, majJauge, memoireCollective, restaurerPourTous } from './composants/jauge.js';
+import { creerMenu } from './composants/menu.js';
+import { $, creer, creerDecoratif, estFutur, pluriel, separateur, ANNEE_PRESENT } from './composants/outils.js';
+import { creerPlan } from './composants/plan.js';
+import { ecrireProgression, effacerProgression, lireProgression } from './composants/progression.js';
+import { initialiserTheme } from './composants/theme.js';
+
 
 /* -----------------------------------------------------------------------------
-   1. Configuration
+   1. Configuration et état
    ----------------------------------------------------------------------------- */
-
-/** Année du « présent » : tout ce qui est après est un souvenir du futur. */
-const ANNEE_PRESENT = 2026;
-
-/** Fichiers de données (chemins relatifs à la racine du site).
- *  Ce sont les mêmes que lit la version terminal (lib/pages.js). */
 const CHEMIN_PAGES = 'data/pages.json';
 const CHEMIN_SALLES = 'data/salles.json';
-
-/** Identifiant spécial du hall d'accueil, utilisable dans "vers". */
-const ID_ACCUEIL = 'accueil';
-
-/** Préfixe de l'adresse d'une page : #page=<id>. */
-const PREFIXE_PAGE = 'page=';
-
-/** Nombre de segments de la jauge de mémoire (doit correspondre au HTML). */
-const SEGMENTS_JAUGE = 10;
-
-/** Titre de l'onglet. */
 const NOM_SITE = 'Musée du progrès 2006–2046';
 
-/** Les 7 salles, chargées depuis data/salles.json : { numero, nom, couleur }.
- *  Les couleurs du site restent dans css/style.css ([data-salle="n"]). */
+/** Identifiants spéciaux utilisables dans "vers". */
+const SPECIAUX = ['accueil', 'plan', 'fin'];
+
+/** Numéro de la salle IT (porte verrouillée du Cyber Escape). */
+const SALLE_IT = 5;
+
+/** Emplacements des défis 8 et 9 (autres membres de l'équipe). */
+const ADRESSE_ESCAPE = 'escape/';
+const ADRESSE_INTOX = 'info-intox/';
+
+/** Fins de secours, tant que data/pages.json n'a pas de page "fin". */
+const FINS_PROVISOIRES = [
+  {
+    fin: 0,
+    titre: 'Mémoire fragile',
+    texte: 'La plupart de tes souvenirs de 2046 se sont dissous dans le voyage. Il reste des éclats : une date, une image, une promesse.\n\nLe futur n\'est pas écrit. Reviens dans les salles : chaque archive restaurée le rend un peu plus net.',
+  },
+  {
+    fin: 40,
+    titre: 'Mémoire partielle',
+    texte: 'Tu as sauvé une partie des archives. Certaines salles sont nettes, d\'autres encore brouillées.\n\nCe que tu as retrouvé, tu peux le raconter : c\'est comme ça qu\'un souvenir du futur devient un projet.',
+  },
+  {
+    fin: 80,
+    titre: 'Mémoire restaurée',
+    texte: 'Les archives de 2046 sont presque intactes. Tu sais d\'où vient le progrès, et ce qu\'il a coûté d\'efforts.\n\nLe Voyageur peut se taire : désormais, c\'est toi qui gardes la mémoire du musée.',
+  },
+];
+
 let SALLES = [];
 
-
-/* -----------------------------------------------------------------------------
-   2. État de la visite (en mémoire uniquement, perdu au rechargement)
-   ----------------------------------------------------------------------------- */
 const etat = {
-  /** @type {Map<string, object>} id → page */
+  /** @type {Map<string, object>} id → page (toutes, fins comprises) */
   pages: new Map(),
-  /** Pages dans l'ordre du fichier JSON. */
+  /** Pages des salles (sans les fins), dans l'ordre du fichier. */
   listePages: [],
-  /** Chemin suivi dans le livre depuis l'entrée dans une salle (liste d'id). */
+  /** Pages de fin (champ "fin" = seuil de mémoire en %). */
+  fins: [],
+  /** Pages déjà ouvertes (gardées en sessionStorage). */
+  visitees: lireProgression(),
+  /** Chemin suivi dans le livre (liste d'id), rangé dans history.state. */
   parcours: [],
-  /** Pages déjà ouvertes (souvenirs restaurés). */
-  visitees: new Set(),
 };
 
-/** Préférence « réduire les animations » (suivie en direct). */
-const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-
-/* -----------------------------------------------------------------------------
-   3. Outils DOM
-   Le contenu du JSON est toujours inséré avec textContent (jamais innerHTML) :
-   pas de risque d'injection de code, même si le contenu change.
-   ----------------------------------------------------------------------------- */
-
-/** Raccourci pour querySelector. */
-const $ = (selecteur) => document.querySelector(selecteur);
-
-/**
- * Crée un élément avec une classe et un texte optionnels.
- * @param {string} balise
- * @param {string} [classe]
- * @param {string} [texte]
- */
-function creer(balise, classe, texte) {
-  const element = document.createElement(balise);
-  if (classe) element.className = classe;
-  if (texte !== undefined) element.textContent = texte;
-  return element;
-}
-
-/** Crée un élément décoratif, ignoré par les lecteurs d'écran. */
-function creerDecoratif(balise, classe, texte) {
-  const element = creer(balise, classe, texte);
-  element.setAttribute('aria-hidden', 'true');
-  return element;
-}
-
-/**
- * Séparateur lu par les lecteurs d'écran seulement (« , »). Dans un conteneur
- * flex, deux éléments accolés seraient sinon lus collés (« 2012Espace »).
- */
-const separateur = () => creer('span', 'sr-only', ', ');
-
-/** Une année est-elle dans le futur (après 2026) ? */
-const estFutur = (annee) => annee > ANNEE_PRESENT;
-
-/** Retrouve une salle par son numéro. */
 const salleNumero = (numero) => SALLES.find((salle) => salle.numero === numero);
+const nomDeSalle = (numero) => salleNumero(numero)?.nom ?? `Salle ${numero}`;
 
-/** Accord simple : 1 souvenir, 2 souvenirs. */
-const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+/** Pages d'une salle, de la plus ancienne à la plus récente. */
+const pagesDeSalle = (numero) =>
+  etat.listePages.filter((page) => page.salle === numero).sort((a, b) => a.annee - b.annee);
 
-
-/* -----------------------------------------------------------------------------
-   4. Effet « le futur s'efface »
-
-   Principe accessible :
-     <p class="est-corrompu">
-       <span class="sr-only">Le vrai texte</span>          ← lu par le lecteur d'écran
-       <span class="corrompu" aria-hidden="true">L# v§a¤ t%x!e</span>  ← vu à l'écran
-     </p>
-   restaurer() décode le texte de gauche à droite puis remplace le tout par le
-   vrai texte, simplement. Avec prefers-reduced-motion, c'est immédiat.
-   ----------------------------------------------------------------------------- */
-
-/** Caractères utilisés pour brouiller (tous présents dans les polices du site). */
-const GLYPHES = '#%&@$*+=<>/\\|§¤¦?!~^';
-
-/**
- * Brouille un texte en gardant sa longueur, ses espaces et sa ponctuation.
- * Le brouillage est déterministe (même texte → même bruit) : rien ne
- * scintille quand la page est redessinée.
- * @param {string} texte
- */
-function brouiller(texte) {
-  // Petite graine calculée à partir du texte, puis générateur pseudo-aléatoire
-  let graine = 7;
-  for (const caractere of texte) graine = (graine * 31 + caractere.codePointAt(0)) >>> 0;
-  const aleatoire = () => {
-    graine = (graine * 1664525 + 1013904223) >>> 0;
-    return graine / 2 ** 32;
-  };
-
-  return Array.from(texte, (caractere) => {
-    if (!/[\p{L}\p{N}]/u.test(caractere)) return caractere; // espaces, ponctuation
-    if (aleatoire() < 0.2) return caractere; // quelques lettres survivent
-    return GLYPHES[Math.floor(aleatoire() * GLYPHES.length)];
-  }).join('');
-}
-
-/**
- * Crée un bloc « donnée corrompue » accessible.
- * @param {string} texteReel  le vrai texte
- * @param {string} [balise]   'span' (dans une ligne) ou 'p' (paragraphe)
- * @returns {HTMLElement}     à restaurer plus tard avec restaurer()
- */
-function creerTexteCorrompu(texteReel, balise = 'span') {
-  const bloc = creer(balise, 'est-corrompu');
-  bloc.dataset.vrai = texteReel;
-  bloc.append(
-    creer('span', 'sr-only', texteReel),
-    creerDecoratif('span', 'corrompu', brouiller(texteReel)),
-  );
-  return bloc;
-}
-
-/**
- * Décode un bloc créé par creerTexteCorrompu() et le rend net.
- * @param {HTMLElement} bloc
- * @param {{ delai?: number }} [options]  attente avant le décodage (ms)
- */
-function restaurer(bloc, { delai = 0 } = {}) {
-  const texteReel = bloc.dataset.vrai ?? '';
-  const visuel = bloc.querySelector('.corrompu');
-
-  const terminer = () => {
-    bloc.replaceChildren(texteReel);
-    bloc.classList.remove('est-corrompu');
-    bloc.classList.add('est-restaure');
-    delete bloc.dataset.vrai;
-  };
-
-  if (!visuel || mouvementReduit.matches) {
-    terminer();
-    return;
-  }
-
-  // Décodage progressif : les caractères déjà décodés restent fixes,
-  // les autres gardent leur brouillage fixe (aucun clignotement).
-  const reel = Array.from(texteReel);
-  const bruit = Array.from(visuel.textContent);
-  const duree = Math.min(1800, 500 + reel.length * 6);
-  let debut = null;
-
-  const etape = (instant) => {
-    if (!bloc.isConnected) return; // le visiteur a déjà changé de page
-    if (debut === null) debut = instant;
-    const progression = Math.min(1, (instant - debut - delai) / duree);
-    if (progression > 0) {
-      const n = Math.floor(progression * reel.length);
-      visuel.textContent = reel.slice(0, n).join('') + bruit.slice(n).join('');
-    }
-    if (progression < 1) requestAnimationFrame(etape);
-    else terminer();
-  };
-  requestAnimationFrame(etape);
-}
-
-/**
- * Rend nette une image corrompue (transition CSS, coupée en mouvement réduit).
- * @param {HTMLElement} figure
- * @param {number} delai
- */
-function restaurerImage(figure, delai) {
-  const attente = mouvementReduit.matches ? 0 : delai;
-  window.setTimeout(() => figure.classList.remove('est-corrompu'), attente);
-}
+/** Pourcentage de mémoire du visiteur. */
+const pourcentage = () => majJauge(
+  etat.listePages.filter((page) => etat.visitees.has(page.id)).length,
+  etat.listePages.length,
+);
 
 
 /* -----------------------------------------------------------------------------
-   5. Chargement et vérification des données
+   2. Chargement et vérification des données
    ----------------------------------------------------------------------------- */
-
-/** Lit un fichier JSON qui doit contenir une liste. */
 async function chargerListe(chemin) {
   const reponse = await fetch(chemin, { cache: 'no-cache' });
   if (!reponse.ok) throw new Error(`${chemin} : erreur HTTP ${reponse.status}`);
@@ -244,19 +125,17 @@ async function chargerListe(chemin) {
   return donnees;
 }
 
-/** Charge data/salles.json et data/pages.json, puis remplit SALLES et etat.pages. */
-async function chargerPages() {
-  const [salles, donnees] = await Promise.all([chargerListe(CHEMIN_SALLES), chargerListe(CHEMIN_PAGES)]);
+async function chargerDonnees() {
+  const [salles, pages] = await Promise.all([chargerListe(CHEMIN_SALLES), chargerListe(CHEMIN_PAGES)]);
   SALLES = salles;
-
-  etat.listePages = donnees;
-  etat.pages = new Map(donnees.map((page) => [page.id, page]));
-  verifierPages(donnees);
+  etat.pages = new Map(pages.map((page) => [page.id, page]));
+  etat.fins = pages.filter((page) => typeof page.fin === 'number').sort((a, b) => a.fin - b.fin);
+  etat.listePages = pages.filter((page) => typeof page.fin !== 'number');
+  verifierPages(pages);
 }
 
 /**
- * Signale dans la console (avertissement) les erreurs de contenu :
- * champ manquant, salle inconnue, choix qui pointe vers une page absente…
+ * Signale dans la console (avertissement) les erreurs de contenu.
  * Pratique pour l'équipe contenu : ouvrir la console après chaque ajout.
  */
 function verifierPages(pages) {
@@ -267,22 +146,27 @@ function verifierPages(pages) {
     const nom = `Page « ${page.id ?? '(sans id)'} »`;
     if (typeof page.id !== 'string' || page.id === '') problemes.push(`${nom} : "id" manquant`);
     else if (ids.has(page.id)) problemes.push(`${nom} : "id" en double`);
-    else if (page.id === ID_ACCUEIL) problemes.push(`${nom} : "${ID_ACCUEIL}" est réservé au hall`);
+    else if (SPECIAUX.includes(page.id)) problemes.push(`${nom} : "${page.id}" est un identifiant réservé`);
     ids.add(page.id);
 
-    if (!salleNumero(page.salle)) problemes.push(`${nom} : "salle" doit être un nombre de 1 à 7`);
-    if (!Number.isInteger(page.annee)) problemes.push(`${nom} : "annee" doit être un nombre entier`);
+    const estFin = typeof page.fin === 'number';
+    if (estFin && (page.fin < 0 || page.fin > 100)) problemes.push(`${nom} : "fin" doit être un seuil de 0 à 100`);
+    if (!estFin && !salleNumero(page.salle)) problemes.push(`${nom} : "salle" doit être un nombre de 1 à 7`);
+    if (!estFin && !Number.isInteger(page.annee)) problemes.push(`${nom} : "annee" doit être un nombre entier`);
     if (typeof page.texte !== 'string') problemes.push(`${nom} : "texte" manquant`);
+    if (page.statut && !['verifie', 'annonce'].includes(page.statut)) {
+      problemes.push(`${nom} : "statut" doit valoir "verifie" ou "annonce"`);
+    }
     if (page.image && (!page.image.src || typeof page.image.alt !== 'string')) {
       problemes.push(`${nom} : "image" doit avoir "src" et "alt" (texte alternatif)`);
     }
-    if (!Array.isArray(page.choix)) {
+    if (!Array.isArray(page.choix ?? [])) {
       problemes.push(`${nom} : "choix" doit être une liste`);
       continue;
     }
-    for (const choix of page.choix) {
+    for (const choix of page.choix ?? []) {
       if (!choix.label) problemes.push(`${nom} : un choix n'a pas de "label"`);
-      if (choix.vers !== ID_ACCUEIL && !etat.pages.has(choix.vers)) {
+      if (!SPECIAUX.includes(choix.vers) && !etat.pages.has(choix.vers)) {
         problemes.push(`${nom} : le choix « ${choix.label} » mène vers « ${choix.vers} », page introuvable`);
       }
     }
@@ -295,339 +179,439 @@ function verifierPages(pages) {
 
 
 /* -----------------------------------------------------------------------------
-   6. Jauge de mémoire
-   Elle se remplit à mesure que le visiteur ouvre des pages (souvenirs restaurés).
-   ----------------------------------------------------------------------------- */
-function majJauge() {
-  const total = etat.pages.size;
-  const restaures = etat.visitees.size;
-  const pourcentage = total === 0 ? 0 : Math.round((restaures / total) * 100);
-  const segmentsPleins = Math.round((pourcentage / 100) * SEGMENTS_JAUGE);
-
-  const jauge = $('#jauge');
-  jauge.setAttribute('aria-valuenow', String(pourcentage));
-  jauge.setAttribute(
-    'aria-valuetext',
-    restaures === 0
-      ? 'Aucun souvenir restauré pour l\'instant'
-      : `${pluriel(restaures, 'souvenir')} restauré${restaures > 1 ? 's' : ''} sur ${total}`,
-  );
-  jauge.querySelectorAll('.segment').forEach((segment, index) => {
-    segment.classList.toggle('est-plein', index < segmentsPleins);
-  });
-  $('#jauge-valeur').textContent = `${pourcentage} %`;
-}
-
-
-/* -----------------------------------------------------------------------------
-   7. Vue accueil : les 7 salles
-   La page d'entrée d'une salle est sa page la plus ancienne.
-   Une salle sans page s'affiche « en restauration » (non cliquable).
-   ----------------------------------------------------------------------------- */
-function afficherSalles() {
-  const liste = $('#liste-salles');
-  liste.replaceChildren();
-
-  for (const salle of SALLES) {
-    const pagesSalle = etat.listePages
-      .filter((page) => page.salle === salle.numero)
-      .sort((a, b) => a.annee - b.annee);
-    const entree = pagesSalle[0];
-
-    const carte = creer(entree ? 'a' : 'div', 'salle-carte biseau');
-    carte.dataset.salle = String(salle.numero);
-    if (entree) carte.href = adressePour(entree.id);
-    else carte.classList.add('est-vide');
-
-    carte.append(
-      creer('span', 'salle-numero', `Salle ${salle.numero}`),
-      separateur(),
-      creer('span', 'salle-nom', salle.nom),
-      separateur(),
-      creerFrise(salle.numero),
-      separateur(),
-      creer('span', 'salle-etat', entree ? pluriel(pagesSalle.length, 'souvenir') : 'En restauration'),
-    );
-
-    const element = creer('li');
-    element.append(carte);
-    liste.append(element);
-  }
-}
-
-/**
- * Frise « 2006 ── 2046 » d'une salle. 2046 reste corrompu tant que le
- * visiteur n'a ouvert aucune page du futur dans cette salle.
- */
-function creerFrise(numeroSalle) {
-  const futurRestaure = [...etat.visitees].some((id) => {
-    const page = etat.pages.get(id);
-    return page.salle === numeroSalle && estFutur(page.annee);
-  });
-
-  const frise = creer('span', 'frise');
-  frise.append(
-    creer('span', 'sr-only', 'De 2006 à 2046'),
-    creerDecoratif('span', 'date', '2006'),
-    creerDecoratif('span', 'frise-trait'),
-  );
-  const fin = futurRestaure
-    ? creerDecoratif('span', 'date', '2046')
-    : creerDecoratif('span', 'est-corrompu');
-  if (!futurRestaure) fin.append(creer('span', 'corrompu', brouiller('2046')));
-  frise.append(fin);
-  return frise;
-}
-
-
-/* -----------------------------------------------------------------------------
-   8. Vue page : LE moteur
-   Construit l'article à partir d'un objet page du JSON.
+   3. Outils de navigation
    ----------------------------------------------------------------------------- */
 
-/**
- * Affiche une page du livre.
- * @param {string} id
- * @returns {string} le titre de la page (pour l'onglet)
- */
-function afficherPage(id) {
-  const article = $('#page');
-  article.replaceChildren();
-  const page = etat.pages.get(id);
+/** Adresse d'une vue ou d'une page. */
+function adressePour(vers) {
+  if (SPECIAUX.includes(vers)) return `#${vers}`;
+  return `#page=${encodeURIComponent(vers)}`;
+}
+const adresseSalle = (numero) => `#salle=${numero}`;
 
-  if (!page) {
-    afficherPageIntrouvable(article, id);
-    return 'Page introuvable';
-  }
+/** Prépare la zone de contenu pour une nouvelle vue. */
+function nouvelleVue(classe, salle) {
+  const vue = $('#vue');
+  vue.className = `vue ${classe}`;
+  vue.replaceChildren();
+  if (salle) document.body.dataset.salle = String(salle);
+  else delete document.body.dataset.salle;
+  return vue;
+}
 
-  const salle = salleNumero(page.salle);
-  const nomSalle = salle ? salle.nom : `Salle ${page.salle}`;
-  // Une page du futur est corrompue à sa première ouverture, puis se restaure.
-  const corrompue = estFutur(page.annee) && !etat.visitees.has(page.id);
-  const aRestaurer = [];
-
-  article.dataset.salle = String(page.salle);
-  document.body.dataset.salle = String(page.salle);
-
-  // --- En-tête : salle + titre « Nom de salle, année »
-  const entete = creer('header', 'page-entete');
-  const titre = creer('h1');
+/** Titre principal d'une vue (reçoit le focus après navigation). */
+function creerTitre(texte, surtitre) {
+  const entete = creer('header', 'vue-entete');
+  if (surtitre) entete.append(creer('p', 'surtitre', surtitre));
+  const titre = creer('h1', '', texte);
   titre.id = 'page-titre';
   titre.tabIndex = -1;
-  titre.append(`${nomSalle}, `);
-  if (corrompue) {
-    const date = creerTexteCorrompu(String(page.annee));
-    date.classList.add('date');
-    titre.append(date);
-    aRestaurer.push(date);
-  } else {
-    const date = creer('time', 'date', String(page.annee));
-    date.dateTime = String(page.annee);
-    titre.append(date);
-  }
-  entete.append(creer('p', 'surtitre', `Salle ${page.salle} · ${nomSalle}`), titre);
-  article.append(entete);
-
-  // --- Image (avec texte alternatif obligatoire)
-  if (page.image && page.image.src) {
-    const figure = creer('figure', 'page-image');
-    const image = creer('img');
-    image.src = page.image.src;
-    image.alt = page.image.alt ?? '';
-    image.decoding = 'async';
-    figure.append(image);
-    if (corrompue) {
-      figure.classList.add('est-corrompu');
-      restaurerImage(figure, 400);
-    }
-    article.append(figure);
-  }
-
-  // --- Texte : un paragraphe par bloc séparé d'une ligne vide
-  const texte = creer('div', 'page-texte');
-  for (const paragraphe of page.texte.split(/\n\s*\n/)) {
-    if (!paragraphe.trim()) continue;
-    if (corrompue) {
-      const bloc = creerTexteCorrompu(paragraphe.trim(), 'p');
-      texte.append(bloc);
-      aRestaurer.push(bloc);
-    } else {
-      texte.append(creer('p', '', paragraphe.trim()));
-    }
-  }
-  article.append(texte);
-
-  // --- Choix
-  article.append(creerChoix(page));
-
-  // Le souvenir est restauré : on le note, puis on lance le décodage
-  etat.visitees.add(page.id);
-  majJauge();
-  aRestaurer.forEach((bloc, index) => restaurer(bloc, { delai: 400 + index * 150 }));
-
-  return `${nomSalle}, ${page.annee}`;
+  entete.append(titre);
+  return entete;
 }
 
-/** Construit la liste des choix d'une page. */
-function creerChoix(page) {
-  const nav = creer('nav', 'choix');
-  nav.setAttribute('aria-labelledby', 'titre-choix');
-  const titre = creer('h2', '', 'Et maintenant ?');
-  titre.id = 'titre-choix';
-  const liste = creer('ul', 'choix-liste');
-
-  for (const choix of page.choix) {
-    const cible = choix.vers === ID_ACCUEIL ? null : etat.pages.get(choix.vers);
-    const lien = creer('a', 'choix-lien biseau');
-    lien.href = adressePour(choix.vers);
-    lien.append(creer('span', 'choix-label', choix.label), separateur());
-
-    const destination = creer('span', 'choix-destination');
-    if (choix.vers === ID_ACCUEIL) {
-      destination.append(creerDecoratif('span', '', '↩'), 'Hall');
-    } else if (cible) {
-      lien.dataset.salle = String(cible.salle);
-      destination.append(creerDecoratif('span', '', '→'));
-      if (estFutur(cible.annee)) {
-        // Portail temporel : on part vers un souvenir du futur
-        lien.classList.add('est-portail');
-        destination.append(creer('span', 'portail-mention', 'Portail temporel'), separateur());
-        destination.append(
-          etat.visitees.has(cible.id)
-            ? creer('span', 'date', String(cible.annee))
-            : creerTexteCorrompu(String(cible.annee)),
-        );
-      } else {
-        destination.append(creer('span', 'date', String(cible.annee)));
-      }
+/** Barre d'outils (liens rapides) en haut d'une vue. */
+function creerOutils(liens) {
+  const nav = creer('nav', 'outils');
+  nav.setAttribute('aria-label', 'Navigation du musée');
+  for (const { label, href, action, icone } of liens) {
+    const element = creer(href ? 'a' : 'button', 'bouton bouton-secondaire biseau');
+    if (href) element.href = href;
+    else {
+      element.type = 'button';
+      element.addEventListener('click', action);
     }
-    lien.append(destination);
-
-    const element = creer('li');
-    element.append(lien);
-    liste.append(element);
+    element.append(creerDecoratif('span', '', icone), label);
+    nav.append(element);
   }
-
-  nav.append(titre, liste);
   return nav;
 }
 
-/** Message affiché si l'adresse pointe vers une page qui n'existe pas. */
-function afficherPageIntrouvable(article, id) {
-  delete article.dataset.salle;
-  delete document.body.dataset.salle;
-  const titre = creer('h1', '', 'Souvenir introuvable');
-  titre.id = 'page-titre';
-  titre.tabIndex = -1;
-  const lien = creer('a', 'bouton biseau', 'Retourner au hall');
-  lien.href = adressePour(ID_ACCUEIL);
-  article.append(
-    titre,
-    creer('p', '', `Aucune page « ${id} » dans les archives. Ce souvenir s'est peut-être effacé…`),
-    lien,
-  );
+/** Détail « → 2012 » d'un lien vers une page (année brouillée si futur non vu). */
+function detailAnnee(page) {
+  const zone = creer('span', 'menu-annee');
+  zone.append(creerDecoratif('span', '', '→ '), creerDate(page.annee, estFutur(page.annee) && !etat.visitees.has(page.id)));
+  return zone;
 }
 
-/** Affiche l'historique du parcours dans le panneau latéral. */
-function afficherParcours() {
-  const liste = $('#liste-parcours');
-  liste.replaceChildren();
+/** Nom d'invention d'une page (titre, sinon début du texte alternatif). */
+const nomPage = (page) =>
+  page.titre || page.image?.alt?.split(/[,.:;]/)[0] || `${nomDeSalle(page.salle)}, ${page.annee}`;
 
+
+/* -----------------------------------------------------------------------------
+   4. Vue accueil : le hall
+   ----------------------------------------------------------------------------- */
+function vueAccueil() {
+  const vue = nouvelleVue('vue-accueil');
+  const intro = creer('div', 'accueil-intro panneau biseau');
+  intro.append(
+    creerTitre('Le retour', 'Hall du musée · 2026'),
+    creer('p', 'accueil-texte', 'Une IA t\'a projeté en 2046, puis ramené en 2026. Tes souvenirs du futur s\'effacent déjà. Ce musée garde la trace de 40 ans de réussites de l\'Humanité, en 7 salles.'),
+    creer('p', 'accueil-texte', 'Chaque archive que tu ouvres restaure un souvenir et fait monter ta jauge de mémoire. La fin de la visite en dépend.'),
+  );
+
+  const nbVues = etat.listePages.filter((page) => etat.visitees.has(page.id)).length;
+  const menu = creerMenu({
+    titre: 'Que veux-tu faire ?',
+    elements: [
+      { label: 'Ouvrir le plan holographique', href: '#plan', detail: '7 salles' },
+      { label: 'Vrai souvenir ou faux souvenir ?', href: ADRESSE_INTOX, detail: 'Le jeu du tri' },
+      { label: 'Terminer la visite', href: '#fin', detail: `${pluriel(nbVues, 'souvenir')} restauré${nbVues > 1 ? 's' : ''}` },
+    ],
+  });
+
+  vue.append(intro, menu);
+  dire(nbVues === 0
+    ? 'Bienvenue au musée. Je suis le Voyageur, revenu de 2046 comme toi. Ouvre le plan et choisis une salle : je te guiderai entre 2006 et 2046.'
+    : `Te revoilà dans le hall. Tu as déjà restauré ${pluriel(nbVues, 'souvenir')}. Continue, ou termine la visite quand tu veux.`);
+  return 'Le retour';
+}
+
+
+/* -----------------------------------------------------------------------------
+   5. Vue plan : les 7 salles
+   ----------------------------------------------------------------------------- */
+function infosSalle(numero) {
+  const pages = pagesDeSalle(numero);
+  if (pages.length === 0) return 'En restauration';
+  const vues = pages.filter((page) => etat.visitees.has(page.id)).length;
+  return `${vues} / ${pluriel(pages.length, 'souvenir')}`;
+}
+
+function vuePlan() {
+  const vue = nouvelleVue('vue-plan');
+  vue.append(
+    creerOutils([{ label: 'Hall', href: '#accueil', icone: '↩' }]),
+    creerTitre('Plan holographique', 'Vue de dessus · 7 salles'),
+  );
+
+  const cadre = creer('div', 'plan-cadre panneau biseau');
+  cadre.append(creerPlan({
+    salles: SALLES,
+    infos: infosSalle,
+    ouvrir: (numero) => { window.location.hash = adresseSalle(numero); },
+  }));
+  cadre.append(creerDecoratif('p', 'menu-aide', 'Tab ou flèches pour choisir une salle · Entrée pour entrer'));
+  vue.append(cadre);
+
+  dire('Voici le plan, vu d\'en haut. Chaque couleur est une salle. Choisis-en une avec les flèches ou la souris, puis entre.');
+  return 'Plan holographique';
+}
+
+
+/* -----------------------------------------------------------------------------
+   6. Vue salle : 3 portails et les archives
+   ----------------------------------------------------------------------------- */
+
+/** Les trois portails : vers 2006 (le passé), 2026 (le présent), 2046 (le futur). */
+function portailsDe(numero) {
+  const pages = pagesDeSalle(numero);
+  const passe = pages.filter((page) => page.annee < ANNEE_PRESENT);
+  const present = pages.filter((page) => page.annee === ANNEE_PRESENT);
+  const futur = pages.filter((page) => estFutur(page.annee));
+  const jusquA2026 = pages.filter((page) => page.annee <= ANNEE_PRESENT);
+
+  const portail = (label, page) => (page
+    ? { label, href: adressePour(page.id), detail: detailAnnee(page), portail: true, salle: numero }
+    : { label, desactive: 'Scellé : aucune archive pour l\'instant', salle: numero });
+
+  return [
+    portail('Remonter en 2006', passe[0]),
+    portail('Voir 2026', present[0] ?? jusquA2026[jusquA2026.length - 1]),
+    portail('Portail vers 2046', futur[0]),
+  ];
+}
+
+/** Emplacement du Cyber Escape : la porte verrouillée de la salle IT. */
+function creerPorteVerrouillee() {
+  const bloc = creer('section', 'porte panneau biseau');
+  bloc.setAttribute('aria-labelledby', 'titre-porte');
+  const titre = creer('h2', '', 'Porte verrouillée');
+  titre.id = 'titre-porte';
+  const lien = creer('a', 'bouton biseau', 'Tenter d\'ouvrir la porte');
+  lien.href = ADRESSE_ESCAPE;
+  bloc.append(
+    creerDecoratif('span', 'porte-icone', '⌧'),
+    titre,
+    creer('p', '', 'Au fond de la salle, une porte blindée protège la salle des serveurs. Son code s\'est effacé avec tes souvenirs. Cyber Escape : trouve comment l\'ouvrir.'),
+    lien,
+  );
+  return bloc;
+}
+
+function vueSalle(numero) {
+  const salle = salleNumero(numero);
+  if (!salle) return vueIntrouvable(`Aucune salle numéro « ${numero} » dans ce musée.`);
+
+  const vue = nouvelleVue('vue-salle', numero);
+  const pages = pagesDeSalle(numero);
+  vue.append(
+    creerOutils([
+      { label: 'Plan', href: '#plan', icone: '◰' },
+      { label: 'Hall', href: '#accueil', icone: '↩' },
+    ]),
+    creerTitre(salle.nom, `Salle ${numero} · 2006–2046`),
+  );
+  if (salle.resume) vue.append(creer('p', 'salle-resume', salle.resume));
+
+  vue.append(creerMenu({ titre: 'Portails temporels', elements: portailsDe(numero), classe: 'menu-portails' }));
+
+  if (numero === SALLE_IT) vue.append(creerPorteVerrouillee());
+
+  if (pages.length > 0) {
+    vue.append(creerMenu({
+      titre: 'Toutes les archives de la salle',
+      aide: false,
+      elements: pages.map((page) => ({
+        label: estFutur(page.annee) && !etat.visitees.has(page.id) ? 'Archive corrompue' : nomPage(page),
+        href: adressePour(page.id),
+        detail: detailAnnee(page),
+        portail: estFutur(page.annee),
+        salle: numero,
+      })),
+    }));
+  } else {
+    vue.append(creer('p', 'message', 'Cette salle est en restauration : ses archives arrivent bientôt.'));
+  }
+
+  dire(pages.length === 0
+    ? `La salle ${salle.nom} est encore en restauration. Reviens plus tard, ou explore une autre salle.`
+    : `Salle ${salle.nom}. Trois portails : remonte en 2006, regarde 2026, ou franchis le portail vers 2046… si ta mémoire tient le coup.`);
+  return salle.nom;
+}
+
+
+/* -----------------------------------------------------------------------------
+   7. Vue page : une fiche d'archive et ses choix
+   ----------------------------------------------------------------------------- */
+function vuePage(id) {
+  const page = etat.pages.get(id);
+  if (!page) return vueIntrouvable(`Aucune page « ${id} » dans les archives. Ce souvenir s'est peut-être effacé…`);
+  if (typeof page.fin === 'number') return vueFin(page);
+
+  const vue = nouvelleVue('vue-page', page.salle);
+  const nomSalle = nomDeSalle(page.salle);
+  const futur = estFutur(page.annee);
+  // Une page du futur est corrompue à sa première ouverture, puis se restaure.
+  const corrompue = futur && !etat.visitees.has(page.id);
+
+  vue.append(creerOutils([
+    { label: 'Retour', action: retour, icone: '←' },
+    { label: 'Salle', href: adresseSalle(page.salle), icone: '◱' },
+    { label: 'Plan', href: '#plan', icone: '◰' },
+  ]));
+
+  const lecteur = creer('div', 'lecteur');
+  const colonne = creer('div', 'lecteur-principal');
+  const { element: fiche, aRestaurer } = creerFiche(page, { nomSalle, corrompue });
+  colonne.append(fiche);
+
+  // Restauration collective (POST /souvenir), seulement si Redis répond
+  if (futur && memoireCollective()) colonne.append(creerRestaurationCollective(page));
+
+  colonne.append(creerMenu({ titre: 'Et maintenant ?', elements: choixDe(page), classe: 'menu-choix' }));
+  lecteur.append(colonne, creerParcours());
+  vue.append(lecteur);
+
+  // Le souvenir est restauré : on le note, puis on lance le décodage
+  etat.visitees.add(page.id);
+  ecrireProgression(etat.visitees);
+  pourcentage();
+  aRestaurer.forEach((bloc, index) => restaurer(bloc, { delai: 400 + index * 120 }));
+
+  dire(corrompue
+    ? 'Attention : cette archive vient du futur, elle est corrompue. Je la décode… voilà, elle se restaure.'
+    : futur
+      ? 'Une archive du futur, déjà restaurée. Elle tient bon.'
+      : `${nomSalle}, ${page.annee}. Lis la fiche, puis choisis la suite.`);
+  return page.titre ? `${page.titre} (${page.annee})` : `${nomSalle}, ${page.annee}`;
+}
+
+/** Les choix d'une page, pour le menu à sélecteur. */
+function choixDe(page) {
+  return (page.choix ?? []).map((choix) => {
+    if (choix.vers === 'accueil') return { label: choix.label, href: '#accueil', detail: '↩ Hall' };
+    if (choix.vers === 'plan') return { label: choix.label, href: '#plan', detail: '◰ Plan' };
+    if (choix.vers === 'fin') return { label: choix.label, href: '#fin', detail: 'Fin de la visite' };
+    const cible = etat.pages.get(choix.vers);
+    if (!cible) return { label: choix.label, desactive: 'Souvenir introuvable' };
+    const portail = estFutur(cible.annee);
+    const detail = creer('span', 'menu-annee');
+    if (portail) detail.append(creer('span', 'portail-mention', 'Portail temporel'), separateur());
+    detail.append(detailAnnee(cible));
+    return { label: choix.label, href: adressePour(cible.id), detail, portail, salle: cible.salle };
+  }).concat([{ label: 'Terminer la visite', href: '#fin', detail: 'Fin' }]);
+}
+
+/** Bouton « Restaurer ce souvenir pour tous » + compteur de la page. */
+function creerRestaurationCollective(page) {
+  const bloc = creer('div', 'collectif');
+  const compte = () => memoireCollective()?.pages?.[page.id] ?? 0;
+  const etatTexte = creer('p', 'collectif-etat', '');
+  etatTexte.setAttribute('role', 'status');
+  const majTexte = () => {
+    const n = compte();
+    etatTexte.textContent = n === 0
+      ? 'Personne n\'a encore restauré ce souvenir pour la mémoire collective.'
+      : `Restauré ${n} fois par les visiteurs (web et terminal).`;
+  };
+  const bouton = creer('button', 'bouton biseau', 'Restaurer ce souvenir pour tous');
+  bouton.type = 'button';
+  bouton.addEventListener('click', async () => {
+    bouton.disabled = true;
+    const ok = await restaurerPourTous(page.id);
+    if (ok) majTexte();
+    else etatTexte.textContent = 'La mémoire collective ne répond pas. Réessaie plus tard.';
+    bouton.disabled = false;
+  });
+  majTexte();
+  bloc.append(bouton, etatTexte);
+  return bloc;
+}
+
+/** Panneau latéral : le chemin suivi dans le livre. */
+function creerParcours() {
+  const aside = creer('aside', 'parcours biseau');
+  aside.setAttribute('aria-labelledby', 'titre-parcours');
+  const titre = creer('h2', '', 'Ton parcours');
+  titre.id = 'titre-parcours';
+  const liste = creer('ol', 'parcours-liste');
   etat.parcours.forEach((id, index) => {
     const page = etat.pages.get(id);
     const element = creer('li');
     if (page) {
       element.dataset.salle = String(page.salle);
-      element.append(creer('span', 'date', String(page.annee)), separateur(), salleNumero(page.salle)?.nom ?? '');
-    } else {
-      element.textContent = id;
-    }
+      element.append(creer('span', 'date', String(page.annee)), separateur(), nomDeSalle(page.salle));
+    } else element.textContent = id;
     if (index === etat.parcours.length - 1) element.setAttribute('aria-current', 'step');
     liste.append(element);
   });
+  aside.append(titre, liste);
+  return aside;
 }
 
 
 /* -----------------------------------------------------------------------------
-   9. Navigation et historique
+   8. Vue fin : dépend du niveau de la jauge
+   Les fins sont des pages de data/pages.json avec un champ "fin" (seuil
+   minimal de mémoire en %). On prend celle au seuil le plus haut atteint.
+   ----------------------------------------------------------------------------- */
+function vueFin(pageForcee) {
+  const niveau = pourcentage();
+  const fins = etat.fins.length > 0 ? etat.fins : FINS_PROVISOIRES;
+  const fin = pageForcee ?? fins.filter((f) => f.fin <= niveau).pop() ?? fins[0];
+  const vues = etat.listePages.filter((page) => etat.visitees.has(page.id)).length;
 
-   - Chaque choix est un vrai lien (#page=<id>) : clavier, clic molette,
-     partage d'adresse… tout marche nativement.
-   - À chaque changement d'adresse, on lit history.state :
-       · s'il contient un parcours → retour/avance du navigateur, on le reprend ;
-       · sinon → nouvelle navigation, on ajoute la page au parcours et on
-         l'enregistre dans l'entrée d'historique (replaceState).
-   - Le bouton « Retour » revient à la page précédente du parcours
-     (history.back), ou au hall s'il n'y en a pas.
+  const vue = nouvelleVue('vue-fin');
+  const panneau = creer('article', 'fin panneau biseau');
+  panneau.append(creerTitre(fin.titre || 'Fin de la visite', `Fin de la visite · mémoire ${niveau} %`));
+  panneau.append(creer('p', 'fin-bilan', `Tu as restauré ${pluriel(vues, 'souvenir')} sur ${etat.listePages.length}.`));
+  if (fin.image?.src) {
+    const image = creer('img', 'fin-image');
+    image.src = fin.image.src;
+    image.alt = fin.image.alt ?? '';
+    panneau.append(image);
+  }
+  for (const paragraphe of String(fin.texte ?? '').split(/\n\s*\n/)) {
+    if (paragraphe.trim()) panneau.append(creer('p', '', paragraphe.trim()));
+  }
+  vue.append(panneau);
+
+  const menu = creerMenu({
+    titre: 'Et après ?',
+    elements: [
+      { label: 'Continuer la visite', href: '#plan', detail: 'Restaurer d\'autres souvenirs' },
+      { label: 'Revenir au hall', href: '#accueil', detail: '↩ Hall' },
+    ],
+  });
+  const recommencer = creer('button', 'bouton bouton-secondaire biseau', 'Recommencer à zéro (efface ta progression)');
+  recommencer.type = 'button';
+  recommencer.addEventListener('click', () => {
+    effacerProgression();
+    etat.visitees = new Set();
+    pourcentage();
+    window.location.hash = 'accueil';
+  });
+  vue.append(menu, recommencer);
+
+  dire(niveau >= 80
+    ? 'Tu as tenu bon. Grâce à toi, le futur reste lisible.'
+    : niveau >= 40
+      ? 'Une partie du futur est sauvée. Le reste t\'attend encore dans les salles.'
+      : 'Ta mémoire vacille… Mais rien n\'est perdu : les salles t\'attendent.');
+  return fin.titre || 'Fin de la visite';
+}
+
+/** Vue d'erreur (adresse inconnue). */
+function vueIntrouvable(message) {
+  const vue = nouvelleVue('vue-introuvable');
+  const lien = creer('a', 'bouton biseau', 'Retourner au hall');
+  lien.href = '#accueil';
+  vue.append(creerTitre('Souvenir introuvable'), creer('p', '', message), lien);
+  dire('Ce souvenir n\'existe pas, ou plus. Retournons au hall.');
+  return 'Souvenir introuvable';
+}
+
+
+/* -----------------------------------------------------------------------------
+   9. Routeur et historique
+   - Chaque lien change l'adresse (#plan, #salle=6, #page=…) : Précédent et
+     Suivant du navigateur marchent, chaque vue a son lien.
+   - Le parcours des pages est rangé dans history.state (rien sur le disque).
    ----------------------------------------------------------------------------- */
 
-/** Adresse d'une page (ou du hall). */
-function adressePour(id) {
-  return id === ID_ACCUEIL ? `#${ID_ACCUEIL}` : `#${PREFIXE_PAGE}${encodeURIComponent(id)}`;
-}
-
-/** Lit l'id de la page dans l'adresse courante. */
-function idDepuisAdresse() {
+/** Lit la vue demandée dans l'adresse. */
+function lireAdresse() {
   const brut = window.location.hash.slice(1);
-  if (!brut.startsWith(PREFIXE_PAGE)) return ID_ACCUEIL;
+  if (brut === '' || brut === 'accueil' || brut === 'contenu') return { vue: 'accueil' };
+  if (brut === 'plan' || brut === 'fin') return { vue: brut };
   try {
-    return decodeURIComponent(brut.slice(PREFIXE_PAGE.length));
+    if (brut.startsWith('salle=')) return { vue: 'salle', numero: Number(brut.slice(6)) };
+    if (brut.startsWith('page=')) return { vue: 'page', id: decodeURIComponent(brut.slice(5)) };
   } catch {
-    return ''; // adresse mal formée → « page introuvable »
+    // adresse mal formée
   }
+  return { vue: 'introuvable' };
 }
 
-/**
- * Réagit à un changement d'adresse.
- * @param {{ initiale?: boolean }} [options]  initiale = premier affichage
- */
 function surNavigation({ initiale = false } = {}) {
-  const id = idDepuisAdresse();
+  // Le lien d'évitement (#contenu) ne change pas de vue
+  if (window.location.hash === '#contenu' && !initiale) return;
+  const cible = lireAdresse();
   const memoire = window.history.state;
 
   if (memoire && Array.isArray(memoire.parcours)) {
-    etat.parcours = memoire.parcours;
+    etat.parcours = memoire.parcours; // Précédent / Suivant du navigateur
   } else {
-    if (id === ID_ACCUEIL) etat.parcours = [];
-    else if (initiale) etat.parcours = [id];
-    else etat.parcours = [...etat.parcours, id];
-    window.history.replaceState({ parcours: etat.parcours }, '');
+    if (cible.vue === 'accueil') etat.parcours = [];
+    else if (cible.vue === 'page') etat.parcours = initiale ? [cible.id] : [...etat.parcours, cible.id];
+    window.history.replaceState({ parcours: etat.parcours, interne: !initiale }, '');
   }
 
-  afficher(id, { deplacerFocus: !initiale });
-}
-
-/**
- * Bascule entre le hall et le lecteur, puis place le focus sur le titre
- * (le lecteur d'écran annonce ainsi la nouvelle page).
- */
-function afficher(id, { deplacerFocus }) {
-  const estAccueil = id === ID_ACCUEIL;
-  $('#vue-accueil').hidden = !estAccueil;
-  $('#vue-page').hidden = estAccueil;
-
-  let titrePage;
-  if (estAccueil) {
-    delete document.body.dataset.salle;
-    afficherSalles();
-    titrePage = 'Le retour';
-  } else {
-    titrePage = afficherPage(id);
-    afficherParcours();
+  let titre;
+  switch (cible.vue) {
+    case 'accueil': titre = vueAccueil(); break;
+    case 'plan': titre = vuePlan(); break;
+    case 'fin': titre = vueFin(); break;
+    case 'salle': titre = vueSalle(cible.numero); break;
+    case 'page': titre = vuePage(cible.id); break;
+    default: titre = vueIntrouvable('Cette adresse ne mène nulle part dans le musée.');
   }
-  document.title = `${titrePage} · ${NOM_SITE}`;
+  document.title = `${titre} · ${NOM_SITE}`;
 
   window.scrollTo(0, 0);
-  if (deplacerFocus) {
-    const titre = estAccueil ? $('#titre-accueil') : $('#page-titre');
-    titre?.focus({ preventScroll: true });
-  }
+  // Le focus va sur le titre : le lecteur d'écran annonce la nouvelle vue
+  if (!initiale) $('#page-titre')?.focus({ preventScroll: true });
 }
 
-/** Bouton « Retour » du lecteur. */
+/** Bouton « Retour » : page précédente du parcours, sinon la salle. */
 function retour() {
-  if (etat.parcours.length > 1) window.history.back();
-  else window.location.hash = ID_ACCUEIL;
+  if (window.history.state?.interne) window.history.back();
+  else {
+    const page = etat.pages.get(lireAdresse().id);
+    window.location.hash = page ? adresseSalle(page.salle) : 'accueil';
+  }
 }
 
 
@@ -635,25 +619,26 @@ function retour() {
    10. Démarrage
    ----------------------------------------------------------------------------- */
 async function demarrer() {
-  const message = $('#message-etat');
+  initialiserTheme();
+  initialiserGuide();
 
   try {
-    await chargerPages();
+    await chargerDonnees();
   } catch (erreur) {
     console.error('[musée] Chargement impossible :', erreur);
+    const message = $('#message-etat');
     message.classList.add('est-erreur');
     message.setAttribute('role', 'alert');
-    message.textContent =
-      'Impossible de charger les archives du musée. En local, lance le site avec un serveur (voir le README).';
-    afficherSalles();
+    message.textContent = 'Impossible de charger les archives du musée. En local, lance le site avec un serveur (voir le README).';
     return;
   }
 
-  message.textContent = '';
-  majJauge();
-  $('#bouton-retour').addEventListener('click', retour);
+  pourcentage();
   window.addEventListener('hashchange', () => surNavigation());
   surNavigation({ initiale: true });
+
+  // Mémoire collective : en tâche de fond, sans bloquer l'affichage
+  chargerCollective();
 }
 
 demarrer();
