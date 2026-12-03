@@ -57,9 +57,16 @@ Pages CNIL de référence (non consultables depuis l'environnement où ce docume
 
 **Preuves.** `js/composants/progression.js` (une seule clé, `{ visitees: [...] }`) et `js/composants/theme.js` ; test `tests/pages.test.js` (aucun `document.cookie`, `localStorage` ni `indexedDB` dans le code du site). **Capture à faire** : Application > Session Storage après quelques pages.
 
-## 4. Info ou intox → **consentement** (**À CONFIRMER**, étape 9)
+## 4. Info ou intox → **consentement, au moment de l'action**
 
-Le texte collé part vers une API d'IA extérieure : ce n'est pas un traceur, mais un envoi de données à un tiers. Le site doit demander l'accord juste avant chaque envoi (case ou bouton explicite, refus aussi simple que l'accord), et ne rien envoyer sans lui. Ce n'est pas un bandeau cookies : la question est posée au moment de l'action.
+Le texte collé peut partir vers une API d'IA extérieure (Anthropic) : ce n'est pas un traceur, mais un envoi de données à un sous-traitant. Choix faits (`info-intox/`, `api/analyse.js`) :
+
+- par défaut, **aucun envoi** : la grille `lib/fiabilite.js` tourne dans le navigateur ;
+- une case « Utiliser l'IA », **décochée par défaut**, juste au-dessus du bouton « Analyser », avec une phrase qui dit où part le texte (notre serveur à Paris, puis l'API Claude d'Anthropic, États-Unis) et qu'il n'est stocké nulle part ; refuser est aussi simple qu'accepter (ne pas cocher) ;
+- le serveur ne garde ni le texte ni le résultat et n'écrit rien dans les journaux ; clé d'API côté serveur seulement ;
+- la page conseille de ne pas coller de données personnelles.
+
+Ce n'est pas un bandeau cookies : la question est posée au moment de l'action.
 
 ## Conclusion : pas de bandeau cookies
 

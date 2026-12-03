@@ -1,7 +1,7 @@
 # Rendu du défi 2 · le musée en terminal
 
-- **Équipe :** <NOM-EQUIPE>
-- **Contact :** <PRÉNOM NOM · ADRESSE E-MAIL>
+- **Équipe :** RonflexCorp
+- **Contact :** maelhp17@gmail.com
 - **URL de la racine :** https://ronflexcorp.vercel.app/
 
 Le même site sert deux versions : un navigateur reçoit le musée en HTML, un terminal (`curl`, `wget`, HTTPie) reçoit le musée en texte, avec des couleurs ANSI, en 80 colonnes et en UTF-8. Aucune authentification. Chaque commande répond en moins de 10 secondes.

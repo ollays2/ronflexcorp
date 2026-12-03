@@ -1,47 +1,57 @@
 # Musée du progrès 2006–2046
 
-Projet de l'équipe pour la **Nuit de l'Info 2026** (sujet 1 « Musée 2026 »).
+**Équipe RonflexCorp · Nuit de l'Info 2026 · sujet « Musée 2026 »**
 
-Un musée virtuel des réussites de l'Humanité de 2006 à 2046, visitable comme un livre-jeu, avec une DA futuriste « Archives de 2046 ».
-Il intègre 4 défis : conformité CNIL/RGPD, version terminal (curl), Cyber Escape Challenge et Info ou intox ?
+**Site : https://ronflexcorp.vercel.app/** (en ligne au moins jusqu'au 11 décembre 2026)
 
-- URL publique : https://ronflexcorp.vercel.app/
-- Démonstration du défi 4 : à venir
+Une IA nous a projetés en 2046, puis ramenés en 2026 : nos souvenirs du futur s'effacent. Le musée raconte les réussites de l'Humanité de 2006 à 2046, en 7 salles (physique et maths, biologie, politique, culture, IT, espace, énergie), comme un livre dont tu es le héros. Le Voyageur, guide revenu de 2046, accompagne la visite ; chaque souvenir consulté fait monter la jauge de mémoire, et la mémoire collective grandit avec les visiteurs. Interface « Archives de 2046 » en HTML, CSS et JavaScript vanilla, sans ressource externe ni cookie ; fonctions Node.js sur Vercel (Paris).
+
+## Les 4 défis
+
+| Défi | Où le voir | Documentation |
+| --- | --- | --- |
+| **1 · Conformité CNIL/RGPD** | [Mentions légales](https://ronflexcorp.vercel.app/mentions-legales.html), [confidentialité](https://ronflexcorp.vercel.app/confidentialite.html), [statistiques publiques](https://ronflexcorp.vercel.app/stats.html) ; pied de page commun avec partage en simples liens | `docs/registre-traitements.md`, `docs/choix-conformite.md`, `docs/audience.md`, `docs/conformite.md` (source du PDF) |
+| **2 · Le musée en terminal** | `curl -sL --max-time 10 https://ronflexcorp.vercel.app/` | `docs/rendu-defi2.md`, section « Version terminal » ci-dessous |
+| **3 · Cyber Escape Challenge** | https://ronflexcorp.vercel.app/escape/ (porte de la salle IT) | `docs/cyber-escape.md` (solutions rendues à part) |
+| **4 · Info ou intox** | https://ronflexcorp.vercel.app/info-intox/ (« Vrai souvenir ou faux souvenir ? ») | section « Défi 4 » ci-dessous |
+
+Ce qu'il faut déposer pour chaque défi : `docs/rendus.md`. Contrôle du site déployé : `bash scripts/verifier.sh`.
 
 > L'ancien site RonflexCorp est conservé dans la branche `archive-ronflexcorp`.
 
+## L'équipe
+
+**RonflexCorp** · contact : maelhp17@gmail.com
+
+| Rôle | Travail |
+| --- | --- |
+| Membre 1 · serveur | Version terminal, mémoire collective (Redis), mesure d'audience |
+| Membre 2 · interface | Composants, jauge, guide, accessibilité, thèmes |
+| Membre 3 · contenu | Contenu des 7 salles, Cyber Escape, Info ou intox, conformité |
+
 ## Lancer le site en local
 
-Le site est 100 % statique (HTML, CSS, JavaScript vanilla, aucun outil à installer).
-Il faut quand même passer par un petit serveur web : ouvert directement en `file://`, le navigateur refuse de charger `data/pages.json`.
-
-Depuis la racine du dépôt :
+Node.js 20 ou plus :
 
 ```bash
-python3 -m http.server 8000
+npm install
 ```
-
-Puis ouvrir http://localhost:8000/ dans le navigateur.
-
-Pour tester aussi la version terminal en local (Node.js 20 ou plus, aucune dépendance) :
 
 ```bash
 npm run dev
 ```
 
-```bash
-curl -sL http://localhost:3000/
-```
+Le site s'ouvre sur http://localhost:3000/ dans un navigateur, et la version terminal répond à `curl -sL http://localhost:3000/`. Le serveur de développement applique les mêmes règles que `vercel.json` (`vercel dev` n'applique pas les conditions `has` et `missing` en local).
 
-Le même serveur sert le site à un navigateur sur http://localhost:3000/. Il applique les mêmes règles que `vercel.json`. `vercel dev` ne convient pas ici : il n'applique pas encore les conditions `has` et `missing` en local.
+Variables d'environnement facultatives (même noms que sur Vercel) : `KV_REST_API_URL` et `KV_REST_API_TOKEN` (Redis : mémoire collective et audience, sinon « hors ligne »), `ESCAPE_SECRET` (Cyber Escape), `ANTHROPIC_API_KEY` (IA d'Info ou intox, sinon grille seule). Pour les récupérer : `npx vercel env pull .env.local`, puis `node --env-file=.env.local scripts/serveur-dev.js`.
 
-Tests de la version terminal :
+| Commande | Rôle |
+| --- | --- |
+| `npm test` | Tests (terminal, pages, audience, Cyber Escape, grille de fiabilité) |
+| `npm run valider` | Contrôle de `data/pages.json` |
+| `bash scripts/verifier.sh [URL]` | Contrôle du site déployé (terminal, navigateur, mémoire collective, ressources externes) |
 
-```bash
-npm test
-```
-
-Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le moteur y signale les erreurs de contenu (champ manquant, choix qui mène vers une page inexistante…).
+Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le moteur y signale les erreurs de contenu.
 
 ## Organisation des fichiers
 
@@ -67,7 +77,9 @@ Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le mot
 | `docs/rendu-defi2.md` | Rendu du défi 2 : URL et commandes pour le jury |
 | `lib/terminal/` | Mise en forme terminal : couleurs ANSI, largeur visible, cadres, titre, écrans |
 | `scripts/` | Serveur de développement et reproduction locale des routes de `vercel.json` |
-| `tests/` | Tests `npm test` (aucune balise, 80 colonnes, Content-Type, routage) |
+| `tests/` | Tests `npm test` (aucune balise, 80 colonnes, Content-Type, routage, audience, Cyber Escape, fiabilité) |
+| `js/audience.js`, `api/hit.js`, `api/stats.js`, `lib/audience.js`, `stats.html` | Mesure d'audience sans cookie et statistiques publiques (voir `docs/audience.md`) |
+| `scripts/verifier.sh` | Contrôle du site déployé |
 | `vercel.json` | Configuration Vercel : routage terminal/navigateur, en-têtes de sécurité |
 
 ## Version terminal (défi 2)
@@ -118,7 +130,11 @@ Trois boutons chargent des textes **écrits par l'équipe pour la démonstration
 | 2 · Une rumeur alarmiste (« vaccin anticancer ») | **douteux**, 9 / 100 | « URGENT !!! », MAJUSCULES, « PROUVÉ à 100 % », source vague (« d'autres témoins »), 3 000 puis 12 000 patients |
 | 3 · Une annonce non vérifiée (preuve de l'hypothèse de Riemann) | **à vérifier**, 59 / 100 | ton mesuré et date précise, mais annonce « sur un forum », pas encore relue, pas d'auteur ni de source indépendante |
 
-Captures à ajouter : `docs/captures/intox-fiable.png`, `docs/captures/intox-trompeuse.png`, `docs/captures/intox-incertaine.png`.
+Captures (site déployé, mode grille seule) :
+
+| Exemple 1 · plutôt fiable | Exemple 2 · douteux | Exemple 3 · à vérifier |
+| --- | --- | --- |
+| ![Résultat de l'exemple 1](docs/captures/intox-fiable.png) | ![Résultat de l'exemple 2](docs/captures/intox-trompeuse.png) | ![Résultat de l'exemple 3](docs/captures/intox-incertaine.png) |
 
 ### La méthode : une grille déterministe et explicable
 
