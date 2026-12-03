@@ -52,6 +52,8 @@ Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le mot
 | `css/composants.css` | Guide, menu à sélecteur, fiche d'archive, plan, porte, fin |
 | `js/app.js` | Le moteur et le routeur : `#accueil`, `#plan`, `#salle=N`, `#page=id`, `#fin` |
 | `js/composants/` | Composants : guide, menu, fiche, jauge, plan, corruption, thème, progression |
+| `mentions-legales.html`, `confidentialite.html` | Informations légales et politique de confidentialité (défi 1) |
+| `docs/registre-traitements.md`, `docs/choix-conformite.md` | Registre des traitements et justification des choix (partage, audience, stockage) |
 | `escape/`, `info-intox/` | Emplacements des défis Cyber Escape et « Vrai ou faux souvenir ? » |
 | `data/pages.json` | Le contenu du livre-jeu (3 pages d'exemple dans la salle Espace) |
 | `images/` | Illustrations des pages (SVG locaux) |
