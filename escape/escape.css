@@ -1,0 +1,219 @@
+/* =============================================================================
+   Cyber Escape Challenge : styles propres au jeu.
+   Tout le reste (bandeau, jauge, guide, boutons, corruption, thèmes) vient de
+   css/style.css et css/composants.css. Couleurs : variables de la DA
+   (contrastes ≥ 4,5:1 dans les deux thèmes).
+   ============================================================================= */
+
+.escape {
+  display: grid;
+  gap: var(--e3);
+}
+
+.escape h1 {
+  margin: 0 0 var(--e2);
+}
+
+.escape-mission p {
+  max-width: 70ch;
+}
+
+.escape-terminal code,
+.enigme code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+
+.escape-intertitre {
+  margin: 0 0 var(--e2);
+}
+
+/* --- Souvenirs à restaurer ---------------------------------------------------- */
+.souvenirs-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--e2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.souvenir {
+  min-width: 0;
+  padding: var(--e2);
+  background: var(--panneau);
+  border: 1px solid var(--accent);
+}
+
+.souvenir[data-etat="restaure"] {
+  border-color: var(--succes);
+}
+
+.souvenir-entete {
+  margin: 0 0 var(--e1);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  color: var(--texte-doux);
+}
+
+.souvenir[data-etat="restaure"] .souvenir-statut {
+  color: var(--succes);
+}
+
+.souvenir-titre {
+  margin: 0 0 var(--e1);
+  font-size: 1.125rem;
+}
+
+.souvenir-texte p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* --- Énigmes -------------------------------------------------------------------- */
+.enigme h2 {
+  margin: 0 0 var(--e2);
+}
+
+.enigme h2:focus,
+.escape-victoire h2:focus {
+  outline: none; /* le titre reçoit le focus par script ; le focus visible reste sur les champs */
+}
+
+.enigme[data-etat="scellee"] {
+  opacity: 0.85;
+}
+
+.enigme[data-etat="resolue"] {
+  border-color: var(--succes);
+}
+
+.enigme-scellee {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--texte-doux);
+}
+
+.enigme-contenu > * {
+  max-width: 72ch;
+}
+
+.chiffre {
+  margin: var(--e2) 0;
+  padding: var(--e2);
+  max-width: none;
+  background: var(--panneau-clair);
+}
+
+.chiffre figcaption {
+  margin-bottom: var(--e1);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  color: var(--texte-doux);
+}
+
+.chiffre pre {
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.enigme-image {
+  margin: var(--e2) 0;
+}
+
+.enigme-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.enigme-indice {
+  margin: var(--e2) 0;
+}
+
+.enigme-indice summary {
+  cursor: pointer;
+  width: fit-content;
+  font-weight: 700;
+}
+
+kbd {
+  padding: 0 0.3em;
+  border: 1px solid var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875em;
+}
+
+/* --- Formulaire de réponse ------------------------------------------------------ */
+.enigme-formulaire {
+  margin-top: var(--e3);
+}
+
+.enigme-formulaire label {
+  display: block;
+  margin-bottom: var(--e1);
+  font-weight: 700;
+}
+
+.enigme-saisie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+  align-items: stretch;
+}
+
+.enigme-saisie input {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--e2);
+  font: 1rem 'JetBrains Mono', monospace;
+  color: var(--texte);
+  background: var(--panneau-clair);
+  border: 2px solid var(--accent);
+  border-radius: 0;
+}
+
+.enigme-saisie input:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.enigme-saisie input:disabled {
+  opacity: 0.7;
+}
+
+.enigme-retour {
+  min-height: 1.5em;
+  margin: var(--e1) 0 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.enigme-retour[data-ton="juste"] {
+  color: var(--succes);
+}
+
+.enigme-retour[data-ton="faux"] {
+  color: var(--annonce);
+}
+
+/* --- Victoire --------------------------------------------------------------------- */
+.escape-victoire {
+  border-color: var(--succes);
+}
+
+.escape-victoire h2 {
+  margin: 0 0 var(--e2);
+  color: var(--succes);
+}
+
+.escape-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}

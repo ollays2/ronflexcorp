@@ -3,24 +3,160 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Porte verrouillée · Musée du progrès 2006–2046</title>
+  <title>Cyber Escape Challenge · Musée du progrès 2006–2046</title>
+  <meta name="description" content="La salle IT du musée est verrouillée et 3 souvenirs sont corrompus. Trois énigmes pour les restaurer : cryptographie, forensique, web.">
+  <link rel="canonical" href="https://ronflexcorp.vercel.app/escape/">
+  <meta name="theme-color" content="#0b0f1a">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <!-- Tout est servi par le site lui-même : aucun CDN, aucune police externe, aucun traceur. -->
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/composants.css">
+  <link rel="stylesheet" href="escape.css">
+  <script type="module" src="escape.js"></script>
 </head>
 <body>
-  <!-- Emplacement réservé : étape 8, Cyber Escape. Ce fichier sera remplacé par le défi. -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
   <div class="fond-grille" aria-hidden="true"></div>
-  <main id="contenu">
-    <div class="vue">
-      <div class="panneau biseau accueil-intro" data-salle="5">
-        <p class="surtitre">Salle 5 · IT · Cyber Escape</p>
-        <h1>Porte verrouillée</h1>
-        <p class="accueil-texte">Derrière cette porte blindée dort la salle des serveurs. Son code s'est effacé avec tes souvenirs.</p>
-        <p class="accueil-texte">Cette partie du musée est encore en construction.</p>
+
+  <!-- Bandeau : le même que le musée (jauge de mémoire, thème) -->
+  <header class="bandeau">
+    <div class="bandeau-interieur">
+      <a class="marque" href="../#accueil">
+        <span class="marque-titre">Musée du progrès</span>
+        <span class="marque-dates date">2006–2046</span>
+      </a>
+      <div class="jauge">
+        <span class="jauge-libelle" id="jauge-libelle">Ta mémoire</span>
+        <div class="jauge-segments" id="jauge" role="meter"
+             aria-labelledby="jauge-libelle"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+             aria-valuetext="Aucun souvenir restauré pour l'instant">
+          <span class="segment"></span><span class="segment"></span>
+          <span class="segment"></span><span class="segment"></span>
+          <span class="segment"></span><span class="segment"></span>
+          <span class="segment"></span><span class="segment"></span>
+          <span class="segment"></span><span class="segment"></span>
+        </div>
+        <span class="jauge-valeur date" id="jauge-valeur" aria-hidden="true">0 %</span>
+        <span class="jauge-collective" id="jauge-collective">Mémoire collective…</span>
       </div>
-      <p><a class="bouton biseau" href="../#salle=5">Revenir au musée</a></p>
+      <button type="button" class="bouton-theme" id="bouton-theme" aria-pressed="false">
+        <span class="bouton-theme-icone" aria-hidden="true"></span>
+        <span class="bouton-theme-texte">Thème clair</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <div class="vue escape" data-salle="5">
+
+      <!-- ===================== MISSION ===================== -->
+      <section class="panneau biseau escape-mission" aria-labelledby="page-titre">
+        <p class="surtitre">Salle 5 · IT · porte blindée</p>
+        <h1 id="page-titre" tabindex="-1">Cyber Escape Challenge</h1>
+        <p>La salle IT est verrouillée. Derrière la porte, <strong>3 souvenirs sont corrompus</strong>. Chaque énigme résolue en restaure un et fait monter ta jauge de mémoire. Résous les trois pour ouvrir la salle.</p>
+        <p class="escape-terminal">Depuis un terminal aussi : <code>curl -d "enigme=1&amp;reponse=…" https://ronflexcorp.vercel.app/api/escape/verifier</code></p>
+      </section>
+
+      <!-- ===================== SOUVENIRS (remplis par escape.js) ===================== -->
+      <section class="escape-souvenirs" aria-labelledby="titre-souvenirs">
+        <h2 id="titre-souvenirs" class="escape-intertitre">Souvenirs à restaurer</h2>
+        <ol class="souvenirs-liste" id="souvenirs-liste">
+          <li class="message">Chargement des archives…</li>
+        </ol>
+      </section>
+
+      <!-- ===================== ÉNIGME 1 : CRYPTOGRAPHIE ===================== -->
+      <section class="enigme panneau biseau" id="enigme-1" data-enigme="1" aria-labelledby="titre-enigme-1">
+        <p class="surtitre">Énigme 1 · Cryptographie · <span class="enigme-etat" data-role="etat">ouverte</span></p>
+        <h2 id="titre-enigme-1" tabindex="-1">La fiche chiffrée de 2013</h2>
+        <div class="enigme-contenu">
+          <p>Cette fiche d'archive de la salle IT parle des révélations d'Edward Snowden. Le conservateur l'a chiffrée avec le <strong>chiffre de Vigenère</strong>.</p>
+          <figure class="chiffre biseau">
+            <figcaption>Fiche d'archive · Salle 5 · 2013 · chiffrée</figcaption>
+            <pre lang="zxx">HVXL EMCOS LVVLNW. IUZOJH JQCOHVQ FWZVOS DE JXFNIZOZSRTH RW QRVGW. GFGS VI CD DJIDLSJI GRFLI : MLUAPRQQW.</pre>
+          </figure>
+          <p>La clé ? Je l'avais notée… dans une autre salle. <a href="../#salle=1">Salle 1, Physique et maths</a> : c'est le nom du mathématicien dont des IA ont résolu des problèmes en 2026. En majuscules, sans accent.</p>
+          <details class="enigme-indice">
+            <summary>Un indice ?</summary>
+            <p>Vigenère : chaque lettre de la clé décale une lettre du message (A = 0, B = 1, C = 2…). La clé se répète. Les espaces et la ponctuation ne comptent pas. Pour déchiffrer, on recule au lieu d'avancer.</p>
+          </details>
+        </div>
+        <form class="enigme-formulaire" data-enigme="1" novalidate>
+          <label for="reponse-1">Mot de passe de la première porte</label>
+          <div class="enigme-saisie">
+            <input id="reponse-1" name="reponse" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" required aria-describedby="retour-1">
+            <button class="bouton biseau" type="submit">Proposer</button>
+          </div>
+          <p class="enigme-retour" id="retour-1" role="status"></p>
+        </form>
+      </section>
+
+      <!-- ===================== ÉNIGME 2 : FORENSIQUE ===================== -->
+      <section class="enigme panneau biseau" id="enigme-2" data-enigme="2" aria-labelledby="titre-enigme-2">
+        <p class="surtitre">Énigme 2 · Forensique · <span class="enigme-etat" data-role="etat">scellée</span></p>
+        <h2 id="titre-enigme-2" tabindex="-1">Le cliché d'exposition</h2>
+        <p class="enigme-scellee" data-role="scellee">Scellée : résous d'abord l'énigme 1.</p>
+        <div class="enigme-contenu" hidden>
+          <p>Ce cliché d'exposition a perdu sa légende. Mais une photo numérique bavarde : elle garde des informations sur elle-même, invisibles à l'écran.</p>
+          <figure class="page-image enigme-image">
+            <img src="../images/escape-cliche.jpg" width="960" height="600" alt="Cliché d'exposition 5-02 : trois armoires de calcul, des rangées de lampes et un lecteur de bande perforée, dans une salle sombre.">
+          </figure>
+          <p><a class="bouton bouton-secondaire biseau" href="../images/escape-cliche.jpg" download>Télécharger le cliché</a></p>
+          <details class="enigme-indice">
+            <summary>Un indice ?</summary>
+            <p>Cherche les <strong>métadonnées EXIF</strong> du fichier : <code>exiftool escape-cliche.jpg</code> ou <code>identify -verbose escape-cliche.jpg</code>. Des coordonnées GPS, ça se place sur une carte.</p>
+          </details>
+        </div>
+        <form class="enigme-formulaire" data-enigme="2" novalidate hidden>
+          <label for="reponse-2">Code de la deuxième porte</label>
+          <div class="enigme-saisie">
+            <input id="reponse-2" name="reponse" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" required aria-describedby="retour-2">
+            <button class="bouton biseau" type="submit">Proposer</button>
+          </div>
+          <p class="enigme-retour" id="retour-2" role="status"></p>
+        </form>
+      </section>
+
+      <!-- ===================== ÉNIGME 3 : WEB ===================== -->
+      <!-- Conservateur, 2046 : penser à fermer l'accès de maintenance de la réserve (/reserve) avant l'ouverture au public. -->
+      <section class="enigme panneau biseau" id="enigme-3" data-enigme="3" aria-labelledby="titre-enigme-3">
+        <p class="surtitre">Énigme 3 · Web · <span class="enigme-etat" data-role="etat">scellée</span></p>
+        <h2 id="titre-enigme-3" tabindex="-1">La réserve du musée</h2>
+        <p class="enigme-scellee" data-role="scellee">Scellée : résous d'abord l'énigme 2.</p>
+        <div class="enigme-contenu" hidden>
+          <p>La réserve du musée est fermée, et son mot de passe s'est effacé. Le conservateur de 2046 était distrait : il laissait des notes partout… même dans le code de cette page.</p>
+          <details class="enigme-indice">
+            <summary>Un indice ?</summary>
+            <p>Affiche le code source de la page (<kbd>Ctrl</kbd> + <kbd>U</kbd>). Ensuite, ce que dit un serveur ne se trouve pas toujours dans la page : regarde les <strong>en-têtes HTTP</strong> (<code>curl -I</code>, ou l'onglet Réseau des outils de développement).</p>
+          </details>
+        </div>
+        <form class="enigme-formulaire" data-enigme="3" novalidate hidden>
+          <label for="reponse-3">Mot de passe de la réserve</label>
+          <div class="enigme-saisie">
+            <input id="reponse-3" name="reponse" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" required aria-describedby="retour-3">
+            <button class="bouton biseau" type="submit">Proposer</button>
+          </div>
+          <p class="enigme-retour" id="retour-3" role="status"></p>
+        </form>
+      </section>
+
+      <!-- ===================== VICTOIRE ===================== -->
+      <section class="panneau biseau escape-victoire" id="victoire" aria-labelledby="titre-victoire" hidden>
+        <p class="surtitre">Cyber Escape · mission accomplie</p>
+        <h2 id="titre-victoire" tabindex="-1">Salle IT déverrouillée !</h2>
+        <p>Les 3 souvenirs sont restaurés. La porte blindée s'ouvre sur la salle des serveurs.</p>
+        <p class="escape-actions">
+          <a class="bouton biseau" href="../#salle=5">Entrer dans la salle IT</a>
+          <a class="bouton bouton-secondaire biseau" href="../#fin">Voir ma fin de visite</a>
+          <button type="button" class="bouton bouton-secondaire biseau" id="recommencer">Rejouer le Cyber Escape</button>
+        </p>
+      </section>
+
+      <p><a class="bouton bouton-secondaire biseau" href="../#salle=5">← Revenir dans la salle IT</a></p>
+      <noscript><p class="message">Le Cyber Escape a besoin de JavaScript dans le navigateur. Sans JavaScript, tu peux jouer avec curl (voir plus haut).</p></noscript>
     </div>
   </main>
 
@@ -44,6 +180,29 @@
       </ul>
     </div>
     <p>Nuit de l'Info 2026 · Sujet « Musée 2026 »</p>
+    <p>Aucun cookie, aucun traceur. Tes réponses sont vérifiées par le serveur puis oubliées ; ta progression reste dans cet onglet (sessionStorage).</p>
   </footer>
+
+  <!-- Canal du guide (js/composants/guide.js) -->
+  <aside class="guide-canal" id="guide" aria-labelledby="guide-nom">
+    <div class="guide-canal-interieur">
+      <svg class="guide-portrait" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 6"/>
+        <path d="M60 22c-15 0-26 11-26 26v8c0 15 11 28 26 28s26-13 26-28v-8c0-15-11-26-26-26z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M36 50h48v10H36z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M30 104c4-12 16-18 30-18s26 6 30 18" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M44 68c5 5 27 5 32 0" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      </svg>
+      <div class="guide-corps">
+        <p class="guide-nom" id="guide-nom">Le Voyageur <span class="date">· canal 2046</span></p>
+        <div class="guide-message" id="guide-message" aria-hidden="true"></div>
+        <p class="sr-only" id="guide-annonce" aria-live="polite"></p>
+      </div>
+      <div class="guide-actions">
+        <button type="button" class="bouton-mini" id="guide-passer">Passer <span class="touche" aria-hidden="true">Entrée</span></button>
+        <button type="button" class="bouton-mini" id="guide-replier" aria-expanded="true" aria-controls="guide-message">Réduire</button>
+      </div>
+    </div>
+  </aside>
 </body>
 </html>

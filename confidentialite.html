@@ -61,13 +61,13 @@
         <p>Pour que la jauge de mémoire et la fin du musée suivent ta visite, ton navigateur garde, dans son <code>sessionStorage</code> :</p>
         <ul>
           <li><code>musee-progression</code> : la liste des pages que tu as ouvertes ;</li>
-          <li><code>musee-theme</code> : le thème clair ou sombre, seulement si tu as utilisé le bouton.</li>
+          <li><code>musee-theme</code> : le thème clair ou sombre, seulement si tu as utilisé le bouton ;</li>
+          <li><code>musee-escape</code> : les numéros des énigmes du Cyber Escape que tu as résolues (par exemple 1 et 2), seulement si tu y joues.</li>
         </ul>
         <p>Ces informations ne contiennent aucun identifiant, ne sont jamais envoyées au serveur et s'effacent à la fermeture de l'onglet. Le bouton « Recommencer à zéro », sur l'écran de fin, efface ta progression tout de suite.</p>
 
-        <h3>5. Le Cyber Escape (porte verrouillée de la salle IT) <span class="a-confirmer">À CONFIRMER</span></h3>
-        <p>Pour ouvrir la porte, tes réponses aux énigmes sont envoyées au serveur, qui vérifie si elles sont justes. Elles servent seulement à cette vérification.</p>
-        <p><span class="a-confirmer">À CONFIRMER d'après le code de l'étape 8 : réponses conservées ou non, et combien de temps ; données envoyées en plus de la réponse</span></p>
+        <h3>5. Le Cyber Escape (porte verrouillée de la salle IT)</h3>
+        <p>Pour ouvrir la porte, chaque réponse que tu proposes est envoyée au serveur avec le numéro de l'énigme (rien d'autre). Le serveur la compare aux réponses attendues, te dit si elle est juste, puis l'oublie : elle n'est ni enregistrée, ni écrite dans les journaux. Pour limiter les essais en rafale, le serveur compte seulement le nombre d'essais de la dernière minute, tous visiteurs confondus, sans adresse IP ni identifiant. Les énigmes que tu as résolues sont gardées dans ton navigateur (<code>musee-escape</code>, voir le point 4).</p>
 
         <h3>6. Info ou intox (« Vrai souvenir ou faux souvenir ? ») <span class="a-confirmer">À CONFIRMER</span></h3>
         <p>Si tu colles un texte pour le faire analyser, il n'est envoyé à un service d'intelligence artificielle extérieur qu'après ton accord, donné juste avant l'envoi. Sans ton accord, rien ne part. Ne colle pas d'informations personnelles (nom, adresse, numéro…) dans ce texte.</p>
@@ -129,7 +129,7 @@
               <tr><td>Compteurs d'audience</td><td><span class="a-confirmer">À CONFIRMER</span> (25 mois au plus)</td></tr>
               <tr><td>Compteurs de la mémoire collective</td><td>Tant que le musée est en ligne (ils ne concernent personne)</td></tr>
               <tr><td>Progression et thème (sessionStorage)</td><td>Jusqu'à la fermeture de l'onglet</td></tr>
-              <tr><td>Réponses du Cyber Escape</td><td><span class="a-confirmer">À CONFIRMER</span></td></tr>
+              <tr><td>Réponses du Cyber Escape</td><td>Aucune conservation : vérifiées puis oubliées</td></tr>
               <tr><td>Textes envoyés à Info ou intox</td><td><span class="a-confirmer">À CONFIRMER</span></td></tr>
             </tbody>
           </table>

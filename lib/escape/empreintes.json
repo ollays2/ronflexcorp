@@ -1,0 +1,16 @@
+{
+  "algorithme": "HMAC-SHA256(ESCAPE_SECRET, \"<enigme>:<réponse normalisée>\")",
+  "normalisation": "minuscules, sans accents, sans espaces ni ponctuation",
+  "enigmes": {
+    "1": [
+      "842a642e4d29ae51503e6d3e90f4d74415f4f634485556f5ed25cb8e879e22df"
+    ],
+    "2": [
+      "4661c1877de47f53ea5e75e674610488e5c0e50a46011adf760766424461259b",
+      "3fb8b3870b1b792f466912cb83f06ce0e3cf10dee216e254e7f086c21821b596"
+    ],
+    "3": [
+      "b117ce9903c23d58384a9b3f573efa9550f819aedb87e623b1dab260d4690db1"
+    ]
+  }
+}

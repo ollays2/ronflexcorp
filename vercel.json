@@ -45,6 +45,10 @@
     {
       "src": "^/souvenir/?$",
       "dest": "/api/terminal?vue=souvenir"
+    },
+    {
+      "src": "^/reserve/?$",
+      "dest": "/api/escape/reserve"
     }
   ],
   "headers": [
@@ -69,6 +73,10 @@
   "functions": {
     "api/*.js": {
       "includeFiles": "data/**",
+      "maxDuration": 10
+    },
+    "api/escape/*.js": {
+      "includeFiles": "lib/escape/**",
       "maxDuration": 10
     }
   }
