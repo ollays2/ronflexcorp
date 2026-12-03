@@ -43,22 +43,330 @@
     ]
   },
   {
+    "id": "physique-2006",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2006,
+    "titre": "Perelman dit non",
+    "statut": "verifie",
+    "texte": "2006. Le mathématicien russe Grigori Perelman refuse la médaille Fields, la plus haute récompense des maths.\n\nIl venait pourtant de prouver la conjecture de Poincaré, l'un des sept « problèmes du millénaire ».\n\nRésoudre une énigme vieille d'un siècle… puis refuser la gloire. Ce souvenir-là, je ne l'ai jamais perdu.",
+    "image": null,
+    "source": {
+      "texte": "Nature",
+      "url": "https://www.nature.com/news/2006/060821/full/news060821-5.html"
+    },
+    "choix": [
+      {
+        "label": "Année suivante (2008)",
+        "vers": "physique-2008"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2008",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2008,
+    "titre": "Le LHC démarre",
+    "statut": "verifie",
+    "texte": "10 septembre 2008. Au CERN, près de Genève, un premier faisceau de protons fait le tour du LHC, le plus grand accélérateur de particules du monde : un anneau de 27 km.\n\nC'est avec cette machine qu'on trouvera le boson de Higgs, quatre ans plus tard.",
+    "image": null,
+    "source": {
+      "texte": "CERN",
+      "url": "https://home.cern/fr/premier-faisceau-dans-le-lhc-accelerateur-de-science/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2006)",
+        "vers": "physique-2006"
+      },
+      {
+        "label": "Année suivante (2010)",
+        "vers": "physique-2010"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2010",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2010,
+    "titre": "Le graphène",
+    "statut": "verifie",
+    "texte": "2010. Prix Nobel de physique pour le graphène : une feuille de carbone épaisse d'un seul atome.\n\nAndre Geim et Konstantin Novoselov l'avaient obtenue à partir d'un morceau de graphite… avec du simple ruban adhésif !\n\nTrès fin, très solide, et il conduit l'électricité. Les laboratoires du monde entier s'y mettent.",
+    "image": null,
+    "source": {
+      "texte": "Fondation Nobel",
+      "url": "https://www.nobelprize.org/prizes/physics/2010/press-release/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2008)",
+        "vers": "physique-2008"
+      },
+      {
+        "label": "Année suivante (2012)",
+        "vers": "physique-2012"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
     "id": "physique-2012",
     "type": "fiche",
     "salle": 1,
     "annee": 2012,
     "titre": "Le boson de Higgs",
     "statut": "verifie",
-    "texte": "2012. Au CERN, près de Genève, on découvre le boson de Higgs !\n\nC'est une pièce du modèle standard, la grande carte des particules. Pour le trouver, il a fallu le LHC, un accélérateur démarré en 2008.\n\nMais attention : on ne sait toujours pas tout expliquer. La matière noire, l'énergie noire, la masse des neutrinos… Mystère. J'adore les mystères. Enfin, quand je m'en souviens.",
+    "texte": "4 juillet 2012. Au CERN, les expériences ATLAS et CMS annoncent une nouvelle particule : le boson de Higgs !\n\nC'est une pièce du modèle standard, la grande carte des particules. Il a fallu le LHC, démarré en 2008, pour la trouver.\n\nMais attention : on ne sait toujours pas tout expliquer. Le modèle standard a encore des trous.",
     "image": null,
     "source": {
       "texte": "CERN",
-      "url": "https://home.cern/fr/science/physics/higgs-boson"
+      "url": "https://home.cern/news/press-release/cern/cern-experiments-observe-particle-consistent-long-sought-higgs-boson"
     },
     "choix": [
       {
-        "label": "Avancer jusqu'en 2026 : le LHC s'arrête",
-        "vers": "physique-2026-lhc"
+        "label": "Année précédente (2010)",
+        "vers": "physique-2010"
+      },
+      {
+        "label": "Année suivante (2014)",
+        "vers": "physique-2014"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2014",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2014,
+    "titre": "Mirzakhani, médaille Fields",
+    "statut": "verifie",
+    "texte": "2014. Maryam Mirzakhani, mathématicienne iranienne de l'université Stanford, reçoit la médaille Fields.\n\nC'est la première femme à l'obtenir depuis la création de la médaille, en 1936.\n\nSes travaux portent sur la géométrie des surfaces courbes. Des maths magnifiques, et une porte qui s'ouvre.",
+    "image": null,
+    "source": {
+      "texte": "Université Stanford",
+      "url": "https://news.stanford.edu/stories/2014/08/stanfords-maryam-mirzakhani-wins-fields-medal"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2012)",
+        "vers": "physique-2012"
+      },
+      {
+        "label": "Année suivante (2015)",
+        "vers": "physique-2015"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2015",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2015,
+    "titre": "On entend l'espace vibrer",
+    "statut": "verifie",
+    "texte": "14 septembre 2015. Les détecteurs LIGO, aux États-Unis, captent pour la première fois des ondes gravitationnelles : des vibrations de l'espace-temps, prédites par Einstein un siècle plus tôt.\n\nElles viennent de la fusion de deux trous noirs, à plus d'un milliard d'années-lumière.\n\nL'annonce est faite en février 2016, avec l'équipe européenne Virgo.",
+    "image": null,
+    "source": {
+      "texte": "LIGO-Virgo (communiqué en français)",
+      "url": "https://www.ligo.caltech.edu/system/media_files/binaries/288/original/Press_Release_French.pdf"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2014)",
+        "vers": "physique-2014"
+      },
+      {
+        "label": "Année suivante (2017)",
+        "vers": "physique-2017"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2017",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2017,
+    "titre": "Voir et entendre une collision d'étoiles",
+    "statut": "verifie",
+    "texte": "17 août 2017. Pour la première fois, on observe la fusion de deux étoiles à neutrons à la fois en ondes gravitationnelles, avec LIGO et Virgo, et en lumière, grâce à environ 70 observatoires.\n\nOn « entend » et on « voit » le même événement cosmique. Une nouvelle astronomie commence.",
+    "image": null,
+    "source": {
+      "texte": "CNRS / Observatoire de Paris",
+      "url": "https://observatoiredeparis.psl.eu/les-ondes-gravitationnelles-3702.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2015)",
+        "vers": "physique-2015"
+      },
+      {
+        "label": "Année suivante (2019)",
+        "vers": "physique-2019"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2019",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2019,
+    "titre": "La photo d'un trou noir",
+    "statut": "verifie",
+    "texte": "Avril 2019. La première image d'un trou noir ! Celui de la galaxie M87, photographié par l'Event Horizon Telescope, un réseau d'antennes réparties sur toute la Terre.\n\nLa même année, Google annonce la « suprématie quantique » : son processeur Sycamore aurait fait en 200 secondes un calcul qui prendrait environ 10 000 ans à un superordinateur. IBM conteste.",
+    "image": null,
+    "source": {
+      "texte": "CORDIS (Commission européenne)",
+      "url": "https://www.cordis.europa.eu/article/id/125035-eufunded-scientists-release-firstever-black-hole-image/fr"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2017)",
+        "vers": "physique-2017"
+      },
+      {
+        "label": "Année suivante (2020)",
+        "vers": "physique-2020"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2020",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2020,
+    "titre": "Nobel pour les trous noirs",
+    "statut": "verifie",
+    "texte": "2020. Prix Nobel de physique pour les trous noirs.\n\nRoger Penrose a montré qu'ils découlent de la relativité d'Einstein. Reinhard Genzel et Andrea Ghez ont découvert un trou noir géant au centre de notre galaxie, en suivant les étoiles qui tournent autour.",
+    "image": null,
+    "source": {
+      "texte": "Prix Nobel",
+      "url": "https://www.nobelprize.org/prizes/physics/2020/summary/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2019)",
+        "vers": "physique-2019"
+      },
+      {
+        "label": "Année suivante (2022)",
+        "vers": "physique-2022"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2022",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2022,
+    "titre": "La fusion passe un cap",
+    "statut": "verifie",
+    "texte": "5 décembre 2022. Au laboratoire NIF, aux États-Unis, une expérience de fusion nucléaire produit plus d'énergie que celle envoyée par les lasers sur la cible. Une première !\n\nLa même année, le Français Alain Aspect reçoit le prix Nobel de physique, avec John Clauser et Anton Zeilinger, pour leurs expériences sur l'intrication quantique.",
+    "image": null,
+    "source": {
+      "texte": "AIP (American Institute of Physics)",
+      "url": "https://www.aip.org/fyi/2022/national-ignition-facility-achieves-long-sought-fusion-goal"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2020)",
+        "vers": "physique-2020"
+      },
+      {
+        "label": "Année suivante (2024)",
+        "vers": "physique-2024"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2024",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2024,
+    "titre": "Un Nobel de physique pour l'IA",
+    "statut": "verifie",
+    "texte": "8 octobre 2024. Le prix Nobel de physique récompense John Hopfield et Geoffrey Hinton, pour les réseaux de neurones artificiels.\n\nIls ont utilisé des outils de la physique pour créer des méthodes à la base de l'apprentissage automatique d'aujourd'hui.\n\nUn Nobel de physique pour l'IA ! Certains physiciens ont été surpris.",
+    "image": null,
+    "source": {
+      "texte": "Fondation Nobel",
+      "url": "https://www.nobelprize.org/prizes/physics/2024/press-release/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2022)",
+        "vers": "physique-2022"
+      },
+      {
+        "label": "Année suivante (2025)",
+        "vers": "physique-2025"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2025",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2025,
+    "titre": "Le record de WEST",
+    "statut": "verifie",
+    "texte": "12 février 2025. À Cadarache, le tokamak français WEST maintient un plasma pendant 1 337 secondes, environ 22 minutes. Record du monde !\n\nEn juillet, des IA de Google DeepMind et d'OpenAI atteignent le niveau d'une médaille d'or aux Olympiades internationales de mathématiques : 35 points sur 42. Seul le résultat de Google est évalué par les organisateurs.",
+    "image": null,
+    "source": {
+      "texte": "CEA",
+      "url": "https://cea.fr/english/Pages/News/nuclear-fusion-west-beats-the-world-record-for-plasma-duration.aspx"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2024)",
+        "vers": "physique-2024"
+      },
+      {
+        "label": "Année suivante (2026)",
+        "vers": "physique-2026-ia"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -81,16 +389,16 @@
     },
     "choix": [
       {
-        "label": "Filer en salle IT, chez les IA",
-        "vers": "salle-it"
+        "label": "Année précédente (2025)",
+        "vers": "physique-2025"
       },
       {
-        "label": "Voir le LHC s'arrêter",
+        "label": "Année suivante (2026)",
         "vers": "physique-2026-lhc"
       },
       {
-        "label": "Portail vers 2030 : le redémarrage du LHC",
-        "vers": "physique-2030"
+        "label": "Filer en salle IT, chez les IA",
+        "vers": "salle-it"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -105,7 +413,7 @@
     "annee": 2026,
     "titre": "Le grand chantier du LHC",
     "statut": "verifie",
-    "texte": "27 juin 2026. Les derniers protons de la troisième période d'exploitation tournent dans le LHC. Puis… silence.\n\nCommence le grand chantier « Long Shutdown 3 ». Objectif : un LHC à haute luminosité, avec jusqu'à 10 fois plus de collisions.\n\nUne machine géante qu'on démonte pour la rendre plus forte. Comme ma mémoire, j'espère.",
+    "texte": "27 juin 2026. Les derniers protons de la troisième période d'exploitation tournent dans le LHC. Puis… silence.\n\nCommence le grand chantier « Long Shutdown 3 ». Objectif : un LHC à haute luminosité, avec jusqu'à 10 fois plus de collisions.\n\nUne machine géante qu'on démonte pour la rendre plus forte. Comme ma mémoire, j'espère.\n\nEt 2027 ? Ce souvenir-là s'est effacé.",
     "image": null,
     "source": {
       "texte": "CERN",
@@ -113,12 +421,42 @@
     },
     "choix": [
       {
-        "label": "Portail vers 2030 : le redémarrage",
-        "vers": "physique-2030"
+        "label": "Année précédente (2026)",
+        "vers": "physique-2026-ia"
       },
       {
-        "label": "Voir ce que font les IA en maths",
-        "vers": "physique-2026-ia"
+        "label": "Année suivante (2028)",
+        "vers": "physique-2028"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2028",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2028,
+    "titre": "Un collisionneur de 91 km ?",
+    "statut": "annonce",
+    "prevision": "incertain",
+    "base": "Calendrier du CERN : décision attendue vers 2027–2028.",
+    "texte": "Vers 2028… l'Europe doit décider si elle construit le Futur collisionneur circulaire, le FCC : un anneau d'environ 91 km, plus de trois fois le LHC.\n\nDécidé ou pas ? Dans ma mémoire, la réponse est floue. Le CERN prévoyait une décision vers 2027–2028. Ce n'est qu'un calendrier.\n\nEt 2029 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "CERN",
+      "url": "https://home.cern/science/cern/fcc-study-media-kit"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2026)",
+        "vers": "physique-2026-lhc"
+      },
+      {
+        "label": "Année suivante (2030)",
+        "vers": "physique-2030"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -133,7 +471,9 @@
     "annee": 2030,
     "titre": "Le LHC à haute luminosité",
     "statut": "annonce",
-    "texte": "Juin 2030… je crois. Le LHC à haute luminosité doit redémarrer. C'est le CERN qui l'a prévu.\n\nPrévu, hein. Pas fait. Dans mes souvenirs, ça grésille.\n\nVers 2028, l'Europe doit aussi décider si elle construit un collisionneur encore plus grand, le FCC : environ 91 km. Attendu, pas décidé.",
+    "prevision": "prevu",
+    "base": "Calendrier officiel du CERN.",
+    "texte": "Juin 2030… je crois. Le LHC à haute luminosité doit redémarrer après son grand chantier, avec jusqu'à 10 fois plus de collisions. C'est le CERN qui l'a prévu.\n\nPrévu, hein. Pas fait. Dans mes souvenirs, ça grésille.",
     "image": null,
     "source": {
       "texte": "CERN",
@@ -141,7 +481,41 @@
     },
     "choix": [
       {
-        "label": "Sauter jusqu'à ITER, en 2034",
+        "label": "Année précédente (2028)",
+        "vers": "physique-2028"
+      },
+      {
+        "label": "Année suivante (2031)",
+        "vers": "physique-2031"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2031",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2031,
+    "titre": "Les neutrinos de DUNE",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier de la collaboration : mesures sans faisceau dès 2029, faisceau vers 2031.",
+    "texte": "Vers 2031. L'expérience DUNE doit commencer ses mesures avec un faisceau de neutrinos : des particules envoyées à travers la Terre sur 1 300 km, de Chicago au Dakota du Sud.\n\nC'est le calendrier de la collaboration. Un calendrier, pas un souvenir net.\n\nEt de 2032 à 2033 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "IN2P3 (présentation DUNE)",
+      "url": "https://indico.in2p3.fr/event/35255/contributions/161424/contribution.pdf"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "physique-2030"
+      },
+      {
+        "label": "Année suivante (2034)",
         "vers": "physique-2034"
       },
       {
@@ -157,7 +531,9 @@
     "annee": 2034,
     "titre": "ITER, le Soleil en bouteille",
     "statut": "annonce",
-    "texte": "2034. ITER, à Cadarache, dans les Bouches-du-Rhône. Ses premières expériences scientifiques sont prévues cette année-là.\n\nLe but : fusionner des atomes légers, comme dans le Soleil, dans un plasma à plus de 100 millions de degrés. Puis, en 2039, passer au deutérium-tritium et produire 500 MW pendant au moins 400 secondes.\n\nC'est le calendrier de 2024. Il avait déjà repoussé les dates…",
+    "prevision": "prevu",
+    "base": "Calendrier d'ITER révisé en 2024, après un retard d'une dizaine d'années.",
+    "texte": "2034. ITER, à Cadarache, dans les Bouches-du-Rhône. Ses premières expériences scientifiques sont prévues cette année-là.\n\nLe but : fusionner des atomes légers, comme dans le Soleil, dans un plasma à plus de 100 millions de degrés.\n\nC'est le calendrier de 2024. Il avait déjà repoussé les dates… Alors je me méfie de ma mémoire.",
     "image": null,
     "source": {
       "texte": "Physics World",
@@ -165,8 +541,240 @@
     },
     "choix": [
       {
+        "label": "Année précédente (2031)",
+        "vers": "physique-2031"
+      },
+      {
+        "label": "Année suivante (2035)",
+        "vers": "physique-2035"
+      },
+      {
         "label": "Voir l'énergie de demain en salle 7",
         "vers": "energie-2038"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2035",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2035,
+    "titre": "LISA, l'oreille de l'espace",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier de l'ESA.",
+    "texte": "2035. L'ESA prévoit de lancer LISA : trois satellites, séparés de millions de kilomètres, pour capter les ondes gravitationnelles depuis l'espace.\n\nTu te souviens de 2015 ? LIGO les avait entendues depuis le sol.\n\nUn lancement prévu. Je ne l'ai pas vu partir.\n\nEt de 2036 à 2037 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2034)",
+        "vers": "physique-2034"
+      },
+      {
+        "label": "Année suivante (2038)",
+        "vers": "physique-2038"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2038",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2038,
+    "titre": "L'Einstein Telescope",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Objectif officiel : 2035. Site choisi en 2027 et projet pas encore entièrement financé : la fin des années 2030 est plus probable.",
+    "texte": "Vers 2038… peut-être. Les premières observations de l'Einstein Telescope, un détecteur européen d'ondes gravitationnelles 10 fois plus sensible que Virgo.\n\nLa date officielle est 2035, mais elle risque de glisser : le site n'est choisi qu'en 2027, et le projet n'est pas encore entièrement financé.",
+    "image": null,
+    "source": {
+      "texte": "Physics World",
+      "url": "https://physicsworld.com/?p=123364"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2035)",
+        "vers": "physique-2035"
+      },
+      {
+        "label": "Année suivante (2039)",
+        "vers": "physique-2039"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2039",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2039,
+    "titre": "ITER au vrai combustible",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier d'ITER révisé en 2024.",
+    "texte": "2039. ITER doit passer au deutérium-tritium, le vrai combustible de la fusion. Objectif : produire 500 MW pendant au moins 400 secondes.\n\nC'est prévu dans le calendrier de 2024. Prévu… pas promis. La fusion a l'habitude des retards.",
+    "image": null,
+    "source": {
+      "texte": "Physics World",
+      "url": "https://physicsworld.com/a/iter-fusion-reactor-hit-by-massive-decade-long-delay-and-e5bn-price-hike/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2038)",
+        "vers": "physique-2038"
+      },
+      {
+        "label": "Année suivante (2040)",
+        "vers": "physique-2040"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2040",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2040,
+    "titre": "Fusion et grand collisionneur ?",
+    "statut": "annonce",
+    "prevision": "scenario",
+    "base": "Scénario : en 2026, ni DEMO ni le FCC n'étaient décidés.",
+    "texte": "Les années 2040… Un premier prototype de centrale à fusion, le projet DEMO ? Le FCC qui démarre au CERN ?\n\nCe n'est qu'un scénario. En 2026, ni l'un ni l'autre n'était décidé. Je vois des aimants géants, mais je ne sais plus s'ils sont réels.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2039)",
+        "vers": "physique-2039"
+      },
+      {
+        "label": "Année suivante (2041)",
+        "vers": "physique-2041"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2041",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2041,
+    "titre": "La fin du LHC",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Le CERN prévoit que le LHC achève sa mission vers 2040.",
+    "texte": "Vers 2041. Le LHC à haute luminosité doit s'arrêter, après une dizaine d'années de collisions. Fin de mission pour la machine du boson de Higgs.\n\nLe CERN prévoit cette fin vers 2040. Une date approximative, donc.\n\nEt 2042 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "CERN",
+      "url": "https://home.cern/science/cern/fcc-study-media-kit"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2040)",
+        "vers": "physique-2040"
+      },
+      {
+        "label": "Année suivante (2043)",
+        "vers": "physique-2043"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2043",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2043,
+    "titre": "Les réacteurs DEMO",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Consensus des scientifiques : un réacteur DEMO qui produit de l'électricité d'ici 2050 ; constructions prévues dès 2035–2037 en Asie.",
+    "texte": "Vers 2043. Les chantiers des premiers réacteurs de démonstration à fusion, les DEMO, en Europe et en Asie. Leur but : produire de l'électricité vers 2050.\n\nC'est une prévision : les scientifiques visent une première électricité d'ici 2050. Mes souvenirs, eux, sont pleins de brume.\n\nEt 2044 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "AIEA",
+      "url": "https://iaea.org/bulletin/demonstration-fusion-plants"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2041)",
+        "vers": "physique-2041"
+      },
+      {
+        "label": "Année suivante (2045)",
+        "vers": "physique-2045"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2045",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2045,
+    "titre": "Le FCC démarre ?",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier du CERN, sous condition : décision vers 2027–2028, construction dans les années 2030, exploitation au milieu des années 2040.",
+    "texte": "Vers 2045. Le Futur collisionneur circulaire, le FCC-ee, démarre au CERN… s'il a été approuvé.\n\nC'est le calendrier du CERN : construction dans les années 2030, exploitation au milieu des années 2040. Tout dépend de la décision de départ. Et celle-là, je l'ai oubliée.",
+    "image": null,
+    "source": {
+      "texte": "CERN",
+      "url": "https://home.cern/science/cern/fcc-study-media-kit"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2043)",
+        "vers": "physique-2043"
+      },
+      {
+        "label": "Année suivante (2046)",
+        "vers": "physique-2046-ia"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-physique"
+      }
+    ]
+  },
+  {
+    "id": "physique-2046-ia",
+    "type": "fiche",
+    "salle": 1,
+    "annee": 2046,
+    "titre": "Les preuves des IA",
+    "statut": "annonce",
+    "prevision": "question_ouverte",
+    "base": "Question ouverte : personne ne connaît la réponse.",
+    "texte": "Et les preuves annoncées par des IA ? Navier-Stokes, l'hypothèse de Riemann… Entre 2026 et 2046, seront-elles vérifiées ou réfutées ?\n\nC'est une question ouverte. Je n'ai aucun souvenir de la réponse. Une preuve n'est acceptée que si des mathématiciens, ou un logiciel comme Lean, la vérifient.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2045)",
+        "vers": "physique-2045"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -189,7 +797,7 @@
     "choix": [
       {
         "label": "Remonter en 2006",
-        "vers": "physique-2012"
+        "vers": "physique-2006"
       },
       {
         "label": "Voir 2026",
@@ -197,7 +805,7 @@
       },
       {
         "label": "Portail vers 2046",
-        "vers": "physique-2030"
+        "vers": "physique-2028"
       },
       {
         "label": "Pousser la petite porte sans étiquette",
@@ -210,25 +818,333 @@
     ]
   },
   {
+    "id": "biologie-2006",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2006,
+    "titre": "Les cellules iPS",
+    "statut": "verifie",
+    "texte": "2006. Au Japon, Shinya Yamanaka transforme des cellules de peau de souris en cellules souches « iPS », capables de devenir n'importe quelle cellule du corps.\n\nUne cellule adulte qui redevient « jeune » ! Prix Nobel en 2012.\n\nLa même année arrive le premier vaccin contre le papillomavirus.",
+    "image": null,
+    "source": {
+      "texte": "Fondation Nobel",
+      "url": "https://www.nobelprize.org/prizes/medicine/2012/press-release/"
+    },
+    "choix": [
+      {
+        "label": "Année suivante (2008)",
+        "vers": "biologie-2008"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2008",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2008,
+    "titre": "Le Nobel du VIH",
+    "statut": "verifie",
+    "texte": "2008. Prix Nobel de médecine pour deux découvertes. Françoise Barré-Sinoussi et Luc Montagnier, de l'Institut Pasteur, ont identifié le VIH, le virus du sida, au début des années 1980.\n\nHarald zur Hausen a montré que des papillomavirus causent le cancer du col de l'utérus. C'est grâce à lui qu'existe le vaccin de 2006.",
+    "image": null,
+    "source": {
+      "texte": "Fondation Nobel",
+      "url": "https://www.nobelprize.org/prizes/medicine/2008/press-release/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2006)",
+        "vers": "biologie-2006"
+      },
+      {
+        "label": "Année suivante (2009)",
+        "vers": "biologie-2009"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2009",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2009,
+    "titre": "La grippe H1N1",
+    "statut": "verifie",
+    "texte": "11 juin 2009. L'Organisation mondiale de la santé déclare la pandémie de grippe H1N1 : son niveau d'alerte passe à 6, le plus élevé.\n\nLe virus fait le tour du monde en quelques semaines. On apprend à se laver les mains… et à se préparer aux pandémies suivantes.",
+    "image": null,
+    "source": {
+      "texte": "Futura Sciences",
+      "url": "https://www.futura-sciences.com/sante/actualites/medecine-grippe-ah1n1-oms-declare-etat-pandemie-mondiale-19574/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2008)",
+        "vers": "biologie-2008"
+      },
+      {
+        "label": "Année suivante (2010)",
+        "vers": "biologie-2010"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2010",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2010,
+    "titre": "Un génome écrit par l'humain",
+    "statut": "verifie",
+    "texte": "2010. L'équipe de Craig Venter crée la première bactérie dont tout le génome a été fabriqué par synthèse chimique.\n\nUn ADN écrit par ordinateur, assemblé en laboratoire, qui fait vivre une cellule. Certains parlent de « vie synthétique ». Le débat commence.",
+    "image": null,
+    "source": {
+      "texte": "Slate",
+      "url": "https://www.slate.fr/story/21757/adn-genome-synthese-john-craig-venter"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2009)",
+        "vers": "biologie-2009"
+      },
+      {
+        "label": "Année suivante (2012)",
+        "vers": "biologie-2012"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2012",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2012,
+    "titre": "Les ciseaux CRISPR",
+    "statut": "verifie",
+    "texte": "2012. Emmanuelle Charpentier et Jennifer Doudna publient CRISPR-Cas9 : des « ciseaux moléculaires » qui coupent l'ADN à un endroit précis.\n\nModifier un gène devient beaucoup plus simple. Prix Nobel de chimie en 2020.\n\nRetiens ces ciseaux : tu les recroiseras souvent dans cette salle.",
+    "image": null,
+    "source": {
+      "texte": "Fondation Nobel",
+      "url": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2010)",
+        "vers": "biologie-2010"
+      },
+      {
+        "label": "Année suivante (2014)",
+        "vers": "biologie-2014"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2014",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2014,
+    "titre": "Ebola en Afrique de l'Ouest",
+    "statut": "verifie",
+    "texte": "2014–2016. Une épidémie d'Ebola frappe l'Afrique de l'Ouest : environ 28 600 cas et 11 300 morts.\n\nLes soignants se battent pendant deux ans. Le 14 janvier 2016, l'OMS annonce la fin de la transmission au Liberia, l'un des pays les plus touchés.",
+    "image": null,
+    "source": {
+      "texte": "OMS",
+      "url": "https://www.who.int/entity/mediacentre/news/releases/2016/ebola-zero-liberia/fr/index.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2012)",
+        "vers": "biologie-2012"
+      },
+      {
+        "label": "Année suivante (2016)",
+        "vers": "biologie-2016"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2016",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2016,
+    "titre": "L'alerte Zika",
+    "statut": "verifie",
+    "texte": "1er février 2016. L'OMS déclare une « urgence de santé publique de portée internationale » à cause du virus Zika, transmis par des moustiques.\n\nAu Brésil, des cas de microcéphalie chez des nouveau-nés se multiplient. Le lien avec Zika n'est pas encore prouvé : l'OMS préfère agir sans attendre.",
+    "image": null,
+    "source": {
+      "texte": "OMS",
+      "url": "https://www.who.int/entity/mediacentre/news/statements/2016/1st-emergency-committee-zika/fr/index.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2014)",
+        "vers": "biologie-2014"
+      },
+      {
+        "label": "Année suivante (2018)",
+        "vers": "biologie-2018"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2018",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2018,
+    "titre": "Les bébés CRISPR",
+    "statut": "verifie",
+    "texte": "Novembre 2018. En Chine, le chercheur He Jiankui annonce la naissance de jumelles dont il a modifié l'ADN avec CRISPR.\n\nLe monde scientifique condamne : c'est dangereux et contraire à l'éthique. Fin 2019, il est condamné à trois ans de prison.\n\nLes ciseaux de 2012 posent une vraie question : jusqu'où a-t-on le droit d'aller ?",
+    "image": null,
+    "source": {
+      "texte": "Le Quotidien du Médecin",
+      "url": "https://www.lequotidiendumedecin.fr/specialites/genetique/les-premiers-bebes-ameliores-genetiquement-laide-de-crispr-sont-ils-nes"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2016)",
+        "vers": "biologie-2016"
+      },
+      {
+        "label": "Année suivante (2019)",
+        "vers": "biologie-2019"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2019",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2019,
+    "titre": "Un million d'espèces menacées",
+    "statut": "verifie",
+    "texte": "6 mai 2019. Le rapport mondial de l'IPBES, les experts de l'ONU sur la biodiversité, tombe : environ un million d'espèces animales et végétales sont menacées d'extinction.\n\nUn rythme jamais vu dans l'histoire humaine. Mais le rapport le dit aussi : il n'est pas trop tard pour agir.",
+    "image": null,
+    "source": {
+      "texte": "PNUE (ONU Environnement)",
+      "url": "https://www.unep.org/fr/actualites-et-recits/communique-de-presse/le-dangereux-declin-de-la-nature-un-taux-dextinction-des"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2018)",
+        "vers": "biologie-2018"
+      },
+      {
+        "label": "Année suivante (2020)",
+        "vers": "biologie-2020"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
     "id": "biologie-2020",
     "type": "fiche",
     "salle": 2,
     "annee": 2020,
     "titre": "ARN messager et AlphaFold",
     "statut": "verifie",
-    "texte": "2020. Le Covid-19 bloque la planète. Et là, exploit : les premiers vaccins à ARN messager arrivent en moins d'un an ! Prix Nobel en 2023.\n\nLa même année, une IA, AlphaFold, prédit la forme des protéines. Prix Nobel en 2024.\n\nUne IA qui aide la biologie… Je sens que ça compte pour la suite.",
+    "texte": "2020. Le Covid-19 bloque la planète. Et là, exploit : les premiers vaccins à ARN messager sont autorisés en décembre, moins d'un an plus tard. Prix Nobel en 2023 pour Katalin Karikó et Drew Weissman.\n\nLa même année, une IA, AlphaFold, prédit la forme des protéines. Prix Nobel de chimie en 2024.\n\nUne IA qui aide la biologie… Je sens que ça va compter.",
     "image": null,
     "source": {
-      "texte": "Prix Nobel de chimie 2024 (AlphaFold)",
-      "url": "https://www.nobelprize.org/prizes/chemistry/2024/press-release/"
+      "texte": "Fondation Nobel (prix 2023)",
+      "url": "https://www.nobelprize.org/prizes/medicine/2023/press-release/"
     },
     "choix": [
+      {
+        "label": "Année précédente (2019)",
+        "vers": "biologie-2019"
+      },
+      {
+        "label": "Année suivante (2022)",
+        "vers": "biologie-2022"
+      },
       {
         "label": "Suivre AlphaFold jusqu'à la salle IT",
         "vers": "it-2017"
       },
       {
-        "label": "Voir CRISPR soigner, en 2024",
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2022",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2022,
+    "titre": "L'accord de Kunming-Montréal",
+    "statut": "verifie",
+    "texte": "19 décembre 2022, à Montréal. Près de 200 pays adoptent l'accord de Kunming-Montréal sur la biodiversité.\n\nObjectif phare : protéger 30 % des terres et des mers d'ici 2030, et restaurer 30 % des milieux abîmés.\n\nUn accord, oui. Mais il n'oblige personne : tout dépendra de ce que chaque pays fera.",
+    "image": null,
+    "source": {
+      "texte": "Convention sur la diversité biologique (ONU)",
+      "url": "https://www.cbd.int/article/cop15-cbd-press-release-final-19dec2022"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2020)",
+        "vers": "biologie-2020"
+      },
+      {
+        "label": "Année suivante (2023)",
+        "vers": "biologie-2023"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2023",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2023,
+    "titre": "CRISPR soigne",
+    "statut": "verifie",
+    "texte": "Novembre 2023. Le Royaume-Uni autorise Casgevy, le premier médicament qui utilise CRISPR, contre la drépanocytose et la bêta-thalassémie, deux maladies du sang.\n\nLes États-Unis suivent en décembre. Onze ans après leur invention, les « ciseaux » soignent des patients !",
+    "image": null,
+    "source": {
+      "texte": "Futura Sciences",
+      "url": "https://www.futura-sciences.com/sante/actualites/crispr-cas9-premier-medicament-utilisant-crispr-cas9-vient-etre-autorise-royaume-uni-109337/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2022)",
+        "vers": "biologie-2022"
+      },
+      {
+        "label": "Année suivante (2024)",
         "vers": "biologie-2024"
       },
       {
@@ -244,7 +1160,7 @@
     "annee": 2024,
     "titre": "CRISPR à l'hôpital",
     "statut": "verifie",
-    "texte": "2024. Casgevy est approuvé en Europe contre la drépanocytose. C'est un traitement CRISPR : on édite les gènes pour soigner. Prix : environ 2 millions d'euros par patient.\n\nEn 2025, un bébé atteint d'une maladie rare reçoit un traitement d'édition de base fait sur mesure.\n\nCRISPR avait été publié en 2012 par Emmanuelle Charpentier et Jennifer Doudna. Nobel 2020 !",
+    "texte": "2024. Casgevy, le traitement CRISPR, est approuvé en Europe contre la drépanocytose.\n\nPrix : environ 2 millions d'euros par patient.\n\nSoigner, oui. Mais qui pourra payer ? La question va me suivre longtemps.",
     "image": null,
     "source": {
       "texte": "Vidal",
@@ -252,7 +1168,39 @@
     },
     "choix": [
       {
-        "label": "Voir le vaccin anticancer de 2026",
+        "label": "Année précédente (2023)",
+        "vers": "biologie-2023"
+      },
+      {
+        "label": "Année suivante (2025)",
+        "vers": "biologie-2025"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2025",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2025,
+    "titre": "Un traitement pour un seul bébé",
+    "statut": "verifie",
+    "texte": "2025. Un bébé atteint d'une maladie génétique rare reçoit un traitement d'édition de base conçu sur mesure, rien que pour lui.\n\nL'édition de base, c'est une version encore plus précise des ciseaux : on change une seule « lettre » de l'ADN.",
+    "image": null,
+    "source": {
+      "texte": "Vidal",
+      "url": "https://www.vidal.fr/actualites/37347-editer-le-genome-pour-soigner-ou-en-sont-les-therapies-issues-de-crispr-et-ses-derives.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2024)",
+        "vers": "biologie-2024"
+      },
+      {
+        "label": "Année suivante (2026)",
         "vers": "biologie-2026"
       },
       {
@@ -276,12 +1224,12 @@
     },
     "choix": [
       {
-        "label": "Plonger vers la haute mer",
-        "vers": "biologie-2026-mer"
+        "label": "Année précédente (2025)",
+        "vers": "biologie-2025"
       },
       {
-        "label": "Portail vers 2027",
-        "vers": "biologie-2027"
+        "label": "Année suivante (2026)",
+        "vers": "biologie-2026-mer"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -304,12 +1252,16 @@
     },
     "choix": [
       {
-        "label": "Voir comment les pays négocient, salle 3",
-        "vers": "salle-politique"
+        "label": "Année précédente (2026)",
+        "vers": "biologie-2026"
       },
       {
-        "label": "Portail vers 2030 : l'objectif 30 × 30",
-        "vers": "biologie-2030"
+        "label": "Année suivante (2027)",
+        "vers": "biologie-2027"
+      },
+      {
+        "label": "Voir comment les pays négocient, salle 3",
+        "vers": "salle-politique"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -324,11 +1276,77 @@
     "annee": 2027,
     "titre": "Le premier vaccin anticancer autorisé ?",
     "statut": "annonce",
-    "texte": "2027… ça grésille. Une première autorisation possible d'un vaccin anticancer à ARN, contre le mélanome.\n\nPossible. C'est un objectif, pas une certitude.\n\nLa même année, les premières thérapies CRISPR in vivo, directement dans le corps, devraient arriver sur le marché, contre l'angiœdème héréditaire. Ça, c'est déjà en cours.",
+    "prevision": "objectif",
+    "base": "Espéré après le succès de la phase 3 en 2026 ; l'autorisation n'est pas acquise.",
+    "texte": "2027… ça grésille. Une première autorisation possible d'un vaccin anticancer à ARN, contre le mélanome.\n\nPossible. C'est un espoir, après le succès de 2026, pas une certitude : les autorités de santé doivent encore dire oui.",
+    "image": null,
+    "source": {
+      "texte": "Journal du Geek",
+      "url": "https://www.journaldugeek.com/2026/09/02/le-vaccin-anticancereux-de-moderna-franchit-une-etape-historique/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2026)",
+        "vers": "biologie-2026-mer"
+      },
+      {
+        "label": "Année suivante (2027)",
+        "vers": "biologie-2027-gene"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2027-gene",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2027,
+    "titre": "CRISPR dans le corps",
+    "statut": "annonce",
+    "prevision": "en_cours",
+    "base": "Autorisation en cours : fin 2026, la FDA américaine s'apprêtait à approuver la première.",
+    "texte": "2027. Les premières thérapies CRISPR « in vivo » doivent arriver sur le marché, contre l'angiœdème héréditaire, une maladie rare.\n\nIn vivo, ça veut dire que les ciseaux travaillent directement dans le corps du patient. Fin 2026, la première autorisation était en cours. Là, mon souvenir est presque net.",
+    "image": null,
+    "source": {
+      "texte": "Singularity Hub",
+      "url": "https://singularityhub.com/2026/11/24/fda-set-to-approve-first-crispr-therapy-that-edits-genes-inside-the-body/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2027)",
+        "vers": "biologie-2027"
+      },
+      {
+        "label": "Année suivante (2028)",
+        "vers": "biologie-2028"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2028",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2028,
+    "titre": "Les plantes NGT",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier du règlement européen.",
+    "texte": "Mi-2028. Le règlement européen sur les NGT, les « nouvelles techniques génomiques », doit s'appliquer. Il fixe des règles pour certaines plantes modifiées par édition génétique.\n\nC'est prévu. Ce que ça change dans les champs ? Je ne m'en souviens pas bien.\n\nEt 2029 ? Ce souvenir-là s'est effacé.",
     "image": null,
     "choix": [
       {
-        "label": "Avancer jusqu'en 2030",
+        "label": "Année précédente (2027)",
+        "vers": "biologie-2027-gene"
+      },
+      {
+        "label": "Année suivante (2030)",
         "vers": "biologie-2030"
       },
       {
@@ -344,13 +1362,285 @@
     "annee": 2030,
     "titre": "30 % de la planète protégés",
     "statut": "annonce",
-    "texte": "2030. L'objectif « 30 × 30 » : 30 % des terres et des mers protégées.\n\nC'est un objectif mondial. Atteint ? Je ne m'en souviens plus… Le brouillard est épais.\n\nDans les années 2030, on imagine des vaccins ARN pour d'autres cancers, et l'édition des gènes pour des maladies plus fréquentes, comme le cholestérol. Un scénario, pas une promesse.",
+    "prevision": "objectif",
+    "base": "Objectif mondial adopté en 2022 à Kunming-Montréal.",
+    "texte": "2030. L'objectif « 30 × 30 » : 30 % des terres et des mers protégées dans le monde. Le traité sur la haute mer de 2026 devait aider.\n\nC'est un objectif mondial. Atteint ? Je ne m'en souviens plus… Le brouillard est épais.",
     "image": null,
     "source": {
       "texte": "Vie publique",
       "url": "https://www.vie-publique.fr/en-bref/288478-entree-en-vigueur-du-traite-sur-la-haute-mer-le-17-janvier-2026"
     },
     "choix": [
+      {
+        "label": "Année précédente (2028)",
+        "vers": "biologie-2028"
+      },
+      {
+        "label": "Année suivante (2030)",
+        "vers": "biologie-2030-arn"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2030-arn",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2030,
+    "titre": "Soigner les maladies fréquentes ?",
+    "statut": "annonce",
+    "prevision": "scenario",
+    "base": "Scénario : des essais sont en cours, rien n'est encore autorisé.",
+    "texte": "Les années 2030. Des vaccins à ARN contre d'autres cancers ? L'édition des gènes pour des maladies plus fréquentes, comme l'excès de cholestérol ou les maladies du cœur ?\n\nC'est un scénario, pas une promesse. Je vois des images floues d'hôpitaux… mais je ne peux rien te garantir.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "biologie-2030"
+      },
+      {
+        "label": "Année suivante (2031)",
+        "vers": "biologie-2031"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2031",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2031,
+    "titre": "Des vaccins contre d'autres cancers",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Après le succès contre le mélanome en 2026, le même vaccin est déjà testé dans ces cancers.",
+    "texte": "Vers 2031. Les résultats des vaccins à ARN personnalisés contre d'autres cancers : poumon, rein, vessie.\n\nC'est une prévision. Le vaccin qui a réussi contre le mélanome en 2026 est déjà testé dans ces cancers. Mais un essai peut échouer. Je ne me souviens pas des résultats.\n\nEt 2032 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "AACR",
+      "url": "https://www.aacr.org/blog/2026/10/26/from-promise-to-proof-personalized-melanoma-mrna-vaccine-delivers-phase-iii-success/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "biologie-2030-arn"
+      },
+      {
+        "label": "Année suivante (2033)",
+        "vers": "biologie-2033"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2033",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2033,
+    "titre": "Le cholestérol en une perfusion",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "VERVE-102 a baissé le « mauvais » cholestérol jusqu'à 62 % en 2026 ; la phase 2 commence fin 2026, une autorisation au début des années 2030 est le scénario le plus probable.",
+    "texte": "Vers 2033. Un traitement en une seule perfusion contre l'excès de cholestérol ? Il modifierait le gène PCSK9 par édition de base.\n\nEn 2026, VERVE-102 a baissé le « mauvais » cholestérol jusqu'à 62 %. Une autorisation au début des années 2030 est le scénario le plus probable. Probable, pas certain.\n\nEt 2034 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Eli Lilly",
+      "url": "https://investor.lilly.com/node/54341"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2031)",
+        "vers": "biologie-2031"
+      },
+      {
+        "label": "Année suivante (2035)",
+        "vers": "biologie-2035"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2035",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2035,
+    "titre": "Les bactéries résistantes",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Projection GRAM/Lancet 2024 : plus d'un million de morts par an de 2025 à 2050, sans nouvelles mesures.",
+    "texte": "2035. L'antibiorésistance : des bactéries que les antibiotiques ne tuent plus. Elle tuerait directement plus d'un million de personnes par an dans le monde.\n\nC'est une projection d'une étude publiée dans The Lancet en 2024, si on ne prend pas de nouvelles mesures.\n\nEt 2036 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "CIDRAP (étude du Lancet)",
+      "url": "https://www.cidrap.umn.edu/antimicrobial-stewardship/study-forecasts-more-39-million-deaths-antimicrobial-resistance-2050"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2033)",
+        "vers": "biologie-2033"
+      },
+      {
+        "label": "Année suivante (2037)",
+        "vers": "biologie-2037"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2037",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2037,
+    "titre": "Moins d'enfants, plus d'aînés touchés",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Même étude : décès des moins de 5 ans divisés par 2 d'ici 2050, hausse surtout chez les 70 ans et plus.",
+    "texte": "Vers 2037. Les décès d'enfants liés aux bactéries résistantes baissent. Ceux des plus de 70 ans augmentent fortement.\n\nC'est la même étude du Lancet : décès des moins de 5 ans divisés par 2 d'ici 2050. Une projection. Ce souvenir-là me laisse un goût amer.\n\nEt 2038 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "EurekAlert (étude du Lancet)",
+      "url": "https://www.eurekalert.org/news-releases/1057804"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2035)",
+        "vers": "biologie-2035"
+      },
+      {
+        "label": "Année suivante (2039)",
+        "vers": "biologie-2039"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2039",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2039,
+    "titre": "CRISPR pour tous ?",
+    "statut": "annonce",
+    "prevision": "scenario",
+    "base": "Extrapolation : première thérapie in vivo approuvée fin 2026, essais en cours sur des maladies courantes.",
+    "texte": "Vers 2039. Les thérapies CRISPR « in vivo » passeraient des maladies rares aux maladies fréquentes, comme celles du cœur ou l'excès de cholestérol.\n\nC'est un scénario, une extrapolation : des essais portaient déjà sur des maladies courantes en 2026. Mes souvenirs n'en disent pas plus.\n\nEt 2040 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Singularity Hub",
+      "url": "https://singularityhub.com/2026/11/24/fda-set-to-approve-first-crispr-therapy-that-edits-genes-inside-the-body/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2037)",
+        "vers": "biologie-2037"
+      },
+      {
+        "label": "Année suivante (2041)",
+        "vers": "biologie-2041"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2041",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2041,
+    "titre": "La démence progresse",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "57 millions en 2019, 153 millions projetés en 2050, surtout à cause du vieillissement.",
+    "texte": "Vers 2041. Le nombre de personnes atteintes de démence, dont la maladie d'Alzheimer, continue de grimper.\n\nC'est une projection : 57 millions de malades en 2019, 153 millions projetés en 2050, surtout parce que la population vieillit. Oublier… je sais un peu ce que ça fait.\n\nEt de 2042 à 2043 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "IHME (Lancet Public Health)",
+      "url": "https://healthdata.org/news-events/newsroom/news-releases/lancet-public-health-global-dementia-cases-set-triple-2050"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2039)",
+        "vers": "biologie-2039"
+      },
+      {
+        "label": "Année suivante (2044)",
+        "vers": "biologie-2044"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2044",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2044,
+    "titre": "Des étés plus secs",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Trajectoire officielle TRACC : −8 % de pluie estivale et +3,1 jours caniculaires en 2050.",
+    "texte": "Vers 2044. Des étés plus secs en France : moins de pluie, plus de jours au-dessus de 35 °C. L'agriculture doit s'adapter.\n\nC'est une projection de la trajectoire officielle d'adaptation de la France, la TRACC, pour 2050.\n\nEt 2045 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Ministère de la Transition écologique (Chiffres clés du climat)",
+      "url": "https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-du-climat/fr/5-consequences-pour-la-france"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2041)",
+        "vers": "biologie-2041"
+      },
+      {
+        "label": "Année suivante (2046)",
+        "vers": "biologie-2046"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-biologie"
+      }
+    ]
+  },
+  {
+    "id": "biologie-2046",
+    "type": "fiche",
+    "salle": 2,
+    "annee": 2046,
+    "titre": "Deux millions de morts ?",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "1,91 million projetés en 2050, +70 % par rapport à 2021.",
+    "texte": "Vers 2046. Près de 2 millions de morts par an dues à l'antibiorésistance… si rien ne change.\n\nC'est une projection du Lancet pour 2050 : +70 % par rapport à 2021. L'antibiorésistance pourrait devenir une des premières causes de décès. Un scénario à éviter. C'est pour ça qu'on en parle.",
+    "image": null,
+    "source": {
+      "texte": "CIDRAP (étude du Lancet)",
+      "url": "https://www.cidrap.umn.edu/antimicrobial-stewardship/study-forecasts-more-39-million-deaths-antimicrobial-resistance-2050"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2044)",
+        "vers": "biologie-2044"
+      },
       {
         "label": "Retour à l'entrée de la salle",
         "vers": "salle-biologie"
@@ -372,7 +1662,7 @@
     "choix": [
       {
         "label": "Remonter en 2006",
-        "vers": "biologie-2020"
+        "vers": "biologie-2006"
       },
       {
         "label": "Voir 2026",
@@ -389,26 +1679,418 @@
     ]
   },
   {
+    "id": "politique-2007",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2007,
+    "titre": "Le traité de Lisbonne",
+    "statut": "verifie",
+    "texte": "2007. En France, Nicolas Sarkozy est élu président de la République en mai.\n\nLe 13 décembre, les 27 pays de l'Union européenne signent le traité de Lisbonne. Il réorganise le fonctionnement de l'Union et entre en vigueur le 1er décembre 2009.",
+    "image": null,
+    "source": {
+      "texte": "Vie publique",
+      "url": "https://www.vie-publique.fr/fiches/20316-comment-le-traite-de-lisbonne-t-il-ete-ratifie"
+    },
+    "choix": [
+      {
+        "label": "Année suivante (2008)",
+        "vers": "politique-2008"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2008",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2008,
+    "titre": "La crise financière",
+    "statut": "verifie",
+    "texte": "15 septembre 2008. La banque américaine Lehman Brothers fait faillite, avec plus de 600 milliards de dollars de dettes. La crise financière devient mondiale.\n\nEn novembre, Barack Obama est élu président des États-Unis.",
+    "image": null,
+    "source": {
+      "texte": "Banque des règlements internationaux",
+      "url": "https://www.bis.org/publ/qtrpdf/r_qt0812x_fr.htm"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2007)",
+        "vers": "politique-2007"
+      },
+      {
+        "label": "Année suivante (2010)",
+        "vers": "politique-2010"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2010",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2010,
+    "titre": "Le Printemps arabe",
+    "statut": "verifie",
+    "texte": "17 décembre 2010. En Tunisie, l'immolation d'un jeune vendeur, Mohamed Bouazizi, déclenche des manifestations dans tout le pays. Le 14 janvier 2011, le président Ben Ali quitte le pouvoir.\n\nLa contestation gagne d'autres pays, dont l'Égypte. On l'appelle le « Printemps arabe ».",
+    "image": null,
+    "source": {
+      "texte": "franceinfo",
+      "url": "https://www.franceinfo.fr/monde/afrique/tunisie/recit-printemps-arabes-il-y-a-dix-ans-l-immolation-de-mohamed-bouazizi-declenchait-une-revolution-en-tunisie_4216121.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2008)",
+        "vers": "politique-2008"
+      },
+      {
+        "label": "Année suivante (2011)",
+        "vers": "politique-2011"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2011",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2011,
+    "titre": "Sept milliards d'humains",
+    "statut": "verifie",
+    "texte": "31 octobre 2011. Selon l'ONU, la population mondiale atteint 7 milliards d'êtres humains.\n\nUne date symbolique, choisie à partir d'estimations : personne ne peut compter exactement. Mais l'ordre de grandeur est là.",
+    "image": null,
+    "source": {
+      "texte": "UNFPA (ONU)",
+      "url": "https://www.unfpa.org/press/world-population-reach-7-billion-31-october"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2010)",
+        "vers": "politique-2010"
+      },
+      {
+        "label": "Année suivante (2012)",
+        "vers": "politique-2012"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2012",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2012,
+    "titre": "François Hollande élu",
+    "statut": "verifie",
+    "texte": "6 mai 2012. François Hollande est élu président de la République, au second tour face à Nicolas Sarkozy.\n\nLe Conseil constitutionnel proclame les résultats officiels quatre jours plus tard.",
+    "image": null,
+    "source": {
+      "texte": "Slate",
+      "url": "https://www.slate.fr/france/54029/resultats-officiels-candidats-perdu-voix"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2011)",
+        "vers": "politique-2011"
+      },
+      {
+        "label": "Année suivante (2013)",
+        "vers": "politique-2013"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2013",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2013,
+    "titre": "La Croatie entre dans l'Union",
+    "statut": "verifie",
+    "texte": "1er juillet 2013. La Croatie devient le 28e État membre de l'Union européenne.\n\nLes négociations avaient commencé en 2005. Retiens ce nombre, 28 : tu le retrouveras plus loin dans cette salle.",
+    "image": null,
+    "source": {
+      "texte": "Commission européenne",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/fr/ip_13_625"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2012)",
+        "vers": "politique-2012"
+      },
+      {
+        "label": "Année suivante (2014)",
+        "vers": "politique-2014"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2014",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2014,
+    "titre": "La Crimée",
+    "statut": "verifie",
+    "texte": "Mars 2014. Après un référendum le 16 mars, jugé illégitime par l'Ukraine et les pays occidentaux, la Russie annonce le rattachement de la Crimée, le 18 mars.\n\nL'Union européenne déclare qu'elle ne reconnaît pas cette annexion et adopte des sanctions.",
+    "image": null,
+    "source": {
+      "texte": "franceinfo",
+      "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/crimee/la-communaute-internationale-condamne-le-rattachement-de-la-crimee-a-la-russie_555523.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2013)",
+        "vers": "politique-2013"
+      },
+      {
+        "label": "Année suivante (2015)",
+        "vers": "politique-2015"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
     "id": "politique-2015",
     "type": "fiche",
     "salle": 3,
     "annee": 2015,
     "titre": "L'accord de Paris",
     "statut": "verifie",
-    "texte": "2015. À Paris, la COP21. Naissance de l'accord de Paris sur le climat.\n\nSon but : limiter le réchauffement bien en dessous de 2 °C.\n\nDes pays du monde entier autour d'un même objectif. Quand je vois ça, je me dis que beaucoup de choses sont possibles. Bon. Pas toutes en même temps.",
+    "texte": "2015. Le 13 novembre, des attentats frappent Paris et Saint-Denis.\n\nQuelques semaines plus tard, le 12 décembre, la COP21 adopte l'accord de Paris sur le climat. Son but : limiter le réchauffement bien en dessous de 2 °C, et si possible à 1,5 °C.\n\nPresque tous les pays du monde autour d'un même texte.",
     "image": null,
     "source": {
-      "texte": "Vie publique",
-      "url": "https://www.vie-publique.fr/fiches/274839-quest-ce-que-laccord-de-paris-sur-le-climat"
+      "texte": "ONU",
+      "url": "https://www.un.org/sustainabledevelopment/fr/2015/12/12/cop21-un-accord-historique-sur-le-climat-adopte-a-paris/"
     },
     "choix": [
       {
-        "label": "Avancer jusqu'en 2025",
-        "vers": "politique-2025"
+        "label": "Année précédente (2014)",
+        "vers": "politique-2014"
+      },
+      {
+        "label": "Année suivante (2016)",
+        "vers": "politique-2016"
       },
       {
         "label": "Le climat, c'est aussi en salle 7",
         "vers": "salle-energie"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2016",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2016,
+    "titre": "Le Brexit",
+    "statut": "verifie",
+    "texte": "23 juin 2016. Au Royaume-Uni, 51,9 % des votants choisissent de quitter l'Union européenne : c'est le Brexit. La participation atteint 72,2 %.\n\nEn novembre, Donald Trump est élu président des États-Unis.",
+    "image": null,
+    "source": {
+      "texte": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/actualite/brexit-les-resultats-du-vote.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2015)",
+        "vers": "politique-2015"
+      },
+      {
+        "label": "Année suivante (2017)",
+        "vers": "politique-2017"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2017",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2017,
+    "titre": "Emmanuel Macron élu",
+    "statut": "verifie",
+    "texte": "7 mai 2017. Emmanuel Macron est élu président de la République avec 66,10 % des voix exprimées, face à Marine Le Pen.\n\nIl sera réélu en 2022.",
+    "image": null,
+    "source": {
+      "texte": "Conseil constitutionnel",
+      "url": "https://www.conseil-constitutionnel.fr/decision/2017/2017171PDR.htm"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2016)",
+        "vers": "politique-2016"
+      },
+      {
+        "label": "Année suivante (2019)",
+        "vers": "politique-2019"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2019",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2019,
+    "titre": "Les européennes de 2019",
+    "statut": "verifie",
+    "texte": "26 mai 2019. Élections européennes. En France, la participation monte à 50,12 %, contre 42,43 % en 2014.\n\nUne hausse, après des années de baisse.",
+    "image": null,
+    "source": {
+      "texte": "Vie publique",
+      "url": "https://www.vie-publique.fr/en-bref/38778-elections-europeennes-2019-les-resultats-definitifs"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2017)",
+        "vers": "politique-2017"
+      },
+      {
+        "label": "Année suivante (2020)",
+        "vers": "politique-2020"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2020",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2020,
+    "titre": "Le Royaume-Uni quitte l'Union",
+    "statut": "verifie",
+    "texte": "31 janvier 2020, à minuit. Le Royaume-Uni quitte l'Union européenne, après 47 ans.\n\nLa même année, la pandémie de Covid-19 entraîne des confinements dans de nombreux pays, dont la France.",
+    "image": null,
+    "source": {
+      "texte": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/fonctionnement-de-l-ue/le-brexit-en-3-minutes/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2019)",
+        "vers": "politique-2019"
+      },
+      {
+        "label": "Année suivante (2022)",
+        "vers": "politique-2022"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2022",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2022,
+    "titre": "Guerre en Ukraine, 8 milliards d'humains",
+    "statut": "verifie",
+    "texte": "24 février 2022. La Russie lance une invasion à grande échelle de l'Ukraine. L'Union européenne condamne l'attaque et adopte des sanctions.\n\nLe 15 novembre, selon l'ONU, la population mondiale atteint 8 milliards. Il a fallu 12 ans depuis les 7 milliards.",
+    "image": null,
+    "source": {
+      "texte": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/l-ue-dans-le-monde/guerre-en-ukraine-chronologie-des-evenements/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2020)",
+        "vers": "politique-2020"
+      },
+      {
+        "label": "Année suivante (2023)",
+        "vers": "politique-2023"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2023",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2023,
+    "titre": "Le 7 octobre et la guerre à Gaza",
+    "statut": "verifie",
+    "texte": "7 octobre 2023. Le Hamas lance depuis Gaza une attaque contre Israël : environ 1 200 morts et 251 otages. Israël riposte par une guerre dans la bande de Gaza.\n\nLes bilans humains, très lourds, varient selon les sources.",
+    "image": null,
+    "source": {
+      "texte": "franceinfo",
+      "url": "https://www.franceinfo.fr/monde/proche-orient/israel-palestine/attaque-contre-israel-ce-que-l-on-sait-de-l-attaque-inedite-menee-par-le-hamas-et-la-riposte-de-tsahal_6107772.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2022)",
+        "vers": "politique-2022"
+      },
+      {
+        "label": "Année suivante (2024)",
+        "vers": "politique-2024"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2024",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2024,
+    "titre": "Dissolution et élection américaine",
+    "statut": "verifie",
+    "texte": "9 juin 2024. Après les élections européennes, Emmanuel Macron dissout l'Assemblée nationale. Les législatives anticipées ont lieu les 30 juin et 7 juillet.\n\nLe 5 novembre, Donald Trump est réélu président des États-Unis, face à Kamala Harris.",
+    "image": null,
+    "source": {
+      "texte": "info.gouv.fr (Gouvernement)",
+      "url": "https://www.info.gouv.fr/actualite/dissolution-de-lassemblee-nationale"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2023)",
+        "vers": "politique-2023"
+      },
+      {
+        "label": "Année suivante (2025)",
+        "vers": "politique-2025"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -431,7 +2113,11 @@
     },
     "choix": [
       {
-        "label": "Voir la COP31 de 2026",
+        "label": "Année précédente (2024)",
+        "vers": "politique-2024"
+      },
+      {
+        "label": "Année suivante (2026)",
         "vers": "politique-2026"
       },
       {
@@ -455,12 +2141,16 @@
     },
     "choix": [
       {
-        "label": "Voir où en est le climat, salle 7",
-        "vers": "energie-2026"
+        "label": "Année précédente (2025)",
+        "vers": "politique-2025"
       },
       {
-        "label": "Portail vers 2027",
+        "label": "Année suivante (2027)",
         "vers": "politique-2027"
+      },
+      {
+        "label": "Voir où en est le climat, salle 7",
+        "vers": "energie-2026"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -475,6 +2165,8 @@
     "annee": 2027,
     "titre": "La présidentielle de 2027",
     "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Dates officielles du scrutin.",
     "texte": "Avril 2027. L'élection présidentielle française. Premier tour le 18 avril, second tour le 2 mai.\n\nPour voter, il faut être inscrit sur les listes électorales au plus tard le 12 mars 2027.\n\nLe résultat ? Effacé de ma mémoire. Et c'est très bien comme ça : c'est aux électeurs de l'écrire.",
     "image": null,
     "source": {
@@ -483,7 +2175,37 @@
     },
     "choix": [
       {
-        "label": "Avancer jusqu'en 2028",
+        "label": "Année précédente (2026)",
+        "vers": "politique-2026"
+      },
+      {
+        "label": "Année suivante (2027)",
+        "vers": "politique-2027-cop"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2027-cop",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2027,
+    "titre": "La COP32",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier des conférences de l'ONU sur le climat.",
+    "texte": "2027. La COP32, la conférence annuelle de l'ONU sur le climat. C'est prévu.\n\nAprès la COP31 d'Antalya, terminée sans accord sur son pacte, les pays se retrouvent pour négocier encore. Ce qu'ils décident ? Je ne m'en souviens pas.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2027)",
+        "vers": "politique-2027"
+      },
+      {
+        "label": "Année suivante (2028)",
         "vers": "politique-2028"
       },
       {
@@ -499,13 +2221,287 @@
     "annee": 2028,
     "titre": "Un 28e pays dans l'Union ?",
     "statut": "annonce",
-    "texte": "2028. Le Monténégro pourrait devenir le 28e État membre de l'Union européenne.\n\n« Pourrait », hein. C'est un objectif. Le rapport du 4 novembre 2026 le place en tête des candidats. L'Albanie, la Moldavie et l'Ukraine suivent.\n\nEt après ? La fin des guerres, l'avenir de l'Union, la place de la Chine… Personne ne sait encore. Même pas moi.",
+    "prevision": "objectif",
+    "base": "Objectif ; le rapport de l'UE du 4 novembre 2026 place le Monténégro en tête des candidats.",
+    "texte": "2028. Le Monténégro pourrait devenir le 28e État membre de l'Union européenne. Encore ce nombre, 28 !\n\n« Pourrait », hein. C'est un objectif. Le rapport du 4 novembre 2026 le place en tête des candidats. L'Albanie, la Moldavie et l'Ukraine suivent.",
     "image": null,
     "source": {
       "texte": "Vie publique",
       "url": "https://www.vie-publique.fr/en-bref/305245-elargissement-de-lue-quelles-perspectives-apres-2026"
     },
     "choix": [
+      {
+        "label": "Année précédente (2027)",
+        "vers": "politique-2027-cop"
+      },
+      {
+        "label": "Année suivante (2028)",
+        "vers": "politique-2028-usa"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2028-usa",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2028,
+    "titre": "La présidentielle américaine",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Rythme de 4 ans fixé par la Constitution américaine.",
+    "texte": "Novembre 2028. L'élection présidentielle américaine. Elle a lieu tous les 4 ans.\n\nQui gagne ? Ma mémoire ne le dit pas. Et je ne cherche pas à deviner.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2028)",
+        "vers": "politique-2028"
+      },
+      {
+        "label": "Année suivante (2029)",
+        "vers": "politique-2029"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2029",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2029,
+    "titre": "Les européennes de 2029",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Rythme de 5 ans fixé par les traités européens.",
+    "texte": "Juin 2029. Les élections européennes, comme tous les 5 ans. Les citoyens des pays de l'Union élisent leurs députés au Parlement européen.\n\nLa participation ? Les résultats ? Effacés. Ce sera aux électeurs de les écrire.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2028)",
+        "vers": "politique-2028-usa"
+      },
+      {
+        "label": "Année suivante (2030)",
+        "vers": "politique-2030"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2030",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2030,
+    "titre": "L'Agenda 2030",
+    "statut": "annonce",
+    "prevision": "objectif",
+    "base": "Échéance fixée par l'ONU en 2015.",
+    "texte": "2030. L'échéance de l'Agenda 2030 de l'ONU : 17 objectifs de développement durable, adoptés en 2015. Faim, pauvreté, éducation, climat…\n\nC'est une échéance fixée, pas un résultat. Quels objectifs ont été atteints ? Mes souvenirs sont trop flous pour le dire.\n\nEt 2031 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2029)",
+        "vers": "politique-2029"
+      },
+      {
+        "label": "Année suivante (2032)",
+        "vers": "politique-2032"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2032",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2032,
+    "titre": "Les présidentielles suivantes",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier théorique, si le mandat reste de 5 ans.",
+    "texte": "2032. L'élection présidentielle française suivante. Puis 2037, puis 2042.\n\nC'est un calendrier théorique : il suppose que le mandat reste de 5 ans. Les noms des élus ? Je n'en ai aucun souvenir.\n\nEt 2033 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "politique-2030"
+      },
+      {
+        "label": "Année suivante (2034)",
+        "vers": "politique-2034"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2034",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2034,
+    "titre": "Européennes et mi-mandat",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Rythme fixé par les traités européens et la Constitution américaine.",
+    "texte": "Juin 2034. Élections européennes, comme tous les 5 ans. En novembre, les Américains votent aux élections de mi-mandat.\n\nC'est un calendrier théorique, qui suit le rythme fixé par les traités européens et la Constitution américaine.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2032)",
+        "vers": "politique-2032"
+      },
+      {
+        "label": "Année suivante (2035)",
+        "vers": "politique-2035"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2035",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2035,
+    "titre": "L'objectif de l'OTAN",
+    "statut": "annonce",
+    "prevision": "objectif",
+    "base": "Engagement pris par les pays de l'OTAN en 2025.",
+    "texte": "2035. L'objectif des pays de l'OTAN : consacrer 5 % de leur PIB, la richesse produite en un an, à la défense.\n\nC'est un engagement pris en 2025. Est-il tenu par chaque pays ? Je ne m'en souviens pas.\n\nEt de 2036 à 2039 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2034)",
+        "vers": "politique-2034"
+      },
+      {
+        "label": "Année suivante (2040)",
+        "vers": "politique-2040"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2040",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2040,
+    "titre": "Une France plus âgée",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Scénario central des projections de population 2026 de l'Insee.",
+    "texte": "2040. En France, 49 personnes de 65 ans ou plus pour 100 personnes de 20 à 64 ans. En 2026, c'était 40.\n\nC'est une projection de l'Insee, son scénario central. Pas un fait : les naissances, les décès et les migrations peuvent changer la tendance.",
+    "image": null,
+    "source": {
+      "texte": "Insee",
+      "url": "https://www.insee.fr/fr/statistiques/9004289"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2035)",
+        "vers": "politique-2035"
+      },
+      {
+        "label": "Année suivante (2040)",
+        "vers": "politique-2040-reg"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2040-reg",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2040,
+    "titre": "Moins d'habitants dans les régions",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Projections régionales de l'Insee publiées en novembre 2026.",
+    "texte": "Les années 2040. La population commencerait à baisser dans presque toutes les régions françaises.\n\nC'est une projection de l'Insee, publiée en novembre 2026. Rien n'est écrit d'avance.\n\nEt de 2041 à 2043 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Insee",
+      "url": "https://insee.fr/fr/statistiques/9148164"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2040)",
+        "vers": "politique-2040"
+      },
+      {
+        "label": "Année suivante (2044)",
+        "vers": "politique-2044"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2044",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2044,
+    "titre": "Deux scrutins la même année",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Rythme de 5 ans (UE) et de 4 ans (États-Unis).",
+    "texte": "2044. Élections européennes et présidentielle américaine la même année.\n\nC'est un calendrier théorique : un rythme de 5 ans pour l'Union européenne, de 4 ans pour les États-Unis. Les deux tombent ensemble.\n\nEt 2045 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2040)",
+        "vers": "politique-2040-reg"
+      },
+      {
+        "label": "Année suivante (2046)",
+        "vers": "politique-2046"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-politique"
+      }
+    ]
+  },
+  {
+    "id": "politique-2046",
+    "type": "fiche",
+    "salle": 3,
+    "annee": 2046,
+    "titre": "Les grandes questions",
+    "statut": "annonce",
+    "prevision": "question_ouverte",
+    "base": "Questions ouvertes : personne ne connaît les réponses.",
+    "texte": "Et les grandes questions ? La fin des guerres en Ukraine et au Moyen-Orient. L'évolution de l'Union européenne. La place de la Chine dans le monde.\n\nCe sont des questions ouvertes. Je ne me souviens d'aucune réponse. Ce futur-là n'est pas écrit.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2044)",
+        "vers": "politique-2044"
+      },
       {
         "label": "Retour à l'entrée de la salle",
         "vers": "salle-politique"
@@ -527,7 +2523,7 @@
     "choix": [
       {
         "label": "Remonter en 2006",
-        "vers": "politique-2015"
+        "vers": "politique-2007"
       },
       {
         "label": "Voir 2026",
@@ -544,21 +2540,357 @@
     ]
   },
   {
+    "id": "culture-2006",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2006,
+    "titre": "Twitter et Facebook",
+    "statut": "verifie",
+    "texte": "2006. En mars, Jack Dorsey publie le premier message de Twttr, qui deviendra Twitter. En septembre, Facebook, jusque-là réservé aux étudiants et à certaines entreprises, s'ouvre à toute personne qui a une adresse e-mail.\n\nEt l'Italie gagne la Coupe du monde de football, en finale contre la France. On se souvient du coup de tête de Zidane.",
+    "image": null,
+    "source": {
+      "texte": "Meta (communiqué de Facebook, 2006)",
+      "url": "https://about.fb.com/news/2006/09/facebook-expansion-enables-more-people-to-connect-with-friends-in-a-trusted-environment/"
+    },
+    "choix": [
+      {
+        "label": "Année suivante (2008)",
+        "vers": "culture-2008"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
     "id": "culture-2008",
     "type": "fiche",
     "salle": 4,
     "annee": 2008,
     "titre": "Spotify, Airbnb, Vinted",
     "statut": "verifie",
-    "texte": "2008. Trois lancements la même année : Spotify, Airbnb et Vinted. Et les JO de Pékin.\n\nEn 2009 sort League of Legends, futur pilier de l'esport. En 2011, c'est Twitch, la plateforme de streaming de jeux vidéo.\n\nLe divertissement change de forme. Et moi, j'ai toujours un casque sur les oreilles. Je crois.",
+    "texte": "2008. Trois lancements la même année : Spotify, ouvert au public en octobre, Airbnb et Vinted.\n\nEt les Jeux olympiques de Pékin.\n\nÉcouter, voyager, revendre : le numérique change nos habitudes. Et moi, j'ai toujours une chanson de cette année-là dans la tête.",
     "image": null,
     "source": {
-      "texte": "Futura (lancement de Spotify, 7 octobre 2008)",
-      "url": "https://www.futura-sciences.com/tech/definitions/lecteurs-audio-spotify-17277/"
+      "texte": "Quartz",
+      "url": "https://qz.com/1416233/spotify-europes-most-valuable-startup-is-10-years-old"
     },
     "choix": [
       {
-        "label": "Avancer jusqu'à la Coupe du monde 2026",
+        "label": "Année précédente (2006)",
+        "vers": "culture-2006"
+      },
+      {
+        "label": "Année suivante (2009)",
+        "vers": "culture-2009"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2009",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2009,
+    "titre": "League of Legends",
+    "statut": "verifie",
+    "texte": "27 octobre 2009. Sortie de League of Legends, de Riot Games : un jeu en ligne gratuit, en équipes de cinq.\n\nIl deviendra un pilier de l'esport, avec des tournois suivis par des millions de spectateurs.",
+    "image": null,
+    "source": {
+      "texte": "Jeuxvideo.com",
+      "url": "https://www.jeuxvideo.com/jeux/jeu-70719/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2008)",
+        "vers": "culture-2008"
+      },
+      {
+        "label": "Année suivante (2010)",
+        "vers": "culture-2010"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2010",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2010,
+    "titre": "Instagram",
+    "statut": "verifie",
+    "texte": "6 octobre 2010. Instagram sort sur l'App Store, d'abord seulement pour iPhone.\n\nDes photos carrées, des filtres… Le succès est immédiat. La même année, l'Espagne devient championne du monde de football.",
+    "image": null,
+    "source": {
+      "texte": "Blog du Modérateur",
+      "url": "https://www.blogdumoderateur.com/anniversaire-instagram-dates-cles-reseau-social/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2009)",
+        "vers": "culture-2009"
+      },
+      {
+        "label": "Année suivante (2011)",
+        "vers": "culture-2011"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2011",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2011,
+    "titre": "Twitch",
+    "statut": "verifie",
+    "texte": "6 juin 2011. Twitch est lancé, issu du site Justin.tv : une plateforme pour regarder des gens jouer aux jeux vidéo, en direct.\n\nRegarder quelqu'un jouer ? Des millions de personnes vont adorer ça.",
+    "image": null,
+    "source": {
+      "texte": "Clubic",
+      "url": "https://www.clubic.com/twitch/actualite-374126-twitch-a-10-ans-retour-sur-un-pionnier-du-stream-en-direct-et-l-avenir-de-la-plateforme.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2010)",
+        "vers": "culture-2010"
+      },
+      {
+        "label": "Année suivante (2012)",
+        "vers": "culture-2012"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2012",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2012,
+    "titre": "Les JO de Londres",
+    "statut": "verifie",
+    "texte": "Été 2012. Les Jeux olympiques de Londres, du 27 juillet au 12 août : environ 10 500 athlètes, venus de 204 pays.\n\nUsain Bolt, Michael Phelps… Des records, et un stade plein chaque soir.",
+    "image": null,
+    "source": {
+      "texte": "Comité international olympique",
+      "url": "https://www.olympics.com/ioc/news/london-2012-a-spectacular-show-of-equality-growth-and-innovation"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2011)",
+        "vers": "culture-2011"
+      },
+      {
+        "label": "Année suivante (2014)",
+        "vers": "culture-2014"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2014",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2014,
+    "titre": "Netflix arrive en France",
+    "statut": "verifie",
+    "texte": "15 septembre 2014. Netflix arrive en France.\n\nC'est le début de l'ère des plateformes de séries en streaming : on regarde ce qu'on veut, quand on veut. Parfois une saison entière d'un coup…",
+    "image": null,
+    "source": {
+      "texte": "Clubic",
+      "url": "https://www.clubic.com/video-streaming/netflix-svod/actualite-779406-netflix-an-lancement-france-service-chamboule-svod.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2012)",
+        "vers": "culture-2012"
+      },
+      {
+        "label": "Année suivante (2016)",
+        "vers": "culture-2016"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2016",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2016,
+    "titre": "L'Euro en France",
+    "statut": "verifie",
+    "texte": "10 juillet 2016, au Stade de France. La finale de l'Euro de football, organisé en France. Le Portugal bat la France 1 à 0, après prolongation, grâce à un but d'Éder.\n\nC'est le premier grand titre du Portugal. Ce soir-là, à Saint-Denis, beaucoup de supporters français ont eu du mal à y croire.",
+    "image": null,
+    "source": {
+      "texte": "UEFA",
+      "url": "https://www.uefa.com/uefaeuro/match/2017907--portugal-vs-france/postmatch/report/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2014)",
+        "vers": "culture-2014"
+      },
+      {
+        "label": "Année suivante (2017)",
+        "vers": "culture-2017"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2017",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2017,
+    "titre": "Fortnite et TikTok",
+    "statut": "verifie",
+    "texte": "25 juillet 2017. Fortnite sort en accès anticipé. En septembre, son mode « Battle Royale » gratuit arrive et devient un phénomène.\n\nLa même année, TikTok se lance à l'international.",
+    "image": null,
+    "source": {
+      "texte": "Jeuxvideo.com",
+      "url": "https://www.jeuxvideo.com/jeux/jeu-77986/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2016)",
+        "vers": "culture-2016"
+      },
+      {
+        "label": "Année suivante (2018)",
+        "vers": "culture-2018"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2018",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2018,
+    "titre": "La deuxième étoile",
+    "statut": "verifie",
+    "texte": "15 juillet 2018, à Moscou. La France bat la Croatie 4 à 2 et devient championne du monde de football, vingt ans après 1998.\n\nUne deuxième étoile sur le maillot !",
+    "image": null,
+    "source": {
+      "texte": "FIFA",
+      "url": "https://www.fifa.com/fr/tournaments/mens/worldcup/2018russia/news/deuxieme-etoile-dans-le-ciel-bleu-2986147"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2017)",
+        "vers": "culture-2017"
+      },
+      {
+        "label": "Année suivante (2020)",
+        "vers": "culture-2020"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2020",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2020,
+    "titre": "Le grand confinement",
+    "statut": "verifie",
+    "texte": "2020. Confinement. Télétravail massif, écoles fermées… et explosion des écrans.\n\nSelon une enquête pour le ministère de la Culture, environ deux internautes sur trois disent avoir consommé davantage de culture en ligne depuis le confinement, surtout des séries, des films et des jeux vidéo.",
+    "image": null,
+    "source": {
+      "texte": "Vie publique",
+      "url": "https://vie-publique.fr/en-bref/274199-forte-progression-de-linternet-culturel-en-temps-de-confinement"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2018)",
+        "vers": "culture-2018"
+      },
+      {
+        "label": "Année suivante (2022)",
+        "vers": "culture-2022"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2022",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2022,
+    "titre": "ChatGPT pour tous",
+    "statut": "verifie",
+    "texte": "30 novembre 2022. OpenAI lance ChatGPT, gratuitement. En une semaine, plus d'un million de personnes l'essaient.\n\nL'IA devient accessible à tous.\n\nEt le 18 décembre, l'Argentine de Messi devient championne du monde de football, face à la France.",
+    "image": null,
+    "source": {
+      "texte": "OpenAI",
+      "url": "https://openai.com/index/chatgpt/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2020)",
+        "vers": "culture-2020"
+      },
+      {
+        "label": "Année suivante (2024)",
+        "vers": "culture-2024"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2024",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2024,
+    "titre": "Les JO de Paris",
+    "statut": "verifie",
+    "texte": "Été 2024. Les Jeux olympiques de Paris ! Plus de 10 000 athlètes.\n\nLa France remporte 64 médailles, dont 16 en or : son record. Léon Marchand gagne quatre titres individuels en natation.",
+    "image": null,
+    "source": {
+      "texte": "Comité international olympique",
+      "url": "https://www.olympics.com/ioc/news/paris-2024-record-breaking-olympic-games-on-and-off-the-field"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2022)",
+        "vers": "culture-2022"
+      },
+      {
+        "label": "Année suivante (2026)",
         "vers": "culture-2026"
       },
       {
@@ -582,12 +2914,12 @@
     },
     "choix": [
       {
-        "label": "Écouter la musique des IA",
-        "vers": "culture-2026-musique"
+        "label": "Année précédente (2024)",
+        "vers": "culture-2024"
       },
       {
-        "label": "Portail vers 2028 : les JO",
-        "vers": "culture-2028"
+        "label": "Année suivante (2026)",
+        "vers": "culture-2026-musique"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -602,13 +2934,21 @@
     "annee": 2026,
     "titre": "Les IA qui composent",
     "statut": "verifie",
-    "texte": "2026. Après des procès lancés en 2024, les grandes maisons de disques signent des accords de licence avec Udio et Suno, des IA qui génèrent de la musique.\n\nEn France, des sociétés d'artistes, l'Adami et la Spedidam, contestent ces accords. Elles demandent l'autorisation et la rémunération de chaque artiste.\n\nUne chanson faite par une IA, elle appartient à qui ? Bonne question.",
+    "texte": "2026. Après des procès lancés en 2024, les grandes maisons de disques signent des accords de licence avec Udio et Suno, des IA qui génèrent de la musique.\n\nEn France, des sociétés d'artistes, l'Adami et la Spedidam, contestent ces accords. Elles demandent l'autorisation et la rémunération de chaque artiste.\n\nUne chanson faite par une IA, elle appartient à qui ? Bonne question.\n\nEt 2027 ? Ce souvenir-là s'est effacé.",
     "image": null,
     "source": {
       "texte": "Next",
       "url": "https://next.ink/210772/ia-dans-la-musique-apres-udio-warner-signe-avec-suno/"
     },
     "choix": [
+      {
+        "label": "Année précédente (2026)",
+        "vers": "culture-2026"
+      },
+      {
+        "label": "Année suivante (2028)",
+        "vers": "culture-2028"
+      },
       {
         "label": "Comprendre ces IA, en salle IT",
         "vers": "salle-it"
@@ -626,11 +2966,17 @@
     "annee": 2028,
     "titre": "Les JO de Los Angeles",
     "statut": "annonce",
-    "texte": "Juillet 2028. Les JO d'été de Los Angeles. C'est prévu.\n\nPuis février 2030 : JO d'hiver dans les Alpes françaises. Et 2032 : JO d'été à Brisbane, en Australie.\n\nLes médailles ? Les records ? Tout est brouillé dans ma tête. Il va falloir les gagner pour de vrai.",
+    "prevision": "prevu",
+    "base": "Calendrier du CIO.",
+    "texte": "Juillet 2028. Les Jeux olympiques d'été de Los Angeles. C'est prévu.\n\nLes médailles ? Les records ? Tout est brouillé dans ma tête. Il va falloir les gagner pour de vrai.\n\nEt 2029 ? Ce souvenir-là s'est effacé.",
     "image": null,
     "choix": [
       {
-        "label": "Avancer jusqu'en 2030",
+        "label": "Année précédente (2026)",
+        "vers": "culture-2026-musique"
+      },
+      {
+        "label": "Année suivante (2030)",
         "vers": "culture-2030"
       },
       {
@@ -646,13 +2992,343 @@
     "annee": 2030,
     "titre": "Le centenaire de la Coupe du monde",
     "statut": "annonce",
-    "texte": "2030. La Coupe du monde de football fête son centenaire, au Maroc, en Espagne et au Portugal. C'est prévu.\n\nEt les premiers Jeux olympiques de l'esport ? Ceux de Riyad, en 2027, ont été abandonnés. Un nouveau format reste à définir. Incertain.\n\nDes films, séries et jeux vidéo faits en grande partie avec l'IA, dans les années 2030 ? Un scénario. Pas une certitude.",
+    "prevision": "prevu",
+    "base": "Calendrier de la FIFA.",
+    "texte": "2030. La Coupe du monde de football fête son centenaire, au Maroc, en Espagne et au Portugal. C'est prévu.\n\nEt les premiers Jeux olympiques de l'esport ? Ceux de Riyad, en 2027, ont été abandonnés. Un nouveau format reste à définir. Incertain.",
     "image": null,
     "source": {
       "texte": "CIO",
       "url": "https://www.olympics.com/cio/news/declaration-du-cio-concernant-les-jeux-olympiques-de-l-e-sport"
     },
     "choix": [
+      {
+        "label": "Année précédente (2028)",
+        "vers": "culture-2028"
+      },
+      {
+        "label": "Année suivante (2030)",
+        "vers": "culture-2030-alpes"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2030-alpes",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2030,
+    "titre": "Les JO d'hiver dans les Alpes",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier du CIO.",
+    "texte": "Février 2030. Les Jeux olympiques d'hiver dans les Alpes françaises. C'est prévu.\n\nAssez de neige ? Avec le réchauffement, la question se pose. Ma mémoire, elle, est blanche comme une piste.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "culture-2030"
+      },
+      {
+        "label": "Année suivante (2030)",
+        "vers": "culture-2030-ia"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2030-ia",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2030,
+    "titre": "Des œuvres faites avec l'IA",
+    "statut": "annonce",
+    "prevision": "scenario",
+    "base": "Scénario : les règles sur les droits d'auteur restent à écrire.",
+    "texte": "Les années 2030. Des films, des séries et des jeux vidéo produits en grande partie avec l'IA ? Et de nouvelles règles sur les droits d'auteur ?\n\nC'est un scénario, pas une certitude. Je me souviens de musiques étranges… mais je ne sais plus qui les avait faites.\n\nEt 2031 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "culture-2030-alpes"
+      },
+      {
+        "label": "Année suivante (2032)",
+        "vers": "culture-2032"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2032",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2032,
+    "titre": "Les JO de Brisbane",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier du CIO.",
+    "texte": "2032. Les Jeux olympiques d'été à Brisbane, en Australie. C'est prévu.\n\nJe crois entendre une foule… Mais les champions, eux, n'ont pas laissé de trace dans ma mémoire.\n\nEt 2033 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "culture-2030-ia"
+      },
+      {
+        "label": "Année suivante (2034)",
+        "vers": "culture-2034"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2034",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2034,
+    "titre": "La Coupe du monde 2034",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier de la FIFA.",
+    "texte": "2034. La Coupe du monde de football en Arabie saoudite. C'est prévu.\n\nQui la gagne ? Ma mémoire siffle la fin du match avant le résultat.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2032)",
+        "vers": "culture-2032"
+      },
+      {
+        "label": "Année suivante (2035)",
+        "vers": "culture-2035"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2035",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2035,
+    "titre": "La Coupe du monde féminine",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Pays désignés par la FIFA le 23 novembre 2026.",
+    "texte": "2035. La Coupe du monde féminine de football au Royaume-Uni : Angleterre, Écosse, pays de Galles et Irlande du Nord.\n\nC'est attribué : la FIFA a désigné ces pays le 23 novembre 2026. Le tournoi, lui, n'est pas encore joué dans mes souvenirs.",
+    "image": null,
+    "source": {
+      "texte": "FIFA",
+      "url": "https://inside.fifa.com/fr/news/coupe-monde-feminine-2035-angleterre-ecosse-pays-galles-irlande-nord"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2034)",
+        "vers": "culture-2034"
+      },
+      {
+        "label": "Année suivante (2036)",
+        "vers": "culture-2036"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2036",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2036,
+    "titre": "Les JO de 2036, mais où ?",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier du CIO publié en octobre 2026.",
+    "texte": "2036. Des Jeux olympiques d'été, mais où ? L'hôte doit être élu mi-2029, parmi 7 pays intéressés, dont l'Inde, le Qatar, la Turquie et l'Allemagne.\n\nC'est le calendrier du CIO. La ville ? Ce souvenir-là n'est pas encore écrit.\n\nEt 2037 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Sports Orange / CIO",
+      "url": "https://sports.orange.fr/plus-de-sport/article/jeux-d-ete-2036-l-inde-le-qatar-et-la-turquie-parmi-les-candidats-exclu-CNT000002smFNr.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2035)",
+        "vers": "culture-2035"
+      },
+      {
+        "label": "Année suivante (2038)",
+        "vers": "culture-2038"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2038",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2038,
+    "titre": "La Coupe du monde 2038",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Rythme de 4 ans de la FIFA.",
+    "texte": "2038. Une Coupe du monde masculine de football. Le pays n'était pas encore désigné en 2026.\n\nC'est un calendrier théorique : la FIFA organise le tournoi tous les 4 ans.\n\nEt 2039 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2036)",
+        "vers": "culture-2036"
+      },
+      {
+        "label": "Année suivante (2040)",
+        "vers": "culture-2040"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2040",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2040,
+    "titre": "Les JO de 2040",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Rythme de 4 ans du CIO ; hôte non désigné.",
+    "texte": "2040. Des Jeux olympiques d'été. Munich, en Allemagne, est candidate pour 2036, 2040 ou 2044.\n\nC'est une prévision : le CIO suit un rythme de 4 ans, mais l'hôte n'est pas désigné. Je vois des anneaux… et rien d'autre.\n\nEt 2041 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Sud Radio (AFP)",
+      "url": "https://www.sudradio.fr/sport-rugby/sport/lallemagne-choisit-munich-pour-defendre-ses-chances-dorganiser-les-jo-en-2036-2040-ou-2044"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2038)",
+        "vers": "culture-2038"
+      },
+      {
+        "label": "Année suivante (2042)",
+        "vers": "culture-2042"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2042",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2042,
+    "titre": "La Coupe du monde 2042",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Rythme de 4 ans de la FIFA.",
+    "texte": "2042. Encore une Coupe du monde masculine de football. Pays pas encore désigné.\n\nCalendrier théorique : un tournoi tous les 4 ans. Mon souvenir s'arrête au coup d'envoi.\n\nEt 2043 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2040)",
+        "vers": "culture-2040"
+      },
+      {
+        "label": "Année suivante (2044)",
+        "vers": "culture-2044"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2044",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2044,
+    "titre": "Les JO de 2044",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Rythme de 4 ans du CIO.",
+    "texte": "2044. Jeux olympiques d'été. Hôte pas encore désigné.\n\nC'est un calendrier théorique, le rythme de 4 ans du CIO. Munich, peut-être ? Je ne sais pas.\n\nEt 2045 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2042)",
+        "vers": "culture-2042"
+      },
+      {
+        "label": "Année suivante (2046)",
+        "vers": "culture-2046"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2046",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2046,
+    "titre": "La Coupe du monde 2046",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Rythme de 4 ans de la FIFA.",
+    "texte": "2046. Une Coupe du monde masculine de football, l'année d'où je reviens !\n\nEt pourtant, je ne sais pas où elle se joue. Calendrier théorique : un tournoi tous les 4 ans, pays pas encore désigné.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2044)",
+        "vers": "culture-2044"
+      },
+      {
+        "label": "Année suivante (2046)",
+        "vers": "culture-2046-vie"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-culture"
+      }
+    ]
+  },
+  {
+    "id": "culture-2046-vie",
+    "type": "fiche",
+    "salle": 4,
+    "annee": 2046,
+    "titre": "Travailler moins ?",
+    "statut": "annonce",
+    "prevision": "question_ouverte",
+    "base": "Question ouverte.",
+    "texte": "Et notre façon de vivre ? La semaine de 4 jours, généralisée ou non ? Quelle place pour le télétravail ?\n\nC'est une question ouverte. Entre 2026 et 2046, je n'en garde aucune réponse sûre. Ce sera à vous de choisir.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2046)",
+        "vers": "culture-2046"
+      },
       {
         "label": "Retour à l'entrée de la salle",
         "vers": "salle-culture"
@@ -674,7 +3350,7 @@
     "choix": [
       {
         "label": "Remonter en 2006",
-        "vers": "culture-2008"
+        "vers": "culture-2006"
       },
       {
         "label": "Voir 2026",
@@ -691,13 +3367,233 @@
     ]
   },
   {
+    "id": "it-2006",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2006,
+    "titre": "Le cloud",
+    "statut": "verifie",
+    "texte": "14 mars 2006. Amazon lance S3, un service pour stocker des fichiers sur ses serveurs. En août arrive EC2, pour louer des ordinateurs à distance.\n\nC'est le début du « cloud » : l'informatique devient un service qu'on loue, comme l'électricité.",
+    "image": null,
+    "source": {
+      "texte": "Amazon Web Services",
+      "url": "https://aws.amazon.com/blogs/aws/eight-years-and-counting-of-cloud-computing"
+    },
+    "choix": [
+      {
+        "label": "Année suivante (2007)",
+        "vers": "it-2007"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2007",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2007,
+    "titre": "Le premier iPhone",
+    "statut": "verifie",
+    "texte": "9 janvier 2007. Steve Jobs présente le premier iPhone : un téléphone, un baladeur et un appareil Internet en un seul objet, avec un grand écran tactile.\n\nIl sort en juin aux États-Unis. Les téléphones ne seront plus jamais les mêmes.",
+    "image": null,
+    "source": {
+      "texte": "Apple",
+      "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2006)",
+        "vers": "it-2006"
+      },
+      {
+        "label": "Année suivante (2008)",
+        "vers": "it-2008"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2008",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2008,
+    "titre": "Bitcoin et Android",
+    "statut": "verifie",
+    "texte": "31 octobre 2008. Sous le nom de Satoshi Nakamoto, quelqu'un publie le principe du Bitcoin : une monnaie numérique sans banque centrale.\n\nLa même année sort le premier téléphone Android.\n\nQui est Satoshi Nakamoto ? Une personne, un groupe ? Personne ne le sait.",
+    "image": null,
+    "source": {
+      "texte": "Livre blanc de Bitcoin (Satoshi Nakamoto, 2008)",
+      "url": "https://bitcoin.org/bitcoin.pdf"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2007)",
+        "vers": "it-2007"
+      },
+      {
+        "label": "Année suivante (2010)",
+        "vers": "it-2010"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2010",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2010,
+    "titre": "Stuxnet",
+    "statut": "verifie",
+    "texte": "2010. On découvre Stuxnet, un virus informatique très sophistiqué. Sa cible : les centrifugeuses d'une usine d'enrichissement d'uranium, en Iran.\n\nC'est le premier virus connu qui sabote des installations industrielles. Une attaque informatique qui casse des machines dans le monde réel.",
+    "image": null,
+    "source": {
+      "texte": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/the-real-story-of-stuxnet"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2008)",
+        "vers": "it-2008"
+      },
+      {
+        "label": "Année suivante (2012)",
+        "vers": "it-2012"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2012",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2012,
+    "titre": "La 4G et l'apprentissage profond",
+    "statut": "verifie",
+    "texte": "2012. La 4G arrive en France : l'Arcep attribue les fréquences en janvier, et les premières offres sont lancées en fin d'année.\n\nLa même année, le réseau de neurones AlexNet écrase un concours de reconnaissance d'images. L'apprentissage profond relance l'IA.",
+    "image": null,
+    "source": {
+      "texte": "Arcep",
+      "url": "https://www.arcep.fr/la-regulation/grands-dossiers-reseaux-mobiles/la-4g/les-grandes-dates-de-la-4g.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2010)",
+        "vers": "it-2010"
+      },
+      {
+        "label": "Année suivante (2013)",
+        "vers": "it-2013"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2013",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2013,
+    "titre": "Les révélations Snowden",
+    "statut": "verifie",
+    "texte": "Juin 2013. Des journaux révèlent des programmes de surveillance de masse de la NSA, l'agence de renseignement américaine, comme PRISM.\n\nLeur source : Edward Snowden, un ancien employé du renseignement américain. Le débat sur la vie privée en ligne explose.",
+    "image": null,
+    "source": {
+      "texte": "Parlement européen (note de 2013)",
+      "url": "https://www.europarl.europa.eu/RegData/etudes/note/join/2013/474405/IPOL-LIBE_NT(2013)474405_FR.pdf"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2012)",
+        "vers": "it-2012"
+      },
+      {
+        "label": "Année suivante (2014)",
+        "vers": "it-2014"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2014",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2014,
+    "titre": "La faille Heartbleed",
+    "statut": "verifie",
+    "texte": "7 avril 2014. On découvre Heartbleed, une faille dans OpenSSL, le logiciel qui protège une grande partie des connexions sécurisées.\n\nBeaucoup de serveurs web laissaient lire des morceaux de leur mémoire : mots de passe, clés… Il faut tout corriger, partout, vite.",
+    "image": null,
+    "source": {
+      "texte": "ENISA",
+      "url": "https://www.enisa.europa.eu/node/10736"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2013)",
+        "vers": "it-2013"
+      },
+      {
+        "label": "Année suivante (2016)",
+        "vers": "it-2016"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2016",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2016,
+    "titre": "AlphaGo",
+    "statut": "verifie",
+    "texte": "Mars 2016, à Séoul. AlphaGo, une IA de DeepMind, bat Lee Sedol, l'un des meilleurs joueurs de go du monde, 4 parties à 1.\n\nLe go était réputé trop complexe pour une machine. Le match est suivi par des millions de personnes.",
+    "image": null,
+    "source": {
+      "texte": "Nature",
+      "url": "https://www.nature.com/articles/nature.2016.19575"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2014)",
+        "vers": "it-2014"
+      },
+      {
+        "label": "Année suivante (2017)",
+        "vers": "it-2017"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
     "id": "it-2017",
     "type": "fiche",
     "salle": 5,
     "annee": 2017,
     "titre": "Le Transformer",
     "statut": "verifie",
-    "texte": "2017. Des chercheurs inventent le « Transformer ». Retiens ce nom : c'est la base des IA actuelles.\n\nUn an plus tôt, en 2016, l'IA AlphaGo avait battu le champion du monde de go.\n\nEn 2022, ChatGPT est lancé et rend l'IA accessible à tous. Ensuite, tout va très vite. Trop vite pour ma mémoire.",
+    "texte": "2017. Des chercheurs de Google inventent le « Transformer ». Retiens ce nom : c'est la base des IA actuelles.\n\nEn mai, le rançongiciel WannaCry infecte en une journée au moins 200 000 ordinateurs dans plus de 150 pays. Les hôpitaux britanniques sont touchés.",
     "image": null,
     "source": {
       "texte": "« Attention Is All You Need », arXiv (2017)",
@@ -705,12 +3601,156 @@
     },
     "choix": [
       {
-        "label": "Voir la loi européenne sur l'IA, en 2026",
-        "vers": "it-2026"
+        "label": "Année précédente (2016)",
+        "vers": "it-2016"
+      },
+      {
+        "label": "Année suivante (2018)",
+        "vers": "it-2018"
       },
       {
         "label": "Retourner voir AlphaFold, salle 2",
         "vers": "biologie-2020"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2018",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2018,
+    "titre": "Le RGPD",
+    "statut": "verifie",
+    "texte": "25 mai 2018. Le RGPD, le règlement général sur la protection des données, entre en application dans toute l'Union européenne.\n\nLes organismes doivent dire ce qu'ils font de tes données personnelles. Ce musée aussi, d'ailleurs : regarde la page « Confidentialité ».",
+    "image": null,
+    "source": {
+      "texte": "CNIL",
+      "url": "https://www.cnil.fr/fr/le-rgpd-fete-ses-quatre-ans"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2017)",
+        "vers": "it-2017"
+      },
+      {
+        "label": "Année suivante (2019)",
+        "vers": "it-2019"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2019",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2019,
+    "titre": "Sycamore et Starlink",
+    "statut": "verifie",
+    "texte": "2019. Google annonce la « suprématie quantique » : son processeur Sycamore, 53 qubits, aurait fait en 200 secondes un calcul de 10 000 ans pour un superordinateur. IBM conteste.\n\nLa même année, SpaceX lance ses premiers satellites Starlink, pour l'Internet par satellite.",
+    "image": null,
+    "source": {
+      "texte": "Nature",
+      "url": "https://www.nature.com/articles/s41586-019-1666-5"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2018)",
+        "vers": "it-2018"
+      },
+      {
+        "label": "Année suivante (2020)",
+        "vers": "it-2020"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2020",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2020,
+    "titre": "La 5G",
+    "statut": "verifie",
+    "texte": "Fin 2020. La 5G arrive en France : les opérateurs peuvent l'activer à partir du 18 novembre, et les premières offres ouvrent entre fin novembre et mi-décembre.\n\nPlus de débit, moins d'attente. Et beaucoup de débats sur son utilité.",
+    "image": null,
+    "source": {
+      "texte": "Arcep",
+      "url": "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/5g-161220.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2019)",
+        "vers": "it-2019"
+      },
+      {
+        "label": "Année suivante (2022)",
+        "vers": "it-2022"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2022",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2022,
+    "titre": "ChatGPT",
+    "statut": "verifie",
+    "texte": "30 novembre 2022. OpenAI lance ChatGPT, une IA qui répond aux questions en langage courant.\n\nPlus d'un million de personnes l'essaient en moins d'une semaine. Ensuite, tout va très vite. Trop vite pour ma mémoire, peut-être.",
+    "image": null,
+    "source": {
+      "texte": "OpenAI",
+      "url": "https://openai.com/index/chatgpt/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2020)",
+        "vers": "it-2020"
+      },
+      {
+        "label": "Année suivante (2024)",
+        "vers": "it-2024"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2024",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2024,
+    "titre": "L'AI Act",
+    "statut": "verifie",
+    "texte": "1er août 2024. L'AI Act, la loi européenne sur l'intelligence artificielle, entre en vigueur. C'est la première loi aussi complète sur l'IA dans le monde.\n\nSes règles s'appliquent par étapes, sur plusieurs années. Certaines vont même être repoussées…",
+    "image": null,
+    "source": {
+      "texte": "Commission européenne",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/european-artificial-intelligence-act-comes-force"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2022)",
+        "vers": "it-2022"
+      },
+      {
+        "label": "Année suivante (2026)",
+        "vers": "it-2026"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -733,12 +3773,12 @@
     },
     "choix": [
       {
-        "label": "Voir les robots humanoïdes",
-        "vers": "it-2026-robots"
+        "label": "Année précédente (2024)",
+        "vers": "it-2024"
       },
       {
-        "label": "Portail vers 2027 : le quantique menace",
-        "vers": "it-2027"
+        "label": "Année suivante (2026)",
+        "vers": "it-2026-robots"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -761,7 +3801,11 @@
     },
     "choix": [
       {
-        "label": "Portail vers 2027 : le quantique menace",
+        "label": "Année précédente (2026)",
+        "vers": "it-2026"
+      },
+      {
+        "label": "Année suivante (2027)",
         "vers": "it-2027"
       },
       {
@@ -777,6 +3821,8 @@
     "annee": 2027,
     "titre": "La cryptographie post-quantique",
     "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier annoncé par l'ANSSI en 2025.",
     "texte": "2027. L'ANSSI ne qualifiera plus de produits de sécurité sans cryptographie post-quantique. En 2030, elle demandera de ne plus acheter de solutions non résistantes au quantique.\n\nPourquoi ? Des pirates stockent déjà des données chiffrées, pour les déchiffrer plus tard.\n\nLe « Q-Day », le jour où un ordinateur quantique casse le chiffrement actuel ? Un scénario des années 2030.",
     "image": null,
     "source": {
@@ -785,11 +3831,105 @@
     },
     "choix": [
       {
+        "label": "Année précédente (2026)",
+        "vers": "it-2026-robots"
+      },
+      {
+        "label": "Année suivante (2027)",
+        "vers": "it-2027-ia"
+      },
+      {
         "label": "Comprendre le quantique, salle 1",
         "vers": "salle-physique"
       },
       {
-        "label": "Avancer jusqu'en 2029",
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2027-ia",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2027,
+    "titre": "L'AI Act et les IA à haut risque",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Date fixée par le règlement « omnibus numérique » de 2026.",
+    "texte": "2 décembre 2027. Les règles de l'AI Act pour les IA « à haut risque » doivent s'appliquer : recrutement, éducation, justice…\n\nC'est prévu par la loi. Mais la date avait déjà été repoussée une fois, en 2026. Alors je garde un doute.",
+    "image": null,
+    "source": {
+      "texte": "Commission européenne",
+      "url": "https://digital-strategy.ec.europa.eu/fr/news/ai-omnibus-enters-force"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2027)",
+        "vers": "it-2027"
+      },
+      {
+        "label": "Année suivante (2027)",
+        "vers": "it-2027-ibm"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2027-ibm",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2027,
+    "titre": "Plus de 1 000 qubits",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Feuille de route d'IBM.",
+    "texte": "2027. IBM prévoit un système quantique de plus de 1 000 qubits, en reliant deux processeurs.\n\nC'est l'annonce d'une entreprise. Une feuille de route peut glisser. Mon souvenir clignote.",
+    "image": null,
+    "source": {
+      "texte": "Next",
+      "url": "https://next.ink/187929/le-plan-dibm-pour-des-ordinateurs-quantiques-a-grande-echelle-et-tolerants-aux-erreurs/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2027)",
+        "vers": "it-2027-ia"
+      },
+      {
+        "label": "Année suivante (2028)",
+        "vers": "it-2028"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2028",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2028,
+    "titre": "L'AI Act dans les objets",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Date fixée par le règlement « omnibus numérique » de 2026.",
+    "texte": "2 août 2028. Les règles de l'AI Act pour l'IA intégrée dans des produits, comme les machines ou les jouets, doivent s'appliquer.\n\nC'est prévu par la loi, après un premier report. Ce qui a changé ensuite ? Ma mémoire ne le dit pas.",
+    "image": null,
+    "source": {
+      "texte": "Commission européenne",
+      "url": "https://digital-strategy.ec.europa.eu/fr/news/ai-omnibus-enters-force"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2027)",
+        "vers": "it-2027-ibm"
+      },
+      {
+        "label": "Année suivante (2029)",
         "vers": "it-2029"
       },
       {
@@ -805,6 +3945,8 @@
     "annee": 2029,
     "titre": "IBM Starling",
     "statut": "annonce",
+    "prevision": "objectif",
+    "base": "Objectif annoncé par IBM ; les dates peuvent glisser.",
     "texte": "2029. IBM vise Starling, son premier ordinateur quantique tolérant aux erreurs : 200 qubits logiques.\n\nAvant, en 2027 : un système de plus de 1 000 qubits, en reliant deux processeurs. Après, à partir de 2033 : Blue Jay et ses 2 000 qubits logiques.\n\nCe sont des objectifs d'IBM. Les dates peuvent glisser. Moi, je m'y perds déjà entre les qubits et les bits.",
     "image": null,
     "source": {
@@ -812,6 +3954,358 @@
       "url": "https://next.ink/187929/le-plan-dibm-pour-des-ordinateurs-quantiques-a-grande-echelle-et-tolerants-aux-erreurs/"
     },
     "choix": [
+      {
+        "label": "Année précédente (2028)",
+        "vers": "it-2028"
+      },
+      {
+        "label": "Année suivante (2030)",
+        "vers": "it-2030"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2030",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2030,
+    "titre": "Acheter « quantum-safe »",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Recommandation annoncée par l'ANSSI.",
+    "texte": "2030. L'ANSSI doit demander de n'acheter que des solutions « quantum-safe », résistantes aux ordinateurs quantiques.\n\nC'est annoncé. Les pirates, eux, n'attendent pas : ils stockent déjà des données chiffrées pour les lire plus tard.",
+    "image": null,
+    "source": {
+      "texte": "Le Monde Informatique",
+      "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/2025-10-08-l-anssi-lance-le-chantier-de-la-securite-post-quantique"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2029)",
+        "vers": "it-2029"
+      },
+      {
+        "label": "Année suivante (2030)",
+        "vers": "it-2030-6g"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2030-6g",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2030,
+    "titre": "La 6G et la fin du cuivre",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier annoncé ; « vers 2030 » reste approximatif.",
+    "texte": "Vers 2030. Les premiers réseaux 6G. Et en France, la fin du vieux réseau téléphonique en cuivre.\n\nC'est prévu, mais « vers 2030 » reste approximatif. Mon souvenir capte mal.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "it-2030"
+      },
+      {
+        "label": "Année suivante (2030)",
+        "vers": "it-2030-qday"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2030-qday",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2030,
+    "titre": "Le Q-Day ?",
+    "statut": "annonce",
+    "prevision": "scenario",
+    "base": "Scénario : personne ne connaît la date.",
+    "texte": "Les années 2030. Le « Q-Day » : le jour où un ordinateur quantique casserait le chiffrement actuel.\n\nC'est un scénario. Personne ne connaît la date. C'est pour ça qu'on change les algorithmes avant, sans attendre.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "it-2030-6g"
+      },
+      {
+        "label": "Année suivante (2031)",
+        "vers": "it-2031"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2031",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2031,
+    "titre": "RSA déconseillé",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Rapport final NIST IR 8547 du 27 octobre 2026 : dépréciation après 2030.",
+    "texte": "2031. RSA et les autres chiffrements actuels deviennent « déconseillés » par le NIST, l'organisme américain des normes. Place à la cryptographie post-quantique.\n\nC'est prévu dans son rapport final d'octobre 2026.\n\nEt 2032 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "PostQuantum.com",
+      "url": "https://postquantum.com/security-pqc/nist-ir-8547-final/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "it-2030-qday"
+      },
+      {
+        "label": "Année suivante (2033)",
+        "vers": "it-2033"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2033",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2033,
+    "titre": "IBM Blue Jay",
+    "statut": "annonce",
+    "prevision": "objectif",
+    "base": "Objectif annoncé par IBM.",
+    "texte": "2033. IBM vise Blue Jay : 2 000 qubits logiques.\n\nC'est un objectif d'entreprise. Si Starling, prévu en 2029, prend du retard, celui-là aussi. Je compte les qubits… et je perds le fil.\n\nEt 2034 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Next",
+      "url": "https://next.ink/187929/le-plan-dibm-pour-des-ordinateurs-quantiques-a-grande-echelle-et-tolerants-aux-erreurs/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2031)",
+        "vers": "it-2031"
+      },
+      {
+        "label": "Année suivante (2035)",
+        "vers": "it-2035"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2035",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2035,
+    "titre": "RSA interdit",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "NIST IR 8547 : interdiction après 2035.",
+    "texte": "2035. RSA et les chiffrements de la même famille sont interdits dans les normes du NIST.\n\nC'est prévu par le même rapport. Ce qui n'aura pas migré vers la cryptographie post-quantique sera hors norme.",
+    "image": null,
+    "source": {
+      "texte": "PostQuantum.com",
+      "url": "https://postquantum.com/security-pqc/nist-ir-8547-final/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2033)",
+        "vers": "it-2033"
+      },
+      {
+        "label": "Année suivante (2036)",
+        "vers": "it-2036"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2036",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2036,
+    "titre": "Des millions d'humanoïdes",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Goldman Sachs prévoit environ 6,5 millions de robots humanoïdes livrés en 2035.",
+    "texte": "2036. Des millions de robots humanoïdes livrés chaque année, surtout pour l'industrie ?\n\nC'est une prévision de la banque Goldman Sachs : environ 6,5 millions livrés en 2035. Une banque qui prévoit, ce n'est pas un fait. Mes souvenirs de robots sont très flous.\n\nEt 2037 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "24/7 Wall St. (Goldman Sachs)",
+      "url": "https://247wallst.com/investing/2026/09/14/goldman-sachs-just-supercharged-its-humanoid-robot-prediction-5x-to-6-5-million-by-2035/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2035)",
+        "vers": "it-2035"
+      },
+      {
+        "label": "Année suivante (2038)",
+        "vers": "it-2038"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2038",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2038,
+    "titre": "Le bug de l'an 2038",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Limite mathématique du temps Unix sur 32 bits : 03 h 14 min 07 s UTC. La date est certaine.",
+    "texte": "19 janvier 2038, 3 h 14 min 7 s, heure universelle. Les vieux systèmes qui comptent le temps sur 32 bits débordent et reviennent en 1901.\n\nÇa, c'est certain : c'est une limite mathématique. Ce qui n'est pas sûr, c'est combien de systèmes n'auront pas été corrigés.\n\nEt 2039 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Techniques de l'ingénieur",
+      "url": "https://www.techniques-ingenieur.fr/actualite/articles/bug-de-l-an-2038-la-panne-annoncee-des-horloges-numeriques-156665/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2036)",
+        "vers": "it-2036"
+      },
+      {
+        "label": "Année suivante (2040)",
+        "vers": "it-2040"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2040",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2040,
+    "titre": "Le Q-Day probable",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Experts interrogés en 2025 : probable (51–70 %) dans les 15 ans.",
+    "texte": "Vers 2040. Le « Q-Day » probable : un ordinateur quantique capable de casser RSA-2048 en moins de 24 heures.\n\nC'est une prévision d'experts interrogés en 2025 : ils le jugent probable, entre 51 et 70 % de chances, dans les 15 ans. Probable, pas certain.\n\nEt 2041 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Global Risk Institute",
+      "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2038)",
+        "vers": "it-2038"
+      },
+      {
+        "label": "Année suivante (2042)",
+        "vers": "it-2042"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2042",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2042,
+    "titre": "Les humanoïdes se répandent",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Morgan Stanley : adoption qui accélère à la fin des années 2030 et dans les années 2040.",
+    "texte": "Vers 2042. Les robots humanoïdes se diffusent largement, après une adoption lente jusqu'au milieu des années 2030.\n\nC'est une prévision de la banque Morgan Stanley. Je revois un robot plier du linge… ou c'était un rêve ?\n\nEt de 2043 à 2045 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Morgan Stanley",
+      "url": "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2040)",
+        "vers": "it-2040"
+      },
+      {
+        "label": "Année suivante (2046)",
+        "vers": "it-2046"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2046",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2046,
+    "titre": "Un milliard de robots ?",
+    "statut": "annonce",
+    "prevision": "scenario",
+    "base": "Estimation la plus haute publiée ; d'autres banques sont plus prudentes.",
+    "texte": "Vers 2046. En route vers plus d'un milliard de robots humanoïdes en service en 2050 ?\n\nC'est un scénario : l'estimation la plus haute publiée, par Morgan Stanley. D'autres banques sont plus prudentes. Moi, je me souviens surtout de ce que j'ai oublié.",
+    "image": null,
+    "source": {
+      "texte": "Morgan Stanley",
+      "url": "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2042)",
+        "vers": "it-2042"
+      },
+      {
+        "label": "Année suivante (2046)",
+        "vers": "it-2046-emploi"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-it"
+      }
+    ]
+  },
+  {
+    "id": "it-2046-emploi",
+    "type": "fiche",
+    "salle": 5,
+    "annee": 2046,
+    "titre": "IA générale et emploi",
+    "statut": "annonce",
+    "prevision": "question_ouverte",
+    "base": "Questions ouvertes.",
+    "texte": "Et les grandes questions ? Des robots humanoïdes à la maison. Une IA « générale », aussi capable qu'un humain. Et l'effet de tout ça sur l'emploi.\n\nCe sont des questions ouvertes. Entre 2026 et 2046, je n'en ai aucune réponse sûre.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2046)",
+        "vers": "it-2046"
+      },
       {
         "label": "Retour à l'entrée de la salle",
         "vers": "salle-it"
@@ -833,7 +4327,7 @@
     "choix": [
       {
         "label": "Remonter en 2006",
-        "vers": "it-2017"
+        "vers": "it-2006"
       },
       {
         "label": "Voir 2026",
@@ -850,24 +4344,304 @@
     ]
   },
   {
+    "id": "espace-2006",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2006,
+    "titre": "Pluton, planète naine",
+    "statut": "verifie",
+    "texte": "24 août 2006, à Prague. L'Union astronomique internationale définit ce qu'est une planète. Pluton n'y entre plus : elle devient une « planète naine ».\n\nLe vote est serré : 237 voix pour, 157 contre. Le Système solaire passe à huit planètes.",
+    "image": null,
+    "source": {
+      "texte": "Union astronomique internationale",
+      "url": "https://www.iau.org/IAU/Iau/News/PR2006/iau-2006-general-assembly-resolution-votes.aspx"
+    },
+    "choix": [
+      {
+        "label": "Année suivante (2008)",
+        "vers": "espace-2008"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2008",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2008,
+    "titre": "SpaceX atteint l'orbite",
+    "statut": "verifie",
+    "texte": "28 septembre 2008. La fusée Falcon 1, de SpaceX, atteint l'orbite. C'est la première fusée développée et financée par une entreprise privée à y arriver.\n\nAprès trois échecs ! Les entreprises privées entrent dans la course à l'espace.",
+    "image": null,
+    "source": {
+      "texte": "NASA (chronologie 2008)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2023/03/sp4034.pdf"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2006)",
+        "vers": "espace-2006"
+      },
+      {
+        "label": "Année suivante (2009)",
+        "vers": "espace-2009"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2009",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2009,
+    "titre": "Kepler, chasseur de planètes",
+    "statut": "verifie",
+    "texte": "6 mars 2009. La NASA lance le télescope spatial Kepler. Sa mission : trouver des planètes autour d'autres étoiles, les exoplanètes.\n\nSa méthode : repérer la petite baisse de lumière quand une planète passe devant son étoile. Il en découvrira plus de 2 600 !",
+    "image": null,
+    "source": {
+      "texte": "NASA",
+      "url": "https://www.nasa.gov/history/10-years-ago-kepler-planet-finder-is-launched/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2008)",
+        "vers": "espace-2008"
+      },
+      {
+        "label": "Année suivante (2011)",
+        "vers": "espace-2011"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2011",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2011,
+    "titre": "Le dernier vol de la navette",
+    "statut": "verifie",
+    "texte": "21 juillet 2011. La navette spatiale américaine Atlantis se pose une dernière fois.\n\nFin d'un programme de 30 ans et 135 missions. Pendant des années, les astronautes américains partiront… à bord de fusées russes.",
+    "image": null,
+    "source": {
+      "texte": "ESA",
+      "url": "https://www.esa.int/ESA_Multimedia/Images/2011/07/Last_Space_Shuttle_mission_launch"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2009)",
+        "vers": "espace-2009"
+      },
+      {
+        "label": "Année suivante (2012)",
+        "vers": "espace-2012"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
     "id": "espace-2012",
     "type": "fiche",
     "salle": 6,
     "annee": 2012,
     "titre": "Le rover Curiosity",
     "statut": "verifie",
-    "texte": "2012. Le rover Curiosity se pose sur Mars ! Un robot, sur une autre planète.\n\nLa même année, Felix Baumgartner saute depuis la stratosphère.\n\nDeux ans plus tard, en 2014, le robot Philae, de la mission Rosetta, se pose sur une comète. Une comète ! On vise de plus en plus loin.",
+    "texte": "6 août 2012. Le rover Curiosity se pose sur Mars, dans le cratère Gale ! À bord, ChemCam, un instrument franco-américain qui analyse les roches au laser.\n\nLa même année, Felix Baumgartner saute en parachute depuis la stratosphère.",
     "image": {
       "src": "images/espace-2012.svg",
       "alt": "Le robot Curiosity, à six roues, sur le sol rocheux de Mars, dessiné en traits lumineux."
     },
     "source": {
       "texte": "CNES",
-      "url": "https://cnes.fr/projets/chemcam"
+      "url": "https://cnes.fr/actualites/10-ans-de-curiosity-quil-faut-retenir-de-mission"
     },
     "choix": [
       {
-        "label": "Regarder plus loin, en 2021",
+        "label": "Année précédente (2011)",
+        "vers": "espace-2011"
+      },
+      {
+        "label": "Année suivante (2014)",
+        "vers": "espace-2014"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2014",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2014,
+    "titre": "Philae sur une comète",
+    "statut": "verifie",
+    "texte": "12 novembre 2014. Le robot Philae, largué par la sonde européenne Rosetta, se pose sur la comète Tchouri. Une première !\n\nMais il rebondit et finit coincé de travers, à l'ombre. Le contact est perdu deux jours plus tard. Il aura quand même envoyé ses premières mesures.",
+    "image": null,
+    "source": {
+      "texte": "ESA",
+      "url": "https://www.esa.int/Space_in_Member_States/France/C_est_fait!_Le_module_Philae_de_Rosetta_a_atterri"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2012)",
+        "vers": "espace-2012"
+      },
+      {
+        "label": "Année suivante (2015)",
+        "vers": "espace-2015"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2015",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2015,
+    "titre": "Le visage de Pluton",
+    "statut": "verifie",
+    "texte": "14 juillet 2015. La sonde New Horizons survole Pluton, à environ 7 800 km de sa surface. On découvre enfin son visage.\n\nEn décembre, SpaceX réussit le premier atterrissage d'une fusée Falcon 9 après un vol orbital.",
+    "image": null,
+    "source": {
+      "texte": "ESA",
+      "url": "https://www.esa.int/Space_in_Member_States/France/Rendez-vous_historique_avec_Pluton"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2014)",
+        "vers": "espace-2014"
+      },
+      {
+        "label": "Année suivante (2016)",
+        "vers": "espace-2016"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2016",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2016,
+    "titre": "Thomas Pesquet dans l'ISS",
+    "statut": "verifie",
+    "texte": "17 novembre 2016. Thomas Pesquet décolle vers la Station spatiale internationale pour la mission Proxima.\n\nIl y reste jusqu'au 2 juin 2017 : 196 jours dans l'espace. Ses photos de la Terre font le tour du monde.",
+    "image": null,
+    "source": {
+      "texte": "ESA",
+      "url": "https://www.esa.int/Space_in_Member_States/France/Thomas_Pesquet_desamarrage_et_atterrissage"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2015)",
+        "vers": "espace-2015"
+      },
+      {
+        "label": "Année suivante (2018)",
+        "vers": "espace-2018"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2018",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2018,
+    "titre": "InSight écoute Mars",
+    "statut": "verifie",
+    "texte": "26 novembre 2018. L'atterrisseur InSight, de la NASA, se pose sur Mars. À bord : SEIS, un sismomètre français fourni par le CNES.\n\nSa mission : écouter les « tremblements de Mars » pour comprendre l'intérieur de la planète. Le 7 avril 2019, il détecte un séisme martien, une première !",
+    "image": null,
+    "source": {
+      "texte": "CNES",
+      "url": "https://cnes.fr/projets/insight"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2016)",
+        "vers": "espace-2016"
+      },
+      {
+        "label": "Année suivante (2019)",
+        "vers": "espace-2019"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2019",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2019,
+    "titre": "La face cachée de la Lune",
+    "statut": "verifie",
+    "texte": "3 janvier 2019. La sonde chinoise Chang'e 4 se pose sur la face cachée de la Lune : une première mondiale.\n\nDe là-bas, on ne voit pas la Terre. Un satellite relais, Queqiao, transmet donc ses messages.",
+    "image": null,
+    "source": {
+      "texte": "Futura Sciences",
+      "url": "https://www.futura-sciences.com/sciences/actualites/change-4-change-4-chine-reussit-premier-alunissage-face-cachee-lune-71278/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2018)",
+        "vers": "espace-2018"
+      },
+      {
+        "label": "Année suivante (2020)",
+        "vers": "espace-2020"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2020",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2020,
+    "titre": "Crew Dragon",
+    "statut": "verifie",
+    "texte": "30 mai 2020. Deux astronautes de la NASA décollent à bord de Crew Dragon, une capsule de l'entreprise SpaceX. C'est le premier vol habité d'une capsule privée.\n\nDepuis 2011, aucun astronaute n'était parti du sol américain.",
+    "image": null,
+    "source": {
+      "texte": "NASA",
+      "url": "https://www.nasa.gov/news-release/nasa-astronauts-launch-from-america-in-historic-test-flight-of-spacex-crew-dragon/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2019)",
+        "vers": "espace-2019"
+      },
+      {
+        "label": "Année suivante (2021)",
         "vers": "espace-2021"
       },
       {
@@ -883,23 +4657,79 @@
     "annee": 2021,
     "titre": "James Webb, Perseverance, Tiangong",
     "statut": "verifie",
-    "texte": "2021. Quelle année ! Le rover Perseverance et l'hélicoptère Ingenuity arrivent sur Mars. Un hélicoptère, sur Mars !\n\nLa Chine installe sa station spatiale, Tiangong. Et le télescope James Webb est lancé.\n\nTrois exploits en un an. Mes souvenirs, eux, partent en morceaux.",
+    "texte": "2021. Quelle année ! Le rover Perseverance et l'hélicoptère Ingenuity arrivent sur Mars. Un hélicoptère, sur Mars !\n\nLa Chine installe le premier module de sa station spatiale, Tiangong. Et le 25 décembre, une Ariane 5 lance le télescope James Webb depuis Kourou.",
     "image": {
       "src": "images/espace-2021.svg",
       "alt": "Le miroir doré du télescope James-Webb, fait de 18 hexagones, déplié devant un ciel étoilé."
     },
     "source": {
-      "texte": "ESA (lancement de James Webb, 25 décembre 2021)",
-      "url": "https://esa.int/Science_Exploration/Space_Science/Webb/Webb_liftoff_on_Ariane_5_to_unlock_secrets_of_the_Universe"
+      "texte": "ESA",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_liftoff_on_Ariane_5_to_unlock_secrets_of_the_Universe"
     },
     "choix": [
       {
-        "label": "Voir le retour vers la Lune, en 2026",
-        "vers": "espace-2026"
+        "label": "Année précédente (2020)",
+        "vers": "espace-2020"
       },
       {
-        "label": "Revoir Curiosity, en 2012",
-        "vers": "espace-2012"
+        "label": "Année suivante (2023)",
+        "vers": "espace-2023"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2023",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2023,
+    "titre": "L'Inde au pôle Sud de la Lune",
+    "statut": "verifie",
+    "texte": "23 août 2023. La sonde indienne Chandrayaan-3 se pose près du pôle Sud de la Lune.\n\nL'Inde devient le quatrième pays à se poser sur la Lune, et le premier près de son pôle Sud.",
+    "image": null,
+    "source": {
+      "texte": "ESA",
+      "url": "https://esa.int/Enabling_Support/Operations/India_s_Chandrayaan-3_successfully_lands_on_the_Moon"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2021)",
+        "vers": "espace-2021"
+      },
+      {
+        "label": "Année suivante (2024)",
+        "vers": "espace-2024"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2024",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2024,
+    "titre": "Ariane 6 et Starship",
+    "statut": "verifie",
+    "texte": "9 juillet 2024. Premier vol d'Ariane 6, la nouvelle fusée européenne, depuis Kourou.\n\nEn octobre, SpaceX rattrape le propulseur de sa fusée Starship avec les bras de sa tour de lancement. Une fusée attrapée au vol !",
+    "image": null,
+    "source": {
+      "texte": "ESA",
+      "url": "https://www.esa.int/Space_in_Member_States/France/Le_nouveau_lanceur_europeen_Ariane_6_a_pris_son_envol"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2023)",
+        "vers": "espace-2023"
+      },
+      {
+        "label": "Année suivante (2026)",
+        "vers": "espace-2026"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -922,7 +4752,71 @@
     },
     "choix": [
       {
-        "label": "Franchir le portail vers 2028",
+        "label": "Année précédente (2024)",
+        "vers": "espace-2024"
+      },
+      {
+        "label": "Année suivante (2027)",
+        "vers": "espace-2027"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2027",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2027,
+    "titre": "Artemis III",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier de la NASA.",
+    "texte": "2027. Artemis III ne se posera pas sur la Lune : ce sera un test de rendez-vous en orbite terrestre, avec les atterrisseurs de SpaceX et de Blue Origin.\n\nC'est prévu par la NASA. Un test avant le grand saut. Je me souviens du compte à rebours, pas de la suite.",
+    "image": null,
+    "source": {
+      "texte": "Cité de l'espace",
+      "url": "https://www.cite-espace.com/actualites-spatiales/artemis-iii-ne-sera-posera-pas-sur-la-lune/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2026)",
+        "vers": "espace-2026"
+      },
+      {
+        "label": "Année suivante (2027)",
+        "vers": "espace-2027-prive"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2027-prive",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2027,
+    "titre": "Les stations privées",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier des entreprises ; Haven-1 a déjà été repoussée.",
+    "texte": "2027. Haven-1, la première station spatiale privée, n'est plus attendue avant le premier trimestre. Le premier module d'Axiom doit suivre.\n\nC'est prévu, mais la date a déjà glissé. Des stations privées pour remplacer l'ISS ? C'est le pari.",
+    "image": null,
+    "source": {
+      "texte": "ISDC",
+      "url": "https://isdc.nss.org/?p=8768"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2027)",
+        "vers": "espace-2027"
+      },
+      {
+        "label": "Année suivante (2028)",
         "vers": "espace-2028"
       },
       {
@@ -938,7 +4832,9 @@
     "annee": 2028,
     "titre": "Artemis IV",
     "statut": "annonce",
-    "texte": "2028… Artemis IV. Les premiers humains sur la Lune depuis 1972. C'est l'objectif.\n\nAvant, en 2027, Artemis III ne se posera pas : ce sera un test de rendez-vous en orbite terrestre, avec les atterrisseurs de SpaceX et Blue Origin.\n\nEt la Chine ? Elle vise 2030 pour ses premiers taikonautes sur la Lune. Qui arrive en premier ? Brouillé.",
+    "prevision": "objectif",
+    "base": "Objectif de la NASA.",
+    "texte": "2028… Artemis IV. Les premiers humains sur la Lune depuis 1972. C'est l'objectif de la NASA.\n\nUn objectif, pas une date gravée dans la roche. Dans ma mémoire, je vois des traces de pas… mais je ne sais plus de quelle année.",
     "image": null,
     "source": {
       "texte": "Cité de l'espace",
@@ -946,7 +4842,37 @@
     },
     "choix": [
       {
-        "label": "Avancer jusqu'en 2030",
+        "label": "Année précédente (2027)",
+        "vers": "espace-2027-prive"
+      },
+      {
+        "label": "Année suivante (2029)",
+        "vers": "espace-2029"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2029",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2029,
+    "titre": "La répétition chinoise",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier annoncé par la Chine.",
+    "texte": "2029. La Chine prévoit un vol d'essai sans équipage vers la Lune : le vaisseau Mengzhou et l'atterrisseur Lanyue.\n\nC'est prévu. Une répétition générale avant d'envoyer des taikonautes.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2028)",
+        "vers": "espace-2028"
+      },
+      {
+        "label": "Année suivante (2030)",
         "vers": "espace-2030"
       },
       {
@@ -962,7 +4888,9 @@
     "annee": 2030,
     "titre": "La fin de l'ISS",
     "statut": "annonce",
-    "texte": "2030. La Station spatiale internationale doit être désorbitée au-dessus du Pacifique. En 2026, elle était habitée sans interruption depuis 25 ans.\n\nLa première station privée, Haven-1, n'est plus attendue avant le premier trimestre 2027.\n\nEt vers 2030–2031, les sondes Europa Clipper et JUICE doivent arriver autour de Jupiter.",
+    "prevision": "prevu",
+    "base": "Calendrier de la NASA et de ses partenaires.",
+    "texte": "2030. La Station spatiale internationale doit être désorbitée au-dessus du Pacifique. En 2026, elle était habitée sans interruption depuis 25 ans.\n\nC'est prévu. La voir plonger dans l'océan… j'en ai un souvenir flou, presque triste.",
     "image": null,
     "source": {
       "texte": "ISDC",
@@ -970,7 +4898,67 @@
     },
     "choix": [
       {
-        "label": "Attends… un souvenir revient",
+        "label": "Année précédente (2029)",
+        "vers": "espace-2029"
+      },
+      {
+        "label": "Année suivante (2030)",
+        "vers": "espace-2030-chine"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2030-chine",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2030,
+    "titre": "Des taikonautes sur la Lune ?",
+    "statut": "annonce",
+    "prevision": "objectif",
+    "base": "Objectif annoncé par la Chine.",
+    "texte": "2030. Les premiers taikonautes chinois sur la Lune ? C'est l'objectif de la Chine.\n\nEt la course avec Artemis IV ? Qui arrive en premier… Ce souvenir-là est brouillé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "espace-2030"
+      },
+      {
+        "label": "Année suivante (2030)",
+        "vers": "espace-2030-lunes"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2030-lunes",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2030,
+    "titre": "Rendez-vous avec Jupiter",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier de la NASA et de l'ESA.",
+    "texte": "2030–2031. Les sondes Europa Clipper, de la NASA, et JUICE, de l'ESA, doivent arriver autour de Jupiter.\n\nLeur cible : les lunes glacées, comme Europe, qui cachent peut-être un océan sous la glace. C'est prévu. Le voyage est long.",
+    "image": null,
+    "source": {
+      "texte": "ISDC",
+      "url": "https://isdc.nss.org/?p=8768"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "espace-2030-chine"
+      },
+      {
+        "label": "Année suivante (2030)",
         "vers": "espace-2041"
       },
       {
@@ -986,15 +4974,227 @@
     "annee": 2030,
     "titre": "Une base sur la Lune ?",
     "statut": "annonce",
-    "texte": "Attends… ça revient. Une base sur la Lune, habitée en permanence. Des missions vers la Lune chaque année.\n\nC'est un scénario pour les années 2030. Pas de date officielle.\n\nEt des humains sur Mars ? Peut-être dans les années 2030 ou 2040. Scénario aussi. Je revois la Terre, toute petite, posée sur l'horizon. Le reste est flou. Vite, retiens-le pour moi !",
+    "prevision": "scenario",
+    "base": "Scénario sans date officielle.",
+    "texte": "Attends… ça revient. Une base sur la Lune, habitée en permanence. Des missions vers la Lune chaque année.\n\nC'est un scénario pour les années 2030. Pas de date officielle.\n\nEt des humains sur Mars ? Peut-être dans les années 2030 ou 2040. Scénario aussi. Je revois la Terre, toute petite, posée sur l'horizon. Le reste est flou. Vite, retiens-le pour moi !\n\nEt de 2031 à 2032 ? Ce souvenir-là s'est effacé.",
     "image": {
       "src": "images/espace-2041.svg",
       "alt": "Des modules de base lunaire au bord d'un cratère, avec la Terre basse sur l'horizon."
     },
     "choix": [
       {
-        "label": "Recommencer la salle depuis 2012",
-        "vers": "espace-2012"
+        "label": "Année précédente (2030)",
+        "vers": "espace-2030-lunes"
+      },
+      {
+        "label": "Année suivante (2033)",
+        "vers": "espace-2033"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2033",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2033,
+    "titre": "La Chine vers Mars ?",
+    "statut": "annonce",
+    "prevision": "objectif",
+    "base": "Annonce officielle ; les plans récents parlent plutôt d'une exploration habitée vers 2050.",
+    "texte": "2033. Les premiers vols habités vers Mars : c'est l'objectif annoncé par la Chine en 2021.\n\nMais les plans plus récents parlent plutôt d'une exploration habitée vers 2050. Alors 2033 ? J'en doute fort.",
+    "image": null,
+    "source": {
+      "texte": "Next",
+      "url": "https://next.ink/article/47550/les-fortes-ambitions-chine-pour-mars-aller-retour-fin-2030-missions-habitees-des-2033"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "espace-2041"
+      },
+      {
+        "label": "Année suivante (2034)",
+        "vers": "espace-2034"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2034",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2034,
+    "titre": "Dragonfly sur Titan",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Lancement prévu en juillet 2028.",
+    "texte": "2034. Le drone Dragonfly, de la NASA avec le CNES, doit arriver sur Titan, la plus grande lune de Saturne.\n\nUn drone qui vole sur une autre lune ! Son lancement est prévu en juillet 2028. Prévu… je croise les doigts.",
+    "image": null,
+    "source": {
+      "texte": "CNES",
+      "url": "https://cnes.fr/projets/dragonfly"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2033)",
+        "vers": "espace-2033"
+      },
+      {
+        "label": "Année suivante (2035)",
+        "vers": "espace-2035"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2035",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2035,
+    "titre": "Une base chinoise sur la Lune",
+    "statut": "annonce",
+    "prevision": "objectif",
+    "base": "Plan chinois : base en 2035, modèle étendu vers 2050.",
+    "texte": "Vers 2035. La Chine vise la version de base de sa station de recherche lunaire internationale, au pôle Sud de la Lune.\n\nC'est un objectif du plan chinois. Je revois des modules gris sur la poussière lunaire… ou était-ce une maquette ?\n\nEt 2036 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "People's Daily (Xinhua)",
+      "url": "https://en.people.cn/n3/2024/0905/c90000-20215634.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2034)",
+        "vers": "espace-2034"
+      },
+      {
+        "label": "Année suivante (2037)",
+        "vers": "espace-2037"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2037",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2037,
+    "titre": "NewAthena",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Date de lancement envisagée par l'ESA : début 2037.",
+    "texte": "2037. L'ESA envisage de lancer NewAthena, le plus grand télescope à rayons X de l'histoire.\n\nDate de lancement envisagée : début 2037. Envisagée, donc pas encore certaine.\n\nEt de 2038 à 2039 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "ESA",
+      "url": "https://www.cosmos.esa.int/web/athena/schedule"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2035)",
+        "vers": "espace-2035"
+      },
+      {
+        "label": "Année suivante (2040)",
+        "vers": "espace-2040"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2040",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2040,
+    "titre": "La base lunaire s'agrandit",
+    "statut": "annonce",
+    "prevision": "objectif",
+    "base": "Base au pôle Sud en 2035, agrandie d'ici 2040.",
+    "texte": "Vers 2040. La Chine agrandit sa base lunaire.\n\nC'est un objectif : une base au pôle Sud en 2035, agrandie d'ici 2040. Mon souvenir s'arrête là.\n\nEt 2041 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Malay Mail (AFP)",
+      "url": "https://www.malaymail.com/news/life/2026/03/27/project-921-china-challenges-us-space-supremacy-with-plans-for-lunar-base-and-mars-mission/213987"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2037)",
+        "vers": "espace-2037"
+      },
+      {
+        "label": "Année suivante (2042)",
+        "vers": "espace-2042"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2042",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2042,
+    "titre": "Cap sur Encelade",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Lancement visé au début des années 2040 ; Encelade est la cible prioritaire.",
+    "texte": "Vers 2042, au début des années 2040. L'Europe lancerait une grande mission vers Encelade, une lune de Saturne, pour chercher des signes de vie.\n\nC'est le projet recommandé par un comité d'experts de l'ESA. Un lancement visé, pas encore construit.\n\nEt de 2043 à 2044 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "ESA (comité d'experts Voyage 2050)",
+      "url": "https://europeanspaceflight.com/wp-content/uploads/2024/04/ESA_L4_Expert_Committee_report_Voyage_2050_Moons_of_the_Giant_Planets.pdf"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2040)",
+        "vers": "espace-2040"
+      },
+      {
+        "label": "Année suivante (2045)",
+        "vers": "espace-2045"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-espace"
+      }
+    ]
+  },
+  {
+    "id": "espace-2045",
+    "type": "fiche",
+    "salle": 6,
+    "annee": 2045,
+    "titre": "Des humains autour de Mars ?",
+    "statut": "annonce",
+    "prevision": "scenario",
+    "base": "Les documents chinois visent une « exploration habitée de Mars vers 2050 ».",
+    "texte": "Vers 2045–2050. Les premiers équipages autour de Mars ?\n\nC'est un scénario : celui que les analystes jugent le plus réaliste. Les documents chinois visent une « exploration habitée de Mars vers 2050 ». De là où je viens… je ne sais plus.\n\nEt 2046 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "The Space Review",
+      "url": "https://thespacereview.com/article/4978/1"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2042)",
+        "vers": "espace-2042"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -1017,7 +5217,7 @@
     "choix": [
       {
         "label": "Remonter en 2006",
-        "vers": "espace-2012"
+        "vers": "espace-2006"
       },
       {
         "label": "Voir 2026",
@@ -1025,11 +5225,35 @@
       },
       {
         "label": "Portail vers 2046",
-        "vers": "espace-2028"
+        "vers": "espace-2027"
       },
       {
         "label": "Revenir au hall du musée",
         "vers": "accueil"
+      }
+    ]
+  },
+  {
+    "id": "energie-2006",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2006,
+    "titre": "Une vérité qui dérange",
+    "statut": "verifie",
+    "texte": "2006. Le film d'Al Gore, Une vérité qui dérange, fait découvrir le réchauffement climatique au grand public.\n\nEn 2007, Al Gore partage le prix Nobel de la paix avec le GIEC, le groupe d'experts du climat de l'ONU.",
+    "image": null,
+    "source": {
+      "texte": "Fondation Nobel",
+      "url": "https://www.nobelprize.org/prizes/peace/2007/press-release/"
+    },
+    "choix": [
+      {
+        "label": "Année suivante (2007)",
+        "vers": "energie-2007"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
       }
     ]
   },
@@ -1040,15 +5264,383 @@
     "annee": 2007,
     "titre": "Le record du TGV",
     "statut": "verifie",
-    "texte": "2007. Le TGV bat le record du monde de vitesse sur rail : 574,8 km/h !\n\nLa même année, Paris lance Vélib'. Et en 2008, Tesla sort sa première voiture, le Roadster.\n\nAller plus vite, rouler autrement. Ça bouge dans les transports. Moi, je cherche encore où j'ai garé mes souvenirs.",
+    "texte": "3 avril 2007. Le TGV bat le record du monde de vitesse sur rail : 574,8 km/h !\n\nLa même année, Paris lance Vélib', ses vélos en libre-service.\n\nAller plus vite, rouler autrement. Ça bouge dans les transports.",
     "image": null,
     "source": {
-      "texte": "Alstom (record du 3 avril 2007)",
-      "url": "https://www.alstom.com/fr/press-releases-news/2007/4/574-8-km-h-nouveau-record-du-monde-etabli-a-13h13-le-3-avril-2007-20070403"
+      "texte": "Groupe SNCF",
+      "url": "https://www.groupe-sncf.com/fr/groupe/patrimoine-archives/histoire-tgv"
     },
     "choix": [
       {
-        "label": "Avancer jusqu'en 2026",
+        "label": "Année précédente (2006)",
+        "vers": "energie-2006"
+      },
+      {
+        "label": "Année suivante (2008)",
+        "vers": "energie-2008"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2008",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2008,
+    "titre": "Le Tesla Roadster",
+    "statut": "verifie",
+    "texte": "17 mars 2008. Tesla lance la production de sa première voiture : le Roadster, une voiture de sport 100 % électrique.\n\nPeu d'exemplaires, un prix très élevé… mais une idée qui fera du chemin : l'électrique peut faire rêver.",
+    "image": null,
+    "source": {
+      "texte": "Tesla",
+      "url": "https://ir.tesla.com/press-release/tesla-motors-begins-regular-production-2008-tesla-roadster"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2007)",
+        "vers": "energie-2007"
+      },
+      {
+        "label": "Année suivante (2009)",
+        "vers": "energie-2009"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2009",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2009,
+    "titre": "L'échec de Copenhague",
+    "statut": "verifie",
+    "texte": "Décembre 2009. La COP15, à Copenhague, devait aboutir à un grand accord sur le climat.\n\nÉchec : la conférence se contente de « prendre note » d'un texte qui n'oblige personne. Il faudra attendre six ans, et Paris.",
+    "image": null,
+    "source": {
+      "texte": "franceinfo",
+      "url": "https://www.franceinfo.fr/environnement/la-conference-sur-le-climat-a-pris-note-samedi-matin-de-l-accord-contre-le-rechauffement-climatique-conclu-la-veille_231713.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2008)",
+        "vers": "energie-2008"
+      },
+      {
+        "label": "Année suivante (2010)",
+        "vers": "energie-2010"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2010",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2010,
+    "titre": "La tempête Xynthia",
+    "statut": "verifie",
+    "texte": "Nuit du 27 au 28 février 2010. La tempête Xynthia, avec de grandes marées, provoque des submersions marines exceptionnelles en Vendée et en Charente-Maritime.\n\n47 morts en France. Chez nous, on s'en souvient. Depuis, on réfléchit autrement à l'endroit où l'on construit, près de la mer.",
+    "image": null,
+    "source": {
+      "texte": "Météo-France",
+      "url": "https://meteofrance.com/actualites-et-dossiers/magazine/nuit-du-27-au-28-fevrier-2010-xynthia"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2009)",
+        "vers": "energie-2009"
+      },
+      {
+        "label": "Année suivante (2011)",
+        "vers": "energie-2011"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2011",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2011,
+    "titre": "Fukushima",
+    "statut": "verifie",
+    "texte": "11 mars 2011. Au Japon, un séisme de magnitude 9 puis un tsunami frappent la centrale nucléaire de Fukushima Daiichi. Les cœurs de trois réacteurs fondent en partie.\n\nL'accident est classé au niveau 7, le plus grave de l'échelle internationale.",
+    "image": null,
+    "source": {
+      "texte": "IRSN (aujourd'hui ASNR)",
+      "url": "https://recherche-expertise.asnr.fr/savoir-comprendre/crise/accident-fukushima-daiichi-japon-2011"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2010)",
+        "vers": "energie-2010"
+      },
+      {
+        "label": "Année suivante (2013)",
+        "vers": "energie-2013"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2013",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2013,
+    "titre": "Le GIEC est formel",
+    "statut": "verifie",
+    "texte": "Septembre 2013. Le GIEC juge « extrêmement probable » que l'activité humaine soit la cause principale du réchauffement observé depuis les années 1950.\n\n« Extrêmement probable », dans la langue du GIEC, c'est au moins 95 % de chances.",
+    "image": null,
+    "source": {
+      "texte": "GIEC",
+      "url": "https://archive.ipcc.ch/news_and_events/docs/ar5/press_release_ar5_wgi_fr.pdf"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2011)",
+        "vers": "energie-2011"
+      },
+      {
+        "label": "Année suivante (2015)",
+        "vers": "energie-2015"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2015",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2015,
+    "titre": "L'accord de Paris",
+    "statut": "verifie",
+    "texte": "12 décembre 2015. À Paris, la COP21 adopte l'accord de Paris. Objectif : limiter le réchauffement bien en dessous de 2 °C, et poursuivre les efforts pour 1,5 °C.\n\nPresque tous les pays du monde l'adoptent. Le plus dur reste à faire : tenir parole.",
+    "image": null,
+    "source": {
+      "texte": "ONU",
+      "url": "https://www.un.org/fr/climatechange/paris-agreement"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2013)",
+        "vers": "energie-2013"
+      },
+      {
+        "label": "Année suivante (2016)",
+        "vers": "energie-2016"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2016",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2016,
+    "titre": "L'accord de Paris en vigueur",
+    "statut": "verifie",
+    "texte": "4 novembre 2016. L'accord de Paris sur le climat entre en vigueur, moins d'un an après son adoption.\n\nTrès rapide, pour un traité international. Chaque pays doit maintenant présenter ses objectifs.",
+    "image": null,
+    "source": {
+      "texte": "CCNUCC (ONU)",
+      "url": "https://unfccc.int/fr/a-propos-des-ndcs/l-accord-de-paris"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2015)",
+        "vers": "energie-2015"
+      },
+      {
+        "label": "Année suivante (2018)",
+        "vers": "energie-2018"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2018",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2018,
+    "titre": "Les gilets jaunes",
+    "statut": "verifie",
+    "texte": "17 novembre 2018. Environ 282 000 personnes manifestent en France contre la hausse des taxes sur les carburants : c'est le début du mouvement des « gilets jaunes ».\n\nLe gouvernement renonce à une nouvelle hausse de la taxe carbone. Climat et pouvoir d'achat : comment concilier les deux ?",
+    "image": null,
+    "source": {
+      "texte": "franceinfo",
+      "url": "https://www.franceinfo.fr/economie/transports/mobilisation-du-17-novembre/direct-les-gilets-jaunes-ont-debute-les-blocages-du-17-novembre-contre-la-hausse-des-prix-des-carburants_3039047.html"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2016)",
+        "vers": "energie-2016"
+      },
+      {
+        "label": "Année suivante (2019)",
+        "vers": "energie-2019"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2019",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2019,
+    "titre": "Les funérailles d'un glacier",
+    "statut": "verifie",
+    "texte": "18 août 2019. En Islande, des scientifiques et des habitants organisent des « funérailles » pour un glacier, l'Okjökull, déclaré mort en 2014.\n\nUne plaque, « Lettre au futur », prévient : tous les glaciers islandais pourraient suivre le même chemin dans les 200 prochaines années.",
+    "image": null,
+    "source": {
+      "texte": "NASA Earth Observatory",
+      "url": "https://earthobservatory.nasa.gov/images/145439/okjokull-remembered"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2018)",
+        "vers": "energie-2018"
+      },
+      {
+        "label": "Année suivante (2020)",
+        "vers": "energie-2020"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2020",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2020,
+    "titre": "Fessenheim s'arrête",
+    "statut": "verifie",
+    "texte": "29 juin 2020. Le second réacteur de la centrale nucléaire de Fessenheim, en Alsace, est arrêté. Le premier l'avait été le 22 février.\n\nC'était la plus ancienne centrale nucléaire française en service.",
+    "image": null,
+    "source": {
+      "texte": "Ministère de la Transition écologique",
+      "url": "https://www.ecologie.gouv.fr/arret-du-second-reacteur-centrale-nucleaire-fessenheim-gouvernement-pleinement-mobilise-aupres-des"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2019)",
+        "vers": "energie-2019"
+      },
+      {
+        "label": "Année suivante (2022)",
+        "vers": "energie-2022"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2022",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2022,
+    "titre": "Le premier éolien en mer",
+    "statut": "verifie",
+    "texte": "2022. La guerre en Ukraine provoque une crise de l'énergie en Europe : les prix du gaz et de l'électricité s'envolent.\n\nLe 23 novembre, au large de Saint-Nazaire, les 80 éoliennes du premier parc éolien en mer français sont toutes raccordées au réseau.",
+    "image": null,
+    "source": {
+      "texte": "EDF",
+      "url": "https://www.edf.fr/sites/groupe/files/2022-11/cp_20221123_inauguration_saint_nazaire_vf.pdf"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2020)",
+        "vers": "energie-2020"
+      },
+      {
+        "label": "Année suivante (2023)",
+        "vers": "energie-2023"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2023",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2023,
+    "titre": "La COP28",
+    "statut": "verifie",
+    "texte": "13 décembre 2023, à Dubaï. Pour la première fois, une COP appelle à « s'éloigner » des combustibles fossiles.\n\nPas d'« élimination progressive », comme le demandaient de nombreux pays. Mais un premier pas, écrit noir sur blanc.",
+    "image": null,
+    "source": {
+      "texte": "ONU Info",
+      "url": "https://news.un.org/fr/story/2023/12/1141597"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2022)",
+        "vers": "energie-2022"
+      },
+      {
+        "label": "Année suivante (2024)",
+        "vers": "energie-2024"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2024",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2024,
+    "titre": "Au-delà de +1,5 °C",
+    "statut": "verifie",
+    "texte": "2024. Première année où la Terre dépasse +1,5 °C par rapport à l'ère préindustrielle : +1,60 °C selon Copernicus.\n\nUne seule année ne suffit pas à rater l'accord de Paris : il se juge sur 20 ans.\n\nLe 21 décembre, l'EPR de Flamanville est raccordé au réseau, avec douze ans de retard.",
+    "image": null,
+    "source": {
+      "texte": "Copernicus",
+      "url": "https://climate.copernicus.eu/copernicus-2024-first-year-exceed-15degc-above-pre-industrial-level"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2023)",
+        "vers": "energie-2023"
+      },
+      {
+        "label": "Année suivante (2026)",
         "vers": "energie-2026"
       },
       {
@@ -1072,7 +5664,11 @@
     },
     "choix": [
       {
-        "label": "Voir l'éolien au large d'Oléron",
+        "label": "Année précédente (2024)",
+        "vers": "energie-2024"
+      },
+      {
+        "label": "Année suivante (2026)",
         "vers": "energie-2026-oleron"
       },
       {
@@ -1100,7 +5696,179 @@
     },
     "choix": [
       {
-        "label": "Portail vers 2038 : l'EPR2",
+        "label": "Année précédente (2026)",
+        "vers": "energie-2026"
+      },
+      {
+        "label": "Année suivante (2027)",
+        "vers": "energie-2027"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2027",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2027,
+    "titre": "Oléron : les constructeurs",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Calendrier de l'appel d'offres de l'État.",
+    "texte": "Mars 2027. Le choix des constructeurs du parc éolien en mer Oléron 1, au large de chez nous, est prévu.\n\nLe premier appel d'offres n'avait eu aucun candidat. Cette fois ? Je ne m'en souviens pas.\n\nEt de 2028 à 2029 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Préfecture de région Nouvelle-Aquitaine",
+      "url": "https://www.prefectures-regions.gouv.fr/nouvelle-aquitaine/Grands-dossiers/L-eolien-en-mer-sur-la-facade-Sud-Atlantique"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2026)",
+        "vers": "energie-2026-oleron"
+      },
+      {
+        "label": "Année suivante (2030)",
+        "vers": "energie-2030"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2030",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2030,
+    "titre": "−55 % d'émissions",
+    "statut": "annonce",
+    "prevision": "objectif",
+    "base": "Objectif fixé par l'Union européenne.",
+    "texte": "2030. L'objectif européen : −55 % d'émissions de gaz à effet de serre par rapport à 1990.\n\nC'est un objectif fixé. Atteint ou pas ? Mes souvenirs de chiffres sont flous. Il faudra vérifier dans les bilans officiels.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2027)",
+        "vers": "energie-2027"
+      },
+      {
+        "label": "Année suivante (2030)",
+        "vers": "energie-2030-seuil"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2030-seuil",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2030,
+    "titre": "Au-delà de +1,5 °C pour de bon ?",
+    "statut": "annonce",
+    "prevision": "scenario",
+    "base": "Scénario probable ; le seuil se mesure sur 20 ans.",
+    "texte": "Les années 2030–2040. Un réchauffement durable au-delà de +1,5 °C, en moyenne sur 20 ans.\n\nC'est un scénario jugé probable. L'accord de Paris cherchait à l'éviter. Pour le savoir, il faudra une vingtaine d'années de mesures.\n\nEt 2031 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "energie-2030"
+      },
+      {
+        "label": "Année suivante (2032)",
+        "vers": "energie-2032"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2032",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2032,
+    "titre": "+1,5 °C atteint",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "GIEC : quel que soit le scénario, +1,5 °C atteint dès le début des années 2030.",
+    "texte": "Vers 2032, au début des années 2030. Le réchauffement mondial moyen atteindrait +1,5 °C, en moyenne sur 20 ans.\n\nC'est une prévision du GIEC : quel que soit le scénario, +1,5 °C est atteint dès le début des années 2030.\n\nEt de 2033 à 2034 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Ministère de la Transition écologique (synthèse du GIEC)",
+      "url": "https://www.ecologie.gouv.fr/actualites/publication-du-6e-rapport-synthese-du-giec"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2030)",
+        "vers": "energie-2030-seuil"
+      },
+      {
+        "label": "Année suivante (2035)",
+        "vers": "energie-2035"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2035",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2035,
+    "titre": "La fin des voitures thermiques ?",
+    "statut": "annonce",
+    "prevision": "incertain",
+    "base": "Règle européenne en révision en 2026.",
+    "texte": "2035. La fin, ou une forte réduction, des ventes de voitures thermiques neuves en Europe.\n\nIncertain : la règle était en révision en 2026. Fin complète ou exceptions ? Ma mémoire hésite.\n\nEt 2036 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2032)",
+        "vers": "energie-2032"
+      },
+      {
+        "label": "Année suivante (2037)",
+        "vers": "energie-2037"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2037",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2037,
+    "titre": "Les éoliennes d'Oléron",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Date repoussée de 2032 à 2037.",
+    "texte": "2037. Le parc éolien en mer Oléron 1, 1,2 GW, doit entrer en service au large de la Charente-Maritime.\n\nC'est prévu, mais la date a déjà été repoussée de 2032 à 2037. Et des associations contestent le projet. Je vois des éoliennes à l'horizon… ou des nuages ?",
+    "image": null,
+    "source": {
+      "texte": "DREAL Nouvelle-Aquitaine",
+      "url": "https://www.dirm.sud-atlantique.developpement-durable.gouv.fr/IMG/pdf/point_no1_-_actualites_eolien_en_mer.pdf"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2035)",
+        "vers": "energie-2035"
+      },
+      {
+        "label": "Année suivante (2038)",
         "vers": "energie-2038"
       },
       {
@@ -1116,7 +5884,9 @@
     "annee": 2038,
     "titre": "Le premier EPR2",
     "statut": "annonce",
-    "texte": "2038. Le premier réacteur EPR2 doit démarrer à Penly. EDF en prévoit six, à Penly, Gravelines et Bugey, pour un coût estimé à 72,8 milliards d'euros.\n\nLa décision finale d'investissement était attendue fin 2026. Prévu, donc. Pas encore construit.\n\nEt en 2039, ITER doit passer au deutérium-tritium. Tu veux voir ?",
+    "prevision": "prevu",
+    "base": "Calendrier d'EDF ; décision finale d'investissement attendue fin 2026.",
+    "texte": "2038. Le premier réacteur EPR2 doit démarrer à Penly. EDF en prévoit six, à Penly, Gravelines et Bugey, pour un coût estimé à 72,8 milliards d'euros.\n\nLa décision finale d'investissement était attendue fin 2026. Prévu, donc. Pas encore construit.\n\nEt en 2039, ITER doit passer au deutérium-tritium. Tu veux voir ?\n\nEt 2039 ? Ce souvenir-là s'est effacé.",
     "image": null,
     "source": {
       "texte": "EDF",
@@ -1124,12 +5894,16 @@
     },
     "choix": [
       {
-        "label": "Voir ITER, en salle 1",
-        "vers": "physique-2034"
+        "label": "Année précédente (2037)",
+        "vers": "energie-2037"
       },
       {
-        "label": "Avancer vers 2040",
+        "label": "Année suivante (2040)",
         "vers": "energie-2040"
+      },
+      {
+        "label": "Voir ITER en 2039, salle 1",
+        "vers": "physique-2039"
       },
       {
         "label": "Retour à l'entrée de la salle",
@@ -1144,9 +5918,131 @@
     "annee": 2040,
     "titre": "La couche d'ozone réparée ?",
     "statut": "annonce",
-    "texte": "Vers 2040, la couche d'ozone doit revenir à son niveau de 1980, hors pôles. C'est prévu.\n\nLe reste est plus flou. Un réchauffement durable au-delà de +1,5 °C, en moyenne sur 20 ans, dans les années 2030–2040 ? Un scénario. La neutralité carbone de l'UE et de la France ? Un objectif pour 2050.\n\nEst-ce qu'on y arrive ? Je ne m'en souviens pas. À vous de jouer.",
+    "prevision": "prevu",
+    "base": "Prévision des experts de l'ONU.",
+    "texte": "Vers 2040, la couche d'ozone doit revenir à son niveau de 1980, hors pôles. C'est une prévision de l'ONU.\n\nUne bonne nouvelle : en 1987, le protocole de Montréal a organisé l'arrêt des gaz qui la détruisaient. Un accord mondial qui marche.",
     "image": null,
     "choix": [
+      {
+        "label": "Année précédente (2038)",
+        "vers": "energie-2038"
+      },
+      {
+        "label": "Année suivante (2040)",
+        "vers": "energie-2040-ue"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2040-ue",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2040,
+    "titre": "−90 % d'émissions ?",
+    "statut": "annonce",
+    "prevision": "incertain",
+    "base": "Objectif européen en discussion en 2026.",
+    "texte": "2040. Un objectif européen intermédiaire, autour de −90 % d'émissions ?\n\nIl était encore en discussion en 2026. Incertain, donc. Moi, je ne me souviens que des débats.\n\nEt 2041 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "choix": [
+      {
+        "label": "Année précédente (2040)",
+        "vers": "energie-2040"
+      },
+      {
+        "label": "Année suivante (2042)",
+        "vers": "energie-2042"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2042",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2042,
+    "titre": "Les EPR2 de Gravelines",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Six EPR2 mis en service entre 2038 et 2044, tous les 12 à 18 mois.",
+    "texte": "Vers 2042. Les EPR2 de Gravelines, dans le Nord, doivent entrer en service.\n\nC'est le calendrier prévu : six EPR2 mis en service entre 2038 et 2044, un tous les 12 à 18 mois. Si le premier prend du retard, les suivants aussi.\n\nEt 2043 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Next",
+      "url": "https://next.ink/brief_article/leurope-enquete-sur-le-financement-des-six-nouveaux-reacteurs-nucleaires-epr2/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2040)",
+        "vers": "energie-2040-ue"
+      },
+      {
+        "label": "Année suivante (2044)",
+        "vers": "energie-2044"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2044",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2044,
+    "titre": "Le dernier EPR2",
+    "statut": "annonce",
+    "prevision": "prevu",
+    "base": "Même calendrier ; la construction au Bugey a été suspendue par la justice, ce qui peut la retarder.",
+    "texte": "Vers 2044. Le dernier des six EPR2 doit entrer en service, au Bugey, dans l'Ain.\n\nC'est le même calendrier. Mais la construction au Bugey a été suspendue par la justice : ça peut la retarder.\n\nEt 2045 ? Ce souvenir-là s'est effacé.",
+    "image": null,
+    "source": {
+      "texte": "Next",
+      "url": "https://next.ink/brief_article/leurope-enquete-sur-le-financement-des-six-nouveaux-reacteurs-nucleaires-epr2/"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2042)",
+        "vers": "energie-2042"
+      },
+      {
+        "label": "Année suivante (2046)",
+        "vers": "energie-2046"
+      },
+      {
+        "label": "Retour à l'entrée de la salle",
+        "vers": "salle-energie"
+      }
+    ]
+  },
+  {
+    "id": "energie-2046",
+    "type": "fiche",
+    "salle": 7,
+    "annee": 2046,
+    "titre": "Une France à +2,7 °C ?",
+    "statut": "annonce",
+    "prevision": "prevision",
+    "base": "Trajectoire officielle d'adaptation : +2 °C en 2030, +2,7 °C en 2050, +4 °C en 2100 pour la France.",
+    "texte": "Vers 2046. La France approche +2,7 °C de réchauffement ; le monde, +2 °C.\n\nC'est la trajectoire d'adaptation officielle de la France : elle s'y prépare, sans la souhaiter.\n\nEt 2050 ? La neutralité carbone de l'UE et de la France, et 45 GW d'éolien en mer en France. Des objectifs, pas des souvenirs.",
+    "image": null,
+    "source": {
+      "texte": "Ministère de la Transition écologique (TRACC)",
+      "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/27012026_DP_TRACC.pdf"
+    },
+    "choix": [
+      {
+        "label": "Année précédente (2044)",
+        "vers": "energie-2044"
+      },
       {
         "label": "Retour à l'entrée de la salle",
         "vers": "salle-energie"
@@ -1168,7 +6064,7 @@
     "choix": [
       {
         "label": "Remonter en 2006",
-        "vers": "energie-2007"
+        "vers": "energie-2006"
       },
       {
         "label": "Voir 2026",
@@ -1176,7 +6072,7 @@
       },
       {
         "label": "Portail vers 2046",
-        "vers": "energie-2038"
+        "vers": "energie-2027"
       },
       {
         "label": "Revenir au hall du musée",

@@ -9,6 +9,9 @@
      source  (facultatif) texte, ou { "texte": "…", "url": "https://…" }
      statut  (facultatif) "verifie" ou "annonce" ; à défaut : « Annoncé »
              après 2026, « Vérifié » jusqu'en 2026
+     prevision (fiches futures) type de prévision : remplace « Annoncé »
+             dans le badge (« Prévu », « Objectif », « Scénario »…)
+     base    (fiches futures) sur quoi repose la date : ligne sous la source
 
    Une page du futur pas encore ouverte arrive « corrompue » : les blocs à
    décoder sont renvoyés dans aRestaurer (voir corruption.js).
@@ -22,6 +25,17 @@ const STATUTS = {
   verifie: { libelle: 'Vérifié', explication: 'fait vérifié' },
   annonce: { libelle: 'Annoncé', explication: 'annoncé, pas encore réalisé' },
   'a-verifier': { libelle: 'À vérifier', explication: 'source encore à confirmer' },
+};
+
+/** Fiches futures : le badge dit de quel genre de prévision il s'agit (champ "prevision"). */
+const PREVISIONS = {
+  prevu: 'Prévu',
+  objectif: 'Objectif',
+  prevision: 'Prévision',
+  scenario: 'Scénario',
+  incertain: 'Incertain',
+  question_ouverte: 'Question ouverte',
+  en_cours: 'En cours',
 };
 
 /** Statut d'une page : champ "statut", sinon déduit de l'année. */
@@ -67,7 +81,8 @@ export function creerFiche(page, { nomSalle, corrompue }) {
   if (corrompue) aRestaurer.push(date);
   const statut = statutDe(page);
   const badge = creer('span', `badge badge-${statut}`);
-  badge.append(creerDecoratif('span', 'badge-icone', { verifie: '✓', 'a-verifier': '?' }[statut] ?? '◇'), STATUTS[statut].libelle);
+  badge.append(creerDecoratif('span', 'badge-icone', { verifie: '✓', 'a-verifier': '?' }[statut] ?? '◇'),
+    (statut === 'annonce' && PREVISIONS[page.prevision]) || STATUTS[statut].libelle);
   meta.append(creer('span', 'sr-only', 'Année '), date, separateur(), creer('span', 'sr-only', 'Statut : '), badge);
 
   entete.append(reference, titre, meta);
@@ -105,6 +120,12 @@ export function creerFiche(page, { nomSalle, corrompue }) {
   // --- Source
   const source = creerSource(page.source);
   if (source) fiche.append(source);
+  // --- Sur quoi repose la date (fiches futures, champ "base")
+  if (page.base) {
+    const base = creer('p', 'fiche-source');
+    base.append(creer('span', 'fiche-source-libelle', 'Sur quoi repose cette date : '), page.base);
+    fiche.append(base);
+  }
 
   return { element: fiche, aRestaurer };
 }
