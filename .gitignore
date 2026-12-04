@@ -3,3 +3,6 @@ node_modules/
 .vercel/
 prive/
 rendus/
+__pycache__/
+*.pyc
+venv/

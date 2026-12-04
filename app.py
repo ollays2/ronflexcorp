@@ -85,4 +85,6 @@ def introuvable(_erreur):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Ecoute sur toutes les adresses du serveur. Garder debug=False : le debogueur
+    # accessible sur le reseau permettrait d'executer du code a distance.
+    app.run(host="0.0.0.0", port=5000, debug=False)
