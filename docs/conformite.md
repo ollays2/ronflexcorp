@@ -6,7 +6,7 @@ pagetitle: "Conformité CNIL/RGPD · RonflexCorp"
 **Site : <https://ronflexcorp.vercel.app/>**\
 Mentions légales : <https://ronflexcorp.vercel.app/mentions-legales.html> · Politique de confidentialité : <https://ronflexcorp.vercel.app/confidentialite.html>
 
-**Conformité CNIL/RGPD · Musée du progrès 2006–2046.** Nuit de l'Info 2026, défi 1. Équipe RonflexCorp, contact : maelhp17@gmail.com. Document établi le 3 décembre 2026 d'après le code de `main` (dépôt `ollays2/ronflexcorp`).
+**Conformité CNIL/RGPD · Musée du progrès 2006–2046.** Nuit de l'Info 2026, défi 1. Équipe RonflexCorp, contact : maelhp17@gmail.com. Document établi le 3 décembre 2026 et relu le 4 décembre 2026 d'après le code de `main` (dépôt `ollays2/ronflexcorp`).
 
 ## 1. Statistiques : accès public en lecture
 
@@ -40,7 +40,7 @@ Les boutons des réseaux (scripts, iframes, images) déposent des traceurs dès 
 
 Preuves :
 
-- **CSP** envoyée par le serveur (`vercel.json`) : `default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'`. Même par erreur, un script ou une image d'un réseau serait bloqué. `Referrer-Policy: no-referrer` : le réseau ne reçoit pas l'adresse quittée.
+- **CSP** envoyée par le serveur (`vercel.json`) : `default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'`. Même par erreur, un script ou une image d'un réseau serait bloqué. `Referrer-Policy: no-referrer` : le réseau ne reçoit pas l'adresse quittée. `Permissions-Policy` ferme caméra, micro, géolocalisation et Topics. Vercel n'applique pas ce bloc aux réponses de ses « routes » (version terminal, `/reserve`) : les fonctions posent alors les mêmes en-têtes (`lib/securite.js`, vérifié par `tests/pages.test.js`).
 - **Contrôle du site déployé** (`scripts/verifier.sh`, section 4) : pour `/`, `/mentions-legales.html`, `/confidentialite.html`, `/stats.html`, `/escape/`, `/info-intox/` : « aucune ressource externe », seuls des liens `<a>` (partage, sources) pointent ailleurs ; « en-tête CSP : default-src 'self' ».
 - **Navigateur réel** (Chromium, 3 décembre 2026) : visite de l'accueil, d'une salle, d'une fiche, des statistiques, du Cyber Escape et d'Info ou intox, puis survol de tous les liens de partage : **106 requêtes, toutes vers `ronflexcorp.vercel.app`** ; aucun en-tête `Set-Cookie`, aucun cookie envoyé, `localStorage` vide.
 - **Tests** (`npm test`, `tests/pages.test.js`) : pied de page commun sur chaque page, liens de partage en `target="_blank"` et `rel="noopener noreferrer"`, aucune ressource externe.

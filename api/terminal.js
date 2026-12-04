@@ -21,6 +21,7 @@
 import { chargerDossiers, dossierDeSalle } from '../lib/dossiers.js';
 import { chargerArchives, pageParId } from '../lib/pages.js';
 import { lireMemoireSiPossible, MemoireIndisponible, restaurerSouvenir } from '../lib/souvenirs.js';
+import { poserEnTetesSecurite } from '../lib/securite.js';
 import { sansAnsi } from '../lib/terminal/ansi.js';
 import { trouverSalle } from '../lib/terminal/commun.js';
 import { ecranAccueil } from '../lib/terminal/ecran-accueil.js';
@@ -87,6 +88,7 @@ function veutDesCouleurs(requete, parametres) {
 /** Envoie un écran en texte. Garantit qu'aucun « < » ne part (jamais de balise). */
 function envoyer(reponse, statut, ecran, couleurs) {
   reponse.statusCode = statut;
+  poserEnTetesSecurite(reponse); // les routes de vercel.json ne reçoivent pas son bloc « headers »
   reponse.setHeader('Content-Type', TYPE_TEXTE);
   reponse.setHeader('Vary', 'User-Agent, Accept');
   reponse.setHeader('Cache-Control', 'no-store');
