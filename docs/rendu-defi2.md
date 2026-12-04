@@ -8,7 +8,7 @@ Le même site sert deux versions : un navigateur reçoit le musée en HTML, un t
 
 ## Les 3 commandes, dans l'ordre conseillé
 
-1. **L'accueil** : le titre en ASCII art, le propos, les 7 salles, la mémoire collective et les commandes.
+1. **L'accueil** : le musée et son propos, puis « Choisissez une salle » : pour chacune des 7 salles, la commande de son dossier thématique et celle de sa visite ; ensuite la mémoire collective et les autres commandes.
 
    ```bash
    curl -sL --max-time 10 https://ronflexcorp.vercel.app/
@@ -30,6 +30,8 @@ Le même site sert deux versions : un navigateur reçoit le musée en HTML, un t
 
 | Commande | Écran |
 | --- | --- |
+| `curl -sL https://ronflexcorp.vercel.app/salle/espace/dossier` | Le dossier thématique de la salle : notions, frise 2006–2026, situation fin 2026 avec sources, jalons 2026–2046, idées de scénographie |
+| `curl -sL https://ronflexcorp.vercel.app/salle/espace/jalons` | Une seule section du dossier (`notions`, `frise`, `situation`, `jalons` ou `scenographie`) |
 | `curl -sL https://ronflexcorp.vercel.app/plan` | Plan ASCII du musée, chaque salle dans sa couleur |
 | `curl -sL https://ronflexcorp.vercel.app/page/espace-2041` | Une page du livre-jeu, « corrompue » car après 2026 ; elle devient plus nette à chaque restauration |
 | `curl -sL https://ronflexcorp.vercel.app/aide` | Toutes les commandes |

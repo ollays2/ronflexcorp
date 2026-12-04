@@ -2,7 +2,8 @@
    Fonction Vercel : le musée en texte, pour les terminaux (défi 2).
    -----------------------------------------------------------------------------
    Écrans (routes de vercel.json → cette fonction, avec ?vue=…) :
-     /               accueil (seulement pour un client terminal)
+     /               accueil (seulement pour un client terminal) : les salles
+                     et leurs dossiers, présentation reprise de la PR #15
      /plan           plan ASCII du musée
      /salle/{nom}    une salle : portails 2006/2026/2046 et inventions
      /salle/{nom}/dossier    dossier thématique de la salle (ou une section :
@@ -159,7 +160,7 @@ export default async function terminal(requete, reponse) {
       case 'plan': ecran = ecranPlan(archives); break;
       case 'aide': ecran = ecranAide(archives); break;
       case 'souvenir': [statut, ecran] = await souvenir(requete, archives, parametres); break;
-      default: ecran = ecranAccueil(archives, await lireMemoireSiPossible());
+      default: ecran = ecranAccueil(archives, await lireMemoireSiPossible(), await chargerDossiers());
     }
     envoyer(reponse, statut, ecran, couleurs);
   } catch (erreur) {
