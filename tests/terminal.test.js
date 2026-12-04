@@ -4,7 +4,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { slugSalle } from '../lib/terminal/commun.js';
+import { slugSalle, routePage } from '../lib/terminal/commun.js';
 import terminal, { TYPE_TEXTE } from '../api/terminal.js';
 import { chargerArchives } from '../lib/pages.js';
 import { sansAnsi } from '../lib/terminal/ansi.js';
@@ -56,12 +56,12 @@ test('accueil terminal : contenu issu des données (7 salles, commandes, couleur
   const texte = sansAnsi(corps);
   const { salles, pages } = await chargerArchives();
   for (const salle of salles) assert.ok(texte.includes(salle.nom), `salle absente : ${salle.nom}`);
-  assert.ok(texte.includes(`/page/${pages[0].id}`));
+  assert.ok(texte.includes(routePage({ salles, pages }, pages[0])));
   // Présentation de la PR #15 : chaque salle mène à son dossier et à sa visite
   assert.ok(texte.includes('Choisissez une salle'));
   for (const salle of salles) {
     assert.ok(texte.includes(`[${salle.numero}] ${salle.nom}`), `salle ${salle.numero} numérotée`);
-    assert.ok(texte.includes(`/salle/${slugSalle(salle)}/dossier`) && texte.includes(`/salle/${slugSalle(salle)}\n`), `commandes de la salle ${salle.numero}`);
+    assert.ok(texte.includes(`.app/${slugSalle(salle)}/dossier`) && texte.includes(`.app/${slugSalle(salle)}\n`), `commandes de la salle ${salle.numero}`);
   }
   assert.ok(texte.includes('/plan') && texte.includes('/souvenir') && texte.includes('/aide'), 'autres commandes');
   assert.ok(texte.includes('curl -sL https://ronflexcorp.vercel.app/'));

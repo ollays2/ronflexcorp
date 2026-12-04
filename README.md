@@ -98,8 +98,9 @@ La réponse est en `text/plain; charset=utf-8` avec des couleurs ANSI 24 bits. E
 | --- | --- |
 | `/` | Accueil (pour un terminal) |
 | `/plan` | Plan ASCII du musée |
-| `/salle/{nom}` | Une salle (`physique`, `biologie`, `politique`, `culture`, `it`, `espace`, `energie`, ou son numéro) : 3 portails et tableau des inventions |
-| `/page/{id}` | Une page du livre-jeu et ses choix, avec la commande de chacun |
+| `/{salle}` | Une salle (`physique`, `biologie`, `politique`, `culture`, `it`, `espace`, `energie`, ou son numéro) : 3 portails et tableau des inventions |
+| `/{salle}/{id}` | Un module : une page du livre-jeu et ses choix, avec la commande de chacun (`/page/{id}` pour les pages hors salle) |
+| `/{salle}/dossier` | Dossier thématique, ou une section : `notions`, `frise`, `situation`, `jalons`, `scenographie` |
 | `/aide` | Toutes les commandes |
 | `POST /souvenir` | Restaure un souvenir (`curl -d "id=espace-2041" …/souvenir`) : +1 à la mémoire collective (Redis) |
 | `/api/souvenirs` | La mémoire collective en JSON, pour le site |
