@@ -10,6 +10,8 @@
    Aucune donnée lue ni stockée. Même réponse pour GET et HEAD (curl -I).
    ============================================================================= */
 
+import { poserEnTetesSecurite } from '../../lib/securite.js';
+
 /** Indice de l'énigme 3, en base64 (ASCII : un en-tête HTTP n'accepte pas d'accents). */
 const INDICE =
   'TW90IGRlIHBhc3NlIGRlIGxhIHJlc2VydmUgOiBsZSBub20gZHUgY2FsY3VsYXRldXIgZWxlY3Ryb25pcXVlIGNvbnN0cnVpdCBwZW5kYW50IGxhIGd1ZXJyZSwgbGEgb3UgdGEgcGhvdG8gYSBldGUgcHJpc2UsIHBvdXIgY2Fzc2VyIGxlcyBjb2RlcyBhbGxlbWFuZHMu';
@@ -22,6 +24,7 @@ Les gardiens de 2046 ne parlent qu'en en-têtes.
 `;
 
 export default function handler(requete, reponse) {
+  poserEnTetesSecurite(reponse); // route de vercel.json : pas de bloc « headers »
   reponse.setHeader('X-Gardien', `base64:${INDICE}`);
   reponse.setHeader('Cache-Control', 'no-store');
   if (requete.method !== 'GET' && requete.method !== 'HEAD') {

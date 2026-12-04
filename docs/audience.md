@@ -12,7 +12,7 @@ js/audience.js ──POST /api/hit──▶ api/hit.js ──HINCRBY + EXPIREAT�
 stats.html ──GET /api/stats──▶ api/stats.js ──HGETALL (25 derniers mois)──▶
 ```
 
-- **Vue** : nom de l'écran affiché. Musée : `accueil`, `plan`, `fin`, `salle-1` à `salle-7`, ou l'identifiant d'une page de `data/pages.json`. Autres pages : `escape`, `info-intox`, `stats`, `mentions-legales`, `confidentialite`. Tout autre nom est ignoré : aucun texte libre n'est enregistré.
+- **Vue** : nom de l'écran affiché. Musée : `accueil`, `plan`, `fin`, `salle-1` à `salle-7`, ou l'identifiant d'une page de `data/pages.json`. Autres pages : `escape`, `info-intox`, `stats`, `mentions-legales` (`confidentialite` est prévu dans la liste, mais la page Confidentialité ne charge pas le script : elle n'est pas comptée). Tout autre nom est ignoré : aucun texte libre n'est enregistré.
 - **Une requête par vue**, et pas deux fois de suite la même vue (le dernier nom envoyé reste en mémoire dans la page, jamais dans un stockage).
 - **Global Privacy Control / Do Not Track** : si le navigateur les envoie, rien n'est compté.
 - `navigator.sendBeacon`, sinon `fetch` avec `keepalive` et `credentials: 'omit'`.

@@ -1,27 +1,28 @@
 # Registre des traitements · Musée du progrès 2006–2046
 
-Registre tenu au titre de l'article 30 du RGPD. Dernière mise à jour : 3 décembre 2026.
+Registre tenu au titre de l'article 30 du RGPD. Dernière mise à jour : 4 décembre 2026.
 
 - **Responsable de traitement :** équipe RonflexCorp (projet étudiant, Nuit de l'Info 2026). Contact : maelhp17@gmail.com.
 - **Délégué à la protection des données :** aucun (non obligatoire pour ce projet).
 - Pages publiques correspondantes : `confidentialite.html` et `mentions-legales.html`.
 
-Tenu d'après le code de `main` au 3 décembre 2026 (étapes 1 à 9). À mettre à jour à chaque nouvelle collecte de données.
+Tenu d'après le code de `main` au 4 décembre 2026 (étapes 1 à 11, parcours chronologique et énigmes, accueil curl et dossiers thématiques). Relu face au code le 4 décembre 2026 : aucune nouvelle collecte depuis l'étape 9. À mettre à jour à chaque nouvelle collecte de données.
 
-## Inventaire des données (d'après le code de `main`, 3 décembre 2026)
+## Inventaire des données (d'après le code de `main`, 4 décembre 2026)
 
 | Où | Donnée | Personnelle ? | Fichiers |
 | --- | --- | --- | --- |
 | Hébergeur (Vercel) | Requêtes HTTP : adresse IP, User-Agent, adresse demandée, date | Oui | Hors de notre code (plateforme) |
+| Fonction terminal (mémoire vive) | En-têtes `User-Agent` et `Accept`, lus seulement pour choisir texte en couleurs ou simple, jamais gardés ni journalisés | Non (non conservé) | `api/terminal.js` (`veutDesCouleurs`) |
 | Journaux des fonctions | Messages d'erreur inattendus seulement, et type d'erreur de l'IA (aucune donnée de visiteur écrite) | Non | `api/terminal.js`, `api/souvenirs.js`, `api/analyse.js` (`console.error`) |
 | Redis (Upstash) | Compteur total et compteur par identifiant de page (`musee:souvenirs:total`, `musee:souvenirs:pages`) | Non | `lib/souvenirs.js`, `POST /souvenir` dans `api/terminal.js`, `js/composants/jauge.js` |
-| Navigateur (sessionStorage) | `musee-progression` (pages vues et énigmes du parcours résolues, `enigme:<id>` ; la réponse saisie est vérifiée dans le navigateur, ni gardée ni envoyée), `musee-theme` (thème choisi) | Non (jamais envoyé, aucun identifiant) | `js/composants/progression.js`, `js/composants/theme.js`, `js/composants/chronologie.js`, `js/app.js` (énigmes) |
+| Navigateur (sessionStorage) | `musee-progression` (pages vues et énigmes du parcours résolues, `enigme:<id>` ; la réponse saisie est vérifiée dans le navigateur, ni gardée ni envoyée), `musee-theme` (thème choisi) | Non (jamais envoyé, aucun identifiant) | `js/composants/progression.js`, `js/composants/theme.js`, `js/composants/chronologie.js`, `js/app.js` (énigmes ; `data/enigmes.json` ne contient que des empreintes SHA-256 des réponses, aucune donnée de visiteur) |
 | Redis (Upstash) | Compteurs d'audience : nombre de vues par mois et par nom de vue (`musee:audience:AAAA-MM`, hash vue → nombre), expiration 25 mois | Non (aucun identifiant, aucune IP, aucun en-tête lu) | `js/audience.js`, `api/hit.js`, `lib/audience.js`, `api/stats.js`, `stats.html` |
 | Serveur (mémoire vive) | Réponse proposée au Cyber Escape et numéro d'énigme, vérifiés puis oubliés ; nombre d'essais de la dernière minute (sans identifiant) | Non (aucun identifiant ; ne rien saisir de personnel) | `api/escape/verifier.js`, `lib/escape/verifier.js` |
 | Navigateur (sessionStorage) | `musee-escape` (numéros des énigmes résolues) | Non (jamais envoyé, aucun identifiant) | `escape/escape.js` |
 | Serveur, puis API d'IA (seulement si « Utiliser l'IA » est cochée) | Texte collé dans Info ou intox, transmis puis oublié | Possible (selon le texte) | `info-intox/info-intox.js`, `api/analyse.js` ; sans la case : `lib/fiabilite.js` dans le navigateur, aucun envoi |
 
-Aucun cookie, aucun `localStorage`, aucune ressource externe (CSP `default-src 'self'` dans `vercel.json`), `Referrer-Policy: no-referrer`. Vérifié par `tests/pages.test.js`.
+Aucun cookie, aucun `localStorage`, aucune ressource externe (CSP `default-src 'self'` dans `vercel.json`), `Referrer-Policy: no-referrer`, `Permissions-Policy` qui ferme caméra, micro, géolocalisation et Topics. Les réponses des routes de `vercel.json` (version terminal, `/reserve`) reçoivent les mêmes en-têtes depuis `lib/securite.js`. Vérifié par `tests/pages.test.js` (tout le code de `js/`, `escape/`, `info-intox/`, `api/` et `lib/` est parcouru).
 
 Les compteurs de la mémoire collective et le sessionStorage ne sont pas des traitements de données personnelles : ils n'ont pas de fiche, mais ils sont décrits dans `confidentialite.html` par transparence.
 
@@ -53,7 +54,7 @@ Les compteurs de la mémoire collective et le sessionStorage ne sont pas des tra
 | Sous-traitants (lieu) | Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Fonctions exécutées à Paris (`cdg1`, `vercel.json`) ; fichiers statiques servis par le réseau de Vercel ; principaux centres de traitement aux États-Unis selon son DPA. |
 | Transferts hors UE | Oui (Vercel). Encadrés par le Data Privacy Framework UE–États-Unis (adhésion déclarée dans la politique de confidentialité de Vercel) et les clauses contractuelles types 2021/914 (DPA de Vercel). |
 | Durée de conservation | Journaux d'exécution consultables 1 heure : le projet est sur l'offre Hobby (documentation Vercel, « Runtime logs », limites : « Hobby : 1 hour of logs »). Données propres de Vercel : selon sa politique. |
-| Mesures de sécurité | HTTPS ; en-têtes `Content-Security-Policy`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff` (`vercel.json`) ; accès au tableau de bord Vercel limité à l'équipe. |
+| Mesures de sécurité | HTTPS (HSTS posé par Vercel) ; en-têtes `Content-Security-Policy`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff`, `Permissions-Policy` (`vercel.json`, et `lib/securite.js` pour les routes) ; accès au tableau de bord Vercel limité à l'équipe. |
 
 ## Fiche 3 · Cyber Escape (étape 8)
 
