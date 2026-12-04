@@ -2,7 +2,7 @@
 
 Registre tenu au titre de l'article 30 du RGPD. Dernière mise à jour : 4 décembre 2026.
 
-- **Responsable de traitement :** équipe RonflexCorp (projet étudiant, Nuit de l'Info 2026). Contact : maelhp17@gmail.com.
+- **Responsable de traitement :** équipe RonflexCorp (projet étudiant, Nuit de l'Info 2026). Contact : maelhp17@gmail.com (Heusicom--Papinot Mael, directeur de la publication).
 - **Délégué à la protection des données :** aucun (non obligatoire pour ce projet).
 - Pages publiques correspondantes : `confidentialite.html` et `mentions-legales.html`.
 
