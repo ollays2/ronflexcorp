@@ -738,7 +738,7 @@
         },
         {
           "sujet": "États-Unis",
-          "texte": "Les élections de mi-mandat ont eu lieu le 3 novembre 2026, pour renouveler la Chambre des représentants et une partie du Sénat. Le musée n'a pas encore de source pour les résultats : consultez une source officielle ou une agence de presse.",
+          "texte": "Les élections de mi-mandat ont eu lieu le 3 novembre 2026, pour renouveler la Chambre des représentants et une partie du Sénat. Résultats à vérifier au moment de l'affichage, auprès d'une source officielle ou d'une agence de presse.",
           "sources": [],
           "a_verifier": true
         },
@@ -2182,7 +2182,7 @@
     }
   ],
   "collection_insolite": {
-    "description": "Inventions réelles de 2026, réunies dans une page cachée.",
+    "description": "Inventions réelles de 2026, pour une page cachée. Détails et sources à compléter avant affichage.",
     "a_verifier": true,
     "objets": [
       {

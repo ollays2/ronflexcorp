@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cyber Escape Challenge · Musée du progrès 2006–2046</title>
   <meta name="description" content="La salle IT du musée est verrouillée et 3 souvenirs sont corrompus. Trois énigmes pour les restaurer : cryptographie, forensique, web.">
-  <link rel="canonical" href="https://ronflexcorp.vercel.app/escape/">
+  <link rel="canonical" href="https://ronflexcorp.cesilarochelle.fr/escape/">
   <meta name="theme-color" content="#0b0f1a">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -66,7 +66,7 @@
           <li>Bloqué ? Chaque énigme a <strong>3 indices</strong>, du plus léger au plus précis. Ils ne coûtent rien.</li>
           <li>Les majuscules, les accents, les espaces et la ponctuation ne comptent pas dans tes réponses.</li>
         </ul>
-        <p class="escape-terminal">Depuis un terminal aussi : <code>curl -d "enigme=1&amp;reponse=…" https://ronflexcorp.vercel.app/api/escape/verifier</code></p>
+        <p class="escape-terminal">Depuis un terminal aussi : <code>curl -d "enigme=1&amp;reponse=…" https://ronflexcorp.cesilarochelle.fr/api/escape/verifier</code></p>
       </section>
 
       <!-- ===================== SOUVENIRS (remplis par escape.js) ===================== -->
@@ -181,7 +181,7 @@
             <dd>
               <ol class="etapes">
                 <li><strong>Lis le code source</strong> de cette page (<kbd>Ctrl</kbd> + <kbd>U</kbd>, puis <kbd>Ctrl</kbd> + <kbd>F</kbd> « Conservateur ») : une note y donne l'adresse d'une page cachée.</li>
-                <li><strong>Interroge cette adresse</strong> et regarde les <strong>en-têtes HTTP</strong> de la réponse, pas le texte de la page : <code>curl -I https://ronflexcorp.vercel.app/…</code>, ou <kbd>F12</kbd> → onglet Réseau → recharge → clique sur la requête → En-têtes. Un en-tête commence par <code>X-</code>.</li>
+                <li><strong>Interroge cette adresse</strong> et regarde les <strong>en-têtes HTTP</strong> de la réponse, pas le texte de la page : <code>curl -I https://ronflexcorp.cesilarochelle.fr/…</code>, ou <kbd>F12</kbd> → onglet Réseau → recharge → clique sur la requête → En-têtes. Un en-tête commence par <code>X-</code>.</li>
                 <li><strong>Décode</strong> sa valeur : elle est en <strong>base64</strong>. Colle-la dans le décodeur ci-dessous, puis réponds à la question qu'elle pose.</li>
               </ol>
             </dd>
@@ -198,7 +198,7 @@
           <div class="enigme-indices" data-role="indices">
             <ol class="indices-liste">
               <li hidden tabindex="-1"><strong>Indice 1.</strong> La note du conservateur est juste au-dessus de l'énigme 3 dans le code source. L'adresse cachée est <code>/reserve</code>.</li>
-              <li hidden tabindex="-1"><strong>Indice 2.</strong> Lance <code>curl -I https://ronflexcorp.vercel.app/reserve</code> et copie la valeur de l'en-tête <code>X-Gardien</code> dans le décodeur base64.</li>
+              <li hidden tabindex="-1"><strong>Indice 2.</strong> Lance <code>curl -I https://ronflexcorp.cesilarochelle.fr/reserve</code> et copie la valeur de l'en-tête <code>X-Gardien</code> dans le décodeur base64.</li>
               <li hidden tabindex="-1"><strong>Indice 3.</strong> Le lieu est celui de l'énigme 2. L'ordinateur y a été construit en 1943–1944 ; son nom anglais évoque un géant, comme le célèbre colosse de Rhodes.</li>
             </ol>
             <button type="button" class="bouton-mini" data-role="indice-suivant">Afficher l'indice 1 sur 3</button>
@@ -244,10 +244,10 @@
       <!-- Simples liens : aucun script ni image des réseaux, rien n'est chargé
            avant le clic. no-referrer (vercel.json) : l'adresse de départ n'est pas transmise. -->
       <ul class="partage-liste" aria-labelledby="titre-partage">
-        <li><a class="partage-lien" href="https://x.com/intent/tweet?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046&amp;url=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (nouvel onglet)</span></a></li>
-        <li><a class="partage-lien" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (nouvel onglet)</span></a></li>
-        <li><a class="partage-lien" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (nouvel onglet)</span></a></li>
-        <li><a class="partage-lien" href="https://bsky.app/intent/compose?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046%20https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">Bluesky<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://x.com/intent/tweet?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046&amp;url=https%3A%2F%2Fronflexcorp.cesilarochelle.fr%2F" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fronflexcorp.cesilarochelle.fr%2F" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fronflexcorp.cesilarochelle.fr%2F" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://bsky.app/intent/compose?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046%20https%3A%2F%2Fronflexcorp.cesilarochelle.fr%2F" target="_blank" rel="noopener noreferrer">Bluesky<span class="sr-only"> (nouvel onglet)</span></a></li>
       </ul>
     </div>
     <p>Nuit de l'Info 2026 · Sujet « Musée 2026 »</p>

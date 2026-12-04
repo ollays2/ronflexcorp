@@ -113,8 +113,8 @@ test('dossier d\'une salle : contenu de docs/themes-musee.json et adresses du si
   // Toutes les commandes pointent vers le site, en curl -sL (« https:// »
   // peut être retiré pour tenir en 80 colonnes : curl -L suit la redirection)
   const commandes = complet.match(/curl [^\n]*/g);
-  assert.ok(commandes.length > 5 && commandes.every((c) => /^curl -sL (https:\/\/)?ronflexcorp\.vercel\.app\//.test(c)), 'adresses du site');
-  assert.ok(sansAnsi((await appeler('/salle/it')).corps).includes('.app/it/dossier'), 'lien depuis la salle');
+  assert.ok(commandes.length > 5 && commandes.every((c) => /^curl -sL (https:\/\/)?ronflexcorp.cesilarochelle.fr\//.test(c)), 'adresses du site');
+  assert.ok(sansAnsi((await appeler('/salle/it')).corps).includes('.fr/it/dossier'), 'lien depuis la salle');
   assert.ok(sansAnsi((await appeler('/insolite')).corps).includes(dossiers.collection_insolite.objets[0].nom));
   assert.equal((await appeler('/salle/it/inconnue')).statusCode, 404);
   assert.equal((await appeler('/salle/inconnue/jalons')).statusCode, 404);
@@ -134,7 +134,7 @@ test('adresses courtes : /{salle} et /{salle}/{module}', async () => {
     verifierEcran(reponse, page.id);
     assert.equal(reponse.statusCode, 200, page.id);
   }
-  assert.ok(sansAnsi((await appeler('/espace')).corps).includes('.app/espace/{identifiant}'));
+  assert.ok(sansAnsi((await appeler('/espace')).corps).includes('.fr/espace/{identifiant}'));
   assert.equal((await appeler('/espace/inconnue')).statusCode, 404);
   // Les dossiers du site restent servis en fichiers
   for (const chemin of ['/escape/', '/info-intox/', '/css/style.css', '/js/app.js']) assert.equal(destination(chemin, {}), null, chemin);

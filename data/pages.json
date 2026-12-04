@@ -4374,7 +4374,7 @@
     "annee": 2008,
     "titre": "SpaceX atteint l'orbite",
     "statut": "verifie",
-    "texte": "28 septembre 2008. La fusée Falcon 1, de SpaceX, atteint l'orbite. C'est la première fusée à carburant liquide développée par une entreprise privée à y arriver.\n\nAprès trois échecs ! Les entreprises privées entrent dans la course à l'espace.",
+    "texte": "28 septembre 2008. La fusée Falcon 1, de SpaceX, atteint l'orbite. C'est la première fusée développée et financée par une entreprise privée à y arriver.\n\nAprès trois échecs ! Les entreprises privées entrent dans la course à l'espace.",
     "image": null,
     "source": {
       "texte": "NASA (chronologie 2008)",
@@ -5376,7 +5376,7 @@
     "annee": 2011,
     "titre": "Fukushima",
     "statut": "verifie",
-    "texte": "11 mars 2011. Au Japon, un séisme de magnitude 9 puis un tsunami frappent la centrale nucléaire de Fukushima Daiichi. Les cœurs de trois réacteurs fondent.\n\nL'accident est classé au niveau 7, le plus grave de l'échelle internationale.",
+    "texte": "11 mars 2011. Au Japon, un séisme de magnitude 9 puis un tsunami frappent la centrale nucléaire de Fukushima Daiichi. Les cœurs de trois réacteurs fondent en partie.\n\nL'accident est classé au niveau 7, le plus grave de l'échelle internationale.",
     "image": null,
     "source": {
       "texte": "IRSN (aujourd'hui ASNR)",

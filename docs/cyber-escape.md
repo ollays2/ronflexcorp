@@ -1,6 +1,6 @@
 # Cyber Escape Challenge · défi 3
 
-**Jouer :** https://ronflexcorp.vercel.app/escape/ (aussi depuis la salle IT du musée : « Tenter d'ouvrir la porte »).
+**Jouer :** https://ronflexcorp.cesilarochelle.fr/escape/ (aussi depuis la salle IT du musée : « Tenter d'ouvrir la porte »).
 
 Ce document est public : il décrit le jeu sans donner les solutions. Les solutions détaillées sont rendues à part.
 
@@ -29,7 +29,7 @@ Les énigmes s'ouvrent l'une après l'autre. Le jeu est pensé pour un public la
 - **Depuis un terminal** (bonus) :
 
   ```bash
-  curl -d "enigme=1&reponse=ma-proposition" https://ronflexcorp.vercel.app/api/escape/verifier
+  curl -d "enigme=1&reponse=ma-proposition" https://ronflexcorp.cesilarochelle.fr/api/escape/verifier
   ```
 
   Réponse en une ligne : `✔ Énigme 1 résolue…` ou `✘ Accès refusé…`.
@@ -47,7 +47,7 @@ navigateur / curl ──POST {enigme, reponse}──▶ api/escape/verifier.js
                                    { ok, enigme, souvenir, message }  → puis oubli
 ```
 
-- **Les réponses n'apparaissent jamais en clair**, ni dans le JavaScript du navigateur (`escape/escape.js` ne contient ni réponse ni empreinte), ni dans le dépôt. `lib/escape/empreintes.json` ne contient que des empreintes HMAC-SHA256 calculées avec le secret `ESCAPE_SECRET` (variable d'environnement Vercel) : sans ce secret, impossible de tester des réponses hors ligne.
+- **Les réponses n'apparaissent jamais en clair**, ni dans le JavaScript du navigateur (`escape/escape.js` ne contient ni réponse ni empreinte), ni dans le dépôt. `lib/escape/empreintes.json` ne contient que des empreintes HMAC-SHA256 calculées avec le secret `ESCAPE_SECRET` (variable d'environnement du serveur, `/etc/ronflexcorp.env`) : sans ce secret, impossible de tester des réponses hors ligne.
 - `scripts/empreintes.js` (`npm run empreintes`) produit `empreintes.json` en local. Il lit le secret et les réponses dans des variables d'environnement ou les demande sans écho, et n'écrit jamais les réponses. Plusieurs variantes peuvent être acceptées par énigme (séparées par `|`).
 - **Limite d'essais** : 60 vérifications par minute et par instance du serveur, tous visiteurs confondus, plus un délai fixe de 250 ms par vérification. Au-delà : `429 Too Many Requests` avec `Retry-After`. Aucun identifiant n'est utilisé.
 - **Codes de réponse** : 200 (juste ou faux), 400 (énigme inconnue, réponse vide ou de plus de 100 caractères), 405 (pas un POST), 429 (trop d'essais), 503 (secret non configuré).

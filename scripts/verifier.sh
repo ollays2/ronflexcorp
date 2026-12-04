@@ -17,7 +17,7 @@
 # =============================================================================
 set -u
 
-SITE="${1:-https://ronflexcorp.vercel.app}"
+SITE="${1:-https://ronflexcorp.cesilarochelle.fr}"
 SITE="${SITE%/}"
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="$(mktemp -d)"
@@ -56,7 +56,7 @@ echo "Contrôle de $SITE"
 echo
 echo "1. Version terminal (curl -sL --max-time 10)"
 controle_terminal "accueil            curl $SITE/" "$SITE/"
-controle_terminal "commande 2 (salle) curl $SITE/espace" "$SITE/espace"
+controle_terminal "commande 2 (salle) curl $SITE/salle/espace" "$SITE/salle/espace"
 controle_terminal "commande 3 (POST)  curl -d id=espace-2041 $SITE/souvenir" -d "id=espace-2041" "$SITE/souvenir"
 controle_terminal "aide               curl $SITE/aide" "$SITE/aide"
 

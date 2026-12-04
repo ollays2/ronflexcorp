@@ -8,7 +8,7 @@
      → { "ok": true, "enigme": 1, "souvenir": "it-2027", "message": "…" }
        ou { "ok": false, "enigme": 1, "message": "…" }   (toujours 200)
    Terminal (formulaire) :
-     curl -d "enigme=1&reponse=…" https://ronflexcorp.vercel.app/api/escape/verifier
+     curl -d "enigme=1&reponse=…" https://ronflexcorp.cesilarochelle.fr/api/escape/verifier
      → une ligne de texte.
 
    Codes : 200 (juste ou faux), 400 (requête invalide), 405 (pas un POST),
@@ -60,8 +60,8 @@ function ligne(corps) {
     // Le serveur ne garde rien : il ne sait pas quelles énigmes tu as déjà résolues
     const suite = corps.enigme === 3
       ? 'Dernière énigme ! Avec les deux autres, la salle IT est déverrouillée.'
-      : `Énigme suivante (${corps.enigme + 1}) : https://ronflexcorp.vercel.app/escape/`;
-    return `✔ ${corps.message}\n  Souvenir : https://ronflexcorp.vercel.app/page/${corps.souvenir}\n  ${suite}\n`;
+      : `Énigme suivante (${corps.enigme + 1}) : https://ronflexcorp.cesilarochelle.fr/escape/`;
+    return `✔ ${corps.message}\n  Souvenir : https://ronflexcorp.cesilarochelle.fr/page/${corps.souvenir}\n  ${suite}\n`;
   }
   return `✘ ${corps.message}\n`;
 }
@@ -84,7 +84,7 @@ export default async function handler(requete, reponse) {
     reponse.setHeader('Allow', 'POST');
     return envoyer(requete, reponse, 405, {
       ok: false,
-      message: 'Utilise POST : curl -d "enigme=1&reponse=…" https://ronflexcorp.vercel.app/api/escape/verifier',
+      message: 'Utilise POST : curl -d "enigme=1&reponse=…" https://ronflexcorp.cesilarochelle.fr/api/escape/verifier',
     });
   }
 

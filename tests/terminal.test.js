@@ -61,10 +61,10 @@ test('accueil terminal : contenu issu des données (7 salles, commandes, couleur
   assert.ok(texte.includes('Choisissez une salle'));
   for (const salle of salles) {
     assert.ok(texte.includes(`[${salle.numero}] ${salle.nom}`), `salle ${salle.numero} numérotée`);
-    assert.ok(texte.includes(`.app/${slugSalle(salle)}/dossier`) && texte.includes(`.app/${slugSalle(salle)}\n`), `commandes de la salle ${salle.numero}`);
+    assert.ok(texte.includes(`.fr/${slugSalle(salle)}/dossier`) && texte.includes(`.fr/${slugSalle(salle)}\n`), `commandes de la salle ${salle.numero}`);
   }
   assert.ok(texte.includes('/plan') && texte.includes('/souvenir') && texte.includes('/aide'), 'autres commandes');
-  assert.ok(texte.includes('curl -sL https://ronflexcorp.vercel.app/'));
+  assert.ok(texte.includes('curl -sL https://ronflexcorp.cesilarochelle.fr/'));
   assert.ok(/[╔═╗║╚╝]/.test(texte), 'cadres en caractères de boîte');
   assert.ok(corps.includes('\x1b[38;2;102;217;232m'), 'cyan de la DA');
   assert.ok(corps.includes('\x1b[38;2;240;101;149m'), 'magenta de la DA');

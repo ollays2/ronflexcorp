@@ -1,11 +1,11 @@
 # Mesure d'audience · sans cookie, sans donnée personnelle
 
-**Statistiques publiques :** https://ronflexcorp.vercel.app/stats.html (données brutes : https://ronflexcorp.vercel.app/api/stats).
+**Statistiques publiques :** https://ronflexcorp.cesilarochelle.fr/stats.html (données brutes : https://ronflexcorp.cesilarochelle.fr/api/stats).
 
 ## Fonctionnement
 
 ```
-navigateur                         serveur (Vercel, Paris)                Redis (Upstash)
+navigateur                         serveur (Numérilab)                  Redis (Upstash)
 js/audience.js ──POST /api/hit──▶ api/hit.js ──HINCRBY + EXPIREAT──▶ musee:audience:2026-12
   { "vue": "salle-3" }              liste fermée de vues                  { "salle-3": 12, … }
                                     aucun en-tête lu, réponse 204          expire 25 mois après

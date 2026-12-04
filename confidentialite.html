@@ -47,8 +47,8 @@
         <h2 id="t-collecte">Ce qui est collecté, et pourquoi</h2>
 
         <h3>1. Les journaux techniques de l'hébergeur</h3>
-        <p>Pour t'envoyer chaque page, le serveur de notre hébergeur, Vercel, reçoit ta demande : ton adresse IP, le nom de ton navigateur (User-Agent), l'adresse de la page demandée et l'heure. C'est le cas de tout site web. Vercel s'en sert pour faire fonctionner et protéger le service.</p>
-        <p>Nous pouvons consulter les journaux des fonctions du site pendant 1 heure : le projet utilise l'offre gratuite « Hobby » de Vercel, qui ne garde ces journaux qu'une heure. Vercel garde aussi ses propres données selon sa <a href="https://vercel.com/legal/privacy-policy">politique de confidentialité</a>. Notre code n'écrit jamais ton adresse IP ni ton navigateur dans ces journaux.</p>
+        <p>Pour t'envoyer chaque page, le serveur de notre hébergeur, le Numérilab (club informatique du CESI La Rochelle), reçoit ta demande : ton adresse IP, le nom de ton navigateur (User-Agent), l'adresse de la page demandée et l'heure. C'est le cas de tout site web. Le Numérilab s'en sert pour faire fonctionner et protéger le service.</p>
+        <p>Le serveur web du Numérilab est réglé pour ne pas enregistrer les accès : ton adresse IP et ton navigateur n'y sont pas gardés. Notre code ne les écrit pas non plus.</p>
         <p>La version terminal du musée (<code>curl</code>) regarde seulement si le nom du navigateur ressemble à un terminal (curl, wget, HTTPie), pour choisir entre texte en couleurs et texte simple. Ce nom n'est ni gardé, ni écrit nulle part.</p>
 
         <h3>2. La mesure d'audience</h3>
@@ -78,7 +78,7 @@
 
         <h3>6. Info ou intox (« Vrai souvenir ou faux souvenir ? »)</h3>
         <p>Par défaut, l'analyse d'un texte se fait <strong>entièrement dans ton navigateur</strong> : rien n'est envoyé.</p>
-        <p>Si tu coches la case « Utiliser l'IA » (décochée par défaut, juste au-dessus du bouton « Analyser »), alors à chaque clic sur « Analyser » le texte collé est envoyé à notre serveur (Vercel, Paris), qui le transmet à l'API d'Anthropic (Anthropic Ireland, Limited pour les utilisateurs de l'Espace économique européen ; société mère Anthropic, PBC, États-Unis) pour repérer les affirmations et le ton. C'est ton accord : sans la case cochée, rien ne part. Décoche-la pour arrêter.</p>
+        <p>Si tu coches la case « Utiliser l'IA » (décochée par défaut, juste au-dessus du bouton « Analyser »), alors à chaque clic sur « Analyser » le texte collé est envoyé à notre serveur (hébergé par le Numérilab, CESI La Rochelle), qui le transmet à l'API Claude de Anthropic (Anthropic Ireland, Limited pour les utilisateurs de l'Espace économique européen ; société mère Anthropic, PBC, États-Unis) pour repérer les affirmations et le ton. C'est ton accord : sans la case cochée, rien ne part. Décoche-la pour arrêter.</p>
         <ul>
           <li>Notre serveur ne garde pas le texte : il n'est ni enregistré, ni écrit dans les journaux (en cas de panne, seul le type d'erreur y est noté). Le résultat n'est pas gardé non plus, même dans ton navigateur.</li>
           <li>Chez Anthropic, le texte est traité aux États-Unis. Selon ses conditions commerciales, Anthropic n'entraîne pas ses modèles sur les données envoyées par l'API ; il les conserve selon ses propres règles (<a href="https://www.anthropic.com/legal/commercial-terms">conditions commerciales</a>, <a href="https://www.anthropic.com/legal/data-processing-addendum">accord de traitement des données</a>).</li>
@@ -109,9 +109,9 @@
             </thead>
             <tbody>
               <tr>
-                <td>Vercel Inc. (États-Unis)</td>
+                <td>Numérilab, club informatique du CESI La Rochelle</td>
                 <td>Hébergement du site et exécution des fonctions du serveur</td>
-                <td>Fonctions exécutées à Paris (région <code>cdg1</code>) ; pages servies depuis le centre de données le plus proche de toi. Société américaine adhérente au Data Privacy Framework UE–États-Unis ; son contrat de sous-traitance utilise les clauses contractuelles types de la Commission européenne.</td>
+                <td>Serveur du Numérilab, au CESI La Rochelle (8 rue Isabelle Autissier, 17140 Lagord, France). Pas de transfert hors Union européenne pour l'hébergement.</td>
               </tr>
               <tr>
                 <td>Upstash, Inc.</td>
@@ -137,7 +137,7 @@
               <tr><th scope="col">Donnée</th><th scope="col">Durée</th></tr>
             </thead>
             <tbody>
-              <tr><td>Journaux des fonctions chez Vercel</td><td>1 heure (offre Hobby)</td></tr>
+              <tr><td>Journaux d'accès du serveur web</td><td>Aucun : la journalisation des accès est désactivée</td></tr>
               <tr><td>Compteurs d'audience</td><td>25 mois après le début du mois compté, puis effacement automatique</td></tr>
               <tr><td>Compteurs de la mémoire collective</td><td>Tant que le musée est en ligne (ils ne concernent personne)</td></tr>
               <tr><td>Progression, thème et Cyber Escape (sessionStorage)</td><td>Jusqu'à la fermeture de l'onglet</td></tr>
@@ -152,7 +152,7 @@
         <h2 id="t-droits">Tes droits</h2>
         <p>Le règlement européen sur la protection des données (RGPD) te donne le droit d'accéder à tes données, de les faire corriger ou effacer, de t'opposer à leur utilisation, d'en limiter l'usage et de les récupérer.</p>
         <p>Pour les exercer, écris à l'équipe : <a href="mailto:maelhp17@gmail.com">maelhp17@gmail.com</a>. Nous répondons dans un délai d'un mois.</p>
-        <p>Bon à savoir : comme le musée ne garde rien qui permette de te reconnaître, nous ne pouvons pas, le plus souvent, retrouver des données qui te concernent. Ta progression, elle, est déjà entre tes mains : ferme l'onglet pour l'effacer. Pour les journaux techniques, tu peux aussi écrire à Vercel : privacy@vercel.com.</p>
+        <p>Bon à savoir : comme le musée ne garde rien qui permette de te reconnaître, nous ne pouvons pas, le plus souvent, retrouver des données qui te concernent. Ta progression, elle, est déjà entre tes mains : ferme l'onglet pour l'effacer. Pour les journaux techniques, tu peux aussi écrire à l'adresse de contact du site : nous transmettrons au Numérilab, que tu peux aussi joindre à numerilab.cesi@gmail.com.</p>
       </section>
 
       <section aria-labelledby="t-cnil">
@@ -191,10 +191,10 @@
       <!-- Simples liens : aucun script ni image des réseaux, rien n'est chargé
            avant le clic. no-referrer (vercel.json) : l'adresse de départ n'est pas transmise. -->
       <ul class="partage-liste" aria-labelledby="titre-partage">
-        <li><a class="partage-lien" href="https://x.com/intent/tweet?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046&amp;url=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (nouvel onglet)</span></a></li>
-        <li><a class="partage-lien" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (nouvel onglet)</span></a></li>
-        <li><a class="partage-lien" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (nouvel onglet)</span></a></li>
-        <li><a class="partage-lien" href="https://bsky.app/intent/compose?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046%20https%3A%2F%2Fronflexcorp.vercel.app%2F" target="_blank" rel="noopener noreferrer">Bluesky<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://x.com/intent/tweet?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046&amp;url=https%3A%2F%2Fronflexcorp.cesilarochelle.fr%2F" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fronflexcorp.cesilarochelle.fr%2F" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fronflexcorp.cesilarochelle.fr%2F" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a class="partage-lien" href="https://bsky.app/intent/compose?text=Mus%C3%A9e%20du%20progr%C3%A8s%202006%E2%80%932046%20https%3A%2F%2Fronflexcorp.cesilarochelle.fr%2F" target="_blank" rel="noopener noreferrer">Bluesky<span class="sr-only"> (nouvel onglet)</span></a></li>
       </ul>
     </div>
     <p>Nuit de l'Info 2026 · Sujet « Musée 2026 »</p>

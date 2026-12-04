@@ -2,18 +2,18 @@
 
 **Équipe RonflexCorp · Nuit de l'Info 2026 · sujet « Musée 2026 »**
 
-**Site : https://ronflexcorp.vercel.app/** (en ligne au moins jusqu'au 11 décembre 2026)
+**Site : https://ronflexcorp.cesilarochelle.fr/** (en ligne au moins jusqu'au 11 décembre 2026)
 
-Une IA nous a projetés en 2046, puis ramenés en 2026 : nos souvenirs du futur s'effacent. Le musée raconte les réussites de l'Humanité de 2006 à 2046, en 7 salles (physique et maths, biologie, politique, culture, IT, espace, énergie), comme un livre dont tu es le héros. Le Voyageur, guide revenu de 2046, accompagne la visite ; chaque souvenir consulté fait monter la jauge de mémoire, et la mémoire collective grandit avec les visiteurs. Interface « Archives de 2046 » en HTML, CSS et JavaScript vanilla, sans ressource externe ni cookie ; fonctions Node.js sur Vercel (Paris).
+Une IA nous a projetés en 2046, puis ramenés en 2026 : nos souvenirs du futur s'effacent. Le musée raconte les réussites de l'Humanité de 2006 à 2046, en 7 salles (physique et maths, biologie, politique, culture, IT, espace, énergie), comme un livre dont tu es le héros. Le Voyageur, guide revenu de 2046, accompagne la visite ; chaque souvenir consulté fait monter la jauge de mémoire, et la mémoire collective grandit avec les visiteurs. Interface « Archives de 2046 » en HTML, CSS et JavaScript vanilla, sans ressource externe ni cookie ; serveur Node.js hébergé par le Numérilab (CESI La Rochelle).
 
 ## Les 4 défis
 
 | Défi | Où le voir | Documentation |
 | --- | --- | --- |
-| **1 · Conformité CNIL/RGPD** | [Mentions légales](https://ronflexcorp.vercel.app/mentions-legales.html), [confidentialité](https://ronflexcorp.vercel.app/confidentialite.html), [statistiques publiques](https://ronflexcorp.vercel.app/stats.html) ; pied de page commun avec partage en simples liens | `docs/registre-traitements.md`, `docs/choix-conformite.md`, `docs/audience.md`, `docs/conformite.md` (source du PDF) |
-| **2 · Le musée en terminal** | `curl -sL --max-time 10 https://ronflexcorp.vercel.app/` | `docs/rendu-defi2.md`, section « Version terminal » ci-dessous |
-| **3 · Cyber Escape Challenge** | https://ronflexcorp.vercel.app/escape/ (porte de la salle IT) | `docs/cyber-escape.md` (solutions rendues à part) |
-| **4 · Info ou intox** | https://ronflexcorp.vercel.app/info-intox/ (« Vrai souvenir ou faux souvenir ? ») | section « Défi 4 » ci-dessous |
+| **1 · Conformité CNIL/RGPD** | [Mentions légales](https://ronflexcorp.cesilarochelle.fr/mentions-legales.html), [confidentialité](https://ronflexcorp.cesilarochelle.fr/confidentialite.html), [statistiques publiques](https://ronflexcorp.cesilarochelle.fr/stats.html) ; pied de page commun avec partage en simples liens | `docs/registre-traitements.md`, `docs/choix-conformite.md`, `docs/audience.md`, `docs/conformite.md` (source du PDF) |
+| **2 · Le musée en terminal** | `curl -sL --max-time 10 https://ronflexcorp.cesilarochelle.fr/` | `docs/rendu-defi2.md`, section « Version terminal » ci-dessous |
+| **3 · Cyber Escape Challenge** | https://ronflexcorp.cesilarochelle.fr/escape/ (porte de la salle IT) | `docs/cyber-escape.md` (solutions rendues à part) |
+| **4 · Info ou intox** | https://ronflexcorp.cesilarochelle.fr/info-intox/ (« Vrai souvenir ou faux souvenir ? ») | section « Défi 4 » ci-dessous |
 
 Ce qu'il faut déposer pour chaque défi : `docs/rendus.md`. Contrôle du site déployé : `bash scripts/verifier.sh`.
 
@@ -43,13 +43,12 @@ npm run dev
 
 Le site s'ouvre sur http://localhost:3000/ dans un navigateur, et la version terminal répond à `curl -sL http://localhost:3000/`. Le serveur de développement applique les mêmes règles que `vercel.json` (`vercel dev` n'applique pas les conditions `has` et `missing` en local).
 
-Variables d'environnement facultatives (même noms que sur Vercel) : `KV_REST_API_URL` et `KV_REST_API_TOKEN` (Redis : mémoire collective et audience, sinon « hors ligne »), `ESCAPE_SECRET` (Cyber Escape), `ANTHROPIC_API_KEY` (IA d'Info ou intox, sinon grille seule). Pour les récupérer : `npx vercel env pull .env.local`, puis `node --env-file=.env.local scripts/serveur-dev.js`.
+Variables d'environnement facultatives (mêmes noms que sur le serveur, `/etc/ronflexcorp.env`) : `KV_REST_API_URL` et `KV_REST_API_TOKEN` (Redis : mémoire collective et audience, sinon « hors ligne »), `ESCAPE_SECRET` (Cyber Escape), `ANTHROPIC_API_KEY` (IA d'Info ou intox, sinon grille seule). Pour les utiliser en local, les mettre dans `.env.local`, puis `node --env-file=.env.local scripts/serveur-dev.js`.
 
 | Commande | Rôle |
 | --- | --- |
 | `npm test` | Tests (terminal, pages, audience, Cyber Escape, grille de fiabilité) |
 | `npm run valider` | Contrôle de `data/pages.json` |
-| `npm run enigmes` | Régénère `data/enigmes.json` (à lancer après toute modification de `data/pages.json`) |
 | `bash scripts/verifier.sh [URL]` | Contrôle du site déployé (terminal, navigateur, mémoire collective, ressources externes) |
 
 Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le moteur y signale les erreurs de contenu.
@@ -62,8 +61,7 @@ Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le mot
 | `css/style.css` | Direction artistique « Archives de 2046 » (variables des deux thèmes, biseaux, effet « le futur s'efface », accessibilité) |
 | `css/composants.css` | Guide, menu à sélecteur, fiche d'archive, plan, porte, fin |
 | `js/app.js` | Le moteur et le routeur : `#accueil`, `#plan`, `#salle=N`, `#page=id`, `#fin` |
-| `js/composants/` | Composants : guide, menu, fiche, jauge, plan, corruption, thème, progression, parcours chronologique (`chronologie.js`), énigmes (`enigmes.js`) |
-| `data/enigmes.json` | Énigmes du parcours (empreintes SHA-256 des réponses, jamais les réponses), produit par `npm run enigmes` |
+| `js/composants/` | Composants : guide, menu, fiche, jauge, plan, corruption, thème, progression |
 | `mentions-legales.html`, `confidentialite.html` | Informations légales et politique de confidentialité (défi 1) |
 | `docs/registre-traitements.md`, `docs/choix-conformite.md` | Registre des traitements et justification des choix (partage, audience, stockage) |
 | `escape/`, `api/escape/`, `lib/escape/` | Cyber Escape Challenge (défi 3) : jeu, vérification serveur, empreintes (voir `docs/cyber-escape.md`) |
@@ -72,29 +70,27 @@ Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le mot
 | `images/` | Illustrations des pages (SVG locaux) |
 | `fonts/` | Polices woff2 hébergées dans le dépôt, avec leurs licences OFL |
 | `data/salles.json` | Les 7 salles (numéro, nom, couleur), lues par le site et par le serveur |
-| `api/terminal.js` | Fonction Vercel : le musée en texte pour `curl`, `wget` et HTTPie (défi 2) |
+| `api/terminal.js` | Fonction Node.js : le musée en texte pour `curl`, `wget` et HTTPie (défi 2) |
 | `lib/pages.js` | Lecture de `data/` côté serveur, partagée par toutes les fonctions |
-| `lib/dossiers.js`, `docs/themes-musee.json` | Dossiers thématiques des salles lus en terminal (`/{salle}/dossier`) |
-| `lib/securite.js` | En-têtes de sécurité posés par les fonctions (CSP, `Referrer-Policy`…) |
 | `lib/souvenirs.js` | Mémoire collective (compteur Upstash Redis, délai court) |
 | `api/souvenirs.js` | `GET /api/souvenirs` : la mémoire collective en JSON |
 | `docs/rendu-defi2.md` | Rendu du défi 2 : URL et commandes pour le jury |
 | `lib/terminal/` | Mise en forme terminal : couleurs ANSI, largeur visible, cadres, titre, écrans |
-| `scripts/` | Serveur de développement, reproduction locale des routes de `vercel.json`, validateur, générateurs (énigmes, empreintes du Cyber Escape, EXIF) |
+| `scripts/` | Serveur de développement et reproduction locale des routes de `vercel.json` |
 | `tests/` | Tests `npm test` (aucune balise, 80 colonnes, Content-Type, routage, audience, Cyber Escape, fiabilité) |
 | `js/audience.js`, `api/hit.js`, `api/stats.js`, `lib/audience.js`, `stats.html` | Mesure d'audience sans cookie et statistiques publiques (voir `docs/audience.md`) |
 | `scripts/verifier.sh` | Contrôle du site déployé |
-| `vercel.json` | Configuration Vercel : routage terminal/navigateur, en-têtes de sécurité |
+| `vercel.json` | Routage (lu par nos scripts) : routage terminal/navigateur, en-têtes de sécurité |
 
 ## Version terminal (défi 2)
 
 ```bash
-curl -sL --max-time 10 https://ronflexcorp.vercel.app/
+curl -sL --max-time 10 https://ronflexcorp.cesilarochelle.fr/
 ```
 
 La même adresse sert deux versions. La racine `/` est envoyée vers `api/terminal.js` quand le client est un terminal : son User-Agent contient curl, Wget ou HTTPie (sans tenir compte de la casse), ou son en-tête `Accept` ne contient pas `text/html`. Un navigateur reçoit toujours `index.html`.
 
-Ce routage utilise `routes` et non `rewrites` : sur Vercel, les fichiers statiques passent avant les `rewrites`, et `index.html` gagnerait toujours sur `/`.
+Ce routage utilise `routes` et non `rewrites` : avec la configuration `vercel.json` d'origine, les fichiers statiques passent avant les `rewrites`, et `index.html` gagnerait toujours sur `/`.
 
 La réponse est en `text/plain; charset=utf-8` avec des couleurs ANSI 24 bits. Elle ne contient jamais de balise HTML et aucune ligne ne dépasse 80 colonnes : `npm test` le vérifie pour toutes les routes.
 
@@ -111,11 +107,11 @@ La réponse est en `text/plain; charset=utf-8` avec des couleurs ANSI 24 bits. E
 
 Commandes à donner au jury : voir `docs/rendu-defi2.md`.
 
-En local, sans les variables Redis, la mémoire collective s'affiche « hors ligne ». Pour la brancher, récupérer les variables avec `npx vercel env pull .env.local` (compte Vercel du projet), puis lancer `node --env-file=.env.local scripts/serveur-dev.js`.
+En local, sans les variables Redis, la mémoire collective s'affiche « hors ligne ». Pour la brancher, mettre les variables dans `.env.local`, puis lancer `node --env-file=.env.local scripts/serveur-dev.js`.
 
 ## Défi 4 · Info ou intox : « Vrai souvenir ou faux souvenir ? »
 
-**Adresse publique :** https://ronflexcorp.vercel.app/info-intox/ (aussi depuis le hall du musée).
+**Adresse publique :** https://ronflexcorp.cesilarochelle.fr/info-intox/ (aussi depuis le hall du musée).
 
 Le Voyageur, revenu de 2046, ne sait plus trier ses souvenirs. Le visiteur colle un texte (5 000 caractères au plus) et clique sur « Analyser ». Le module :
 
@@ -160,8 +156,8 @@ Chaque critère renvoie son poids, ses points, une explication en une phrase et 
 
 ### Rôle exact de l'IA
 
-- **Facultative** : la case « Utiliser l'IA » est **décochée par défaut**. Décochée, tout se passe dans le navigateur, sans aucun appel réseau. Cochée, la page dit où part le texte : notre serveur (Vercel, Paris) puis l'API d'**Anthropic (États-Unis)**, pour cette seule analyse.
-- **Ce qu'elle fait** (`api/analyse.js`, modèle d'Anthropic, sortie JSON imposée par un schéma) : extraire les affirmations vérifiables (extrait, type, ce qu'il faudrait vérifier) et qualifier le ton (catégorie et mots qui jouent sur l'émotion).
+- **Facultative** : la case « Utiliser l'IA » est **décochée par défaut**. Décochée, tout se passe dans le navigateur, sans aucun appel réseau. Cochée, la page dit où part le texte : notre serveur (hébergé par le Numérilab, CESI La Rochelle) puis l'API Claude d'**Anthropic (États-Unis)**, pour cette seule analyse.
+- **Ce qu'elle fait** (`api/analyse.js`, modèle Claude Opus 5.5, sortie JSON imposée par un schéma) : extraire les affirmations vérifiables (extrait, type, ce qu'il faudrait vérifier) et qualifier le ton (catégorie et mots qui jouent sur l'émotion).
 - **Ce qu'elle ne fait jamais** : donner un score ou un verdict. Ses extraits sont revérifiés (ils doivent figurer mot pour mot dans le texte, sinon ils sont ignorés), puis comptés par la grille avec les mêmes règles : ils remplacent la liste d'affirmations du critère « affirmations » et ajoutent des signaux au critère « ton ». Les critères concernés portent l'étiquette « avec l'IA ».
 - **Repli** : sans clé (`ANTHROPIC_API_KEY`), en cas d'erreur, de délai dépassé (25 s) ou de refus, le serveur renvoie la grille seule, et la page affiche « Mode : grille seule » avec la raison. Si le modèle est surchargé, l'API d'Anthropic bascule d'elle-même sur un modèle de secours (option `fallbacks: "default"`).
 - **Données** : le texte n'est ni stocké ni journalisé, ni par notre serveur ni dans le navigateur (pas de sessionStorage). Il est conseillé de ne pas coller de données personnelles.
@@ -201,12 +197,10 @@ Chaque page de `data/pages.json` suit ce format :
 - `image` : `null` si pas d'image. Le texte alternatif `alt` est obligatoire.
 - `choix` : `vers` contient l'`id` de la page cible, ou `accueil`.
 
-Champs facultatifs : `titre`, `type` (`accueil`, `salle`, `fiche`, `cachee`, `fin`), `statut` (`verifie`, `annonce` ou `a-verifier`), `source` (texte ou `{ "texte", "url" }`). Fiches après 2026 : `prevision` (`prevu`, `objectif`, `prevision`, `scenario`, `incertain`, `question_ouverte`, `en_cours`, affiché dans le badge) et `base` (sur quoi repose la date). Une page avec `"fin": 40` est une fin, affichée si la jauge atteint 40 % (voir `docs/notes-equipe.md`).
+Champs facultatifs : `titre`, `statut` (`verifie` ou `annonce`), `source` (texte ou `{ "texte", "url" }`). Une page avec `"fin": 40` est une fin, affichée si la jauge atteint 40 % (voir CLAUDE.md).
 
 Chaque salle a 3 portails : « Remonter en 2006 » (sa page la plus ancienne), « Voir 2026 », « Portail vers 2046 » (sa première page après 2026). Une salle sans page s'affiche « En restauration ».
 Chaque page a sa propre adresse : `/#page=espace-2012`. La progression reste dans `sessionStorage` (onglet courant, aucun identifiant).
-
-**Parcours chronologique (site web).** Dans chaque salle, la visite part de 2006 : chaque fiche ouvre la suivante de la frise (`js/composants/chronologie.js`). Tous les 5 souvenirs, une énigme (une phrase d'une fiche lue, avec un mot caché) garde le passage à l'année suivante ; la réponse est vérifiée dans le navigateur par empreinte. La version terminal n'est pas verrouillée : le jury peut tout lire.
 
 ## Règles du projet
 

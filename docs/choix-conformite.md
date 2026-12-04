@@ -20,7 +20,7 @@ Pages CNIL de référence (non consultables depuis l'environnement où ce docume
 - Code (pied de page de chaque page, par exemple `index.html`) :
 
   ```html
-  <a class="partage-lien" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fronflexcorp.vercel.app%2F"
+  <a class="partage-lien" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fronflexcorp.cesilarochelle.fr%2F"
      target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (nouvel onglet)</span></a>
   ```
 
@@ -28,7 +28,7 @@ Pages CNIL de référence (non consultables depuis l'environnement où ce docume
 - `rel="noopener noreferrer"` et l'en-tête `Referrer-Policy: no-referrer` (`vercel.json`) : le réseau ne reçoit pas l'adresse de la page quittée (seule l'adresse du musée, mise volontairement dans le lien de partage).
 - CSP `default-src 'self'` (`vercel.json`) : même par erreur, un script ou une image d'un réseau serait bloqué par le navigateur.
 - Test automatique `tests/pages.test.js` : au moins 2 liens de partage par page, tous en `target="_blank"` et `rel="noopener noreferrer"`, aucune ressource externe dans aucune page.
-- **Captures à faire** : outils du navigateur, onglet Réseau, filtre « domaines tiers », page rechargée : aucune requête hors de `ronflexcorp.vercel.app` ; onglet Application > Cookies : vide. Puis survol (sans clic) des liens de partage : toujours aucune requête.
+- **Captures à faire** : outils du navigateur, onglet Réseau, filtre « domaines tiers », page rechargée : aucune requête hors de `ronflexcorp.cesilarochelle.fr` ; onglet Application > Cookies : vide. Puis survol (sans clic) des liens de partage : toujours aucune requête.
 
 ## 2. Mesure d'audience → **sans traceur, donc sans consentement**
 
@@ -49,7 +49,7 @@ Pages CNIL de référence (non consultables depuis l'environnement où ce docume
 - [x] `stats.html` : n'affiche que des chiffres agrégés ;
 - [x] `docs/audience.md` cohérent avec `confidentialite.html`.
 
-**Preuves.** Extraits de `js/audience.js` et `api/hit.js` ; `tests/audience.test.js` ; test dans Chromium : chaque vue produit une seule requête `POST /api/hit` vers `ronflexcorp.vercel.app`, de contenu `{"vue":"…"}`, sans en-tête `Cookie` ; après la visite, `document.cookie` est vide et `localStorage` est vide (le `sessionStorage` ne contient que les clés du jeu, point 3).
+**Preuves.** Extraits de `js/audience.js` et `api/hit.js` ; `tests/audience.test.js` ; test dans Chromium : chaque vue produit une seule requête `POST /api/hit` vers `ronflexcorp.cesilarochelle.fr`, de contenu `{"vue":"…"}`, sans en-tête `Cookie` ; après la visite, `document.cookie` est vide et `localStorage` est vide (le `sessionStorage` ne contient que les clés du jeu, point 3).
 
 ## 3. Progression, thème et Cyber Escape (sessionStorage) → **dispensés de consentement**
 
@@ -62,7 +62,7 @@ Pages CNIL de référence (non consultables depuis l'environnement où ce docume
 Le texte collé peut partir vers une API d'IA extérieure (Anthropic) : ce n'est pas un traceur, mais un envoi de données à un sous-traitant. Choix faits (`info-intox/`, `api/analyse.js`) :
 
 - par défaut, **aucun envoi** : la grille `lib/fiabilite.js` tourne dans le navigateur ;
-- une case « Utiliser l'IA », **décochée par défaut**, juste au-dessus du bouton « Analyser », avec une phrase qui dit où part le texte (notre serveur à Paris, puis l'API d'Anthropic, États-Unis) et qu'il n'est stocké nulle part ; refuser est aussi simple qu'accepter (ne pas cocher) ;
+- une case « Utiliser l'IA », **décochée par défaut**, juste au-dessus du bouton « Analyser », avec une phrase qui dit où part le texte (notre serveur, hébergé par le Numérilab au CESI La Rochelle, puis l'API Claude d'Anthropic, États-Unis) et qu'il n'est stocké nulle part ; refuser est aussi simple qu'accepter (ne pas cocher) ;
 - le serveur ne garde ni le texte ni le résultat et n'écrit rien dans les journaux ; clé d'API côté serveur seulement ;
 - la page conseille de ne pas coller de données personnelles.
 

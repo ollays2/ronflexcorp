@@ -35,8 +35,19 @@ const TYPES = {
   '.md': 'text/plain; charset=utf-8',
 };
 
-/** Crée le serveur (exporté pour les tests). */
-export function creerServeur() {
+/* En production (scripts/serveur.js), seuls ces fichiers sont servis : pages,
+   styles, scripts du navigateur, données, polices, images, et les deux modules
+   de lib/ que le navigateur importe (Info ou intox). Le reste du dépôt (lib/,
+   docs/, scripts/, tests/, package.json…) n'est jamais exposé. */
+const PUBLICS = /^\/(?:$|[\w-]+\.html$|favicon\.svg$|(?:css|js|data|fonts|images|escape|info-intox)\/|lib\/fiabilite(?:-exemples)?\.js$)/;
+/* Fichiers qui ne changent presque jamais : gardés une semaine par le navigateur. */
+const DURABLES = /^\/(?:fonts|images)\//;
+
+/**
+ * Crée le serveur (exporté pour les tests).
+ * @param {{ production?: boolean }} options  production : liste blanche PUBLICS et en-têtes de cache
+ */
+export function creerServeur({ production = false } = {}) {
   return createServer(async (requete, reponse) => {
     const adresse = new URL(requete.url, 'http://local');
     const chemin = decodeURIComponent(adresse.pathname);
@@ -48,8 +59,21 @@ export function creerServeur() {
     for (const [cle, valeur] of adresse.searchParams) if (!cible.searchParams.has(cle)) cible.searchParams.set(cle, valeur);
     if (FONCTIONS[cible.pathname]) {
       requete.url = cible.pathname + cible.search;
-      return FONCTIONS[cible.pathname](requete, reponse);
+      try {
+        return await FONCTIONS[cible.pathname](requete, reponse);
+      } catch (erreur) {
+        // Une fonction qui plante ne doit pas arrêter tout le serveur.
+        console.error(`Erreur dans ${cible.pathname} :`, erreur);
+        if (!reponse.headersSent) reponse.statusCode = 500;
+        return reponse.end(reponse.headersSent ? undefined : 'Erreur interne\n');
+      }
     }
+    if (production && !PUBLICS.test(chemin)) {
+      reponse.statusCode = 404;
+      reponse.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      return reponse.end('Introuvable\n');
+    }
+    if (production) reponse.setHeader('Cache-Control', DURABLES.test(chemin) ? 'public, max-age=604800' : 'no-cache');
 
     // 2. Fichiers statiques (sans sortir du dossier du projet)
     const fichier = normalize(join(RACINE, chemin.endsWith('/') ? `${chemin}index.html` : chemin));

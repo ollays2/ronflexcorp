@@ -9,7 +9,7 @@
        body: JSON.stringify({ texte: '…' }) })
      → { ia: { utilisee, message, qualification }, analyse: { score, niveau, criteres, … } }
 
-   Rôle de l'IA (Anthropic) : extraire les affirmations vérifiables
+   Rôle de l'IA (Claude, d'Anthropic) : extraire les affirmations vérifiables
    et qualifier le ton, en JSON. Elle ne donne JAMAIS de score ni de verdict :
    ses extraits sont revérifiés (mot pour mot dans le texte) puis comptés par
    la grille déterministe de lib/fiabilite.js, critère par critère.
