@@ -81,7 +81,7 @@
           <div class="intox-ia">
             <input type="checkbox" id="utiliser-ia" name="ia" aria-describedby="explication-ia">
             <label for="utiliser-ia">Utiliser l'IA pour repérer les affirmations et le ton</label>
-            <p class="intox-note" id="explication-ia">Case décochée : l'analyse se fait entièrement dans ton navigateur, rien n'est envoyé. Case cochée : à chaque clic sur « Analyser », le texte est envoyé à notre serveur (Vercel, Paris), puis à l'API Claude d'<strong>Anthropic (États-Unis)</strong>, pour cette seule analyse. Nous ne le gardons pas ; Anthropic le conserve selon ses propres conditions, sans entraîner ses modèles dessus (voir <a href="../confidentialite.html">Confidentialité</a>, point 6). L'IA ne donne jamais le score.</p>
+            <p class="intox-note" id="explication-ia">Case décochée : l'analyse se fait entièrement dans ton navigateur, rien n'est envoyé. Case cochée : à chaque clic sur « Analyser », le texte est envoyé à notre serveur (Vercel, Paris), puis à l'API d'<strong>Anthropic (États-Unis)</strong>, pour cette seule analyse. Nous ne le gardons pas ; Anthropic le conserve selon ses propres conditions, sans entraîner ses modèles dessus (voir <a href="../confidentialite.html">Confidentialité</a>, point 6). L'IA ne donne jamais le score.</p>
           </div>
 
           <p class="intox-actions">
@@ -133,7 +133,7 @@
         <details class="intox-methode">
           <summary>Comment le score est calculé</summary>
           <p>Une grille déterministe (<code>lib/fiabilite.js</code>) : le même texte donne toujours le même résultat. 8 critères pondérés, total 100 : source citée ou lien (20), auteur identifiable (10), date précise (10), chiffres avec unité et origine (10), ton mesuré (20), pas d'affirmations absolues (10), cohérence interne (10), affirmations rattachées à une source (10).</p>
-          <p>Avec l'IA, Claude repère seulement les affirmations vérifiables et les mots qui jouent sur l'émotion. Chaque extrait est revérifié (il doit figurer mot pour mot dans le texte), puis compté par la grille avec les mêmes règles. L'IA ne donne ni score ni verdict.</p>
+          <p>Avec l'IA, le modèle d'Anthropic repère seulement les affirmations vérifiables et les mots qui jouent sur l'émotion. Chaque extrait est revérifié (il doit figurer mot pour mot dans le texte), puis compté par la grille avec les mêmes règles. L'IA ne donne ni score ni verdict.</p>
           <p>Limites : la grille juge la forme, pas le fond. Un texte bien présenté peut être faux, et une vraie information mal écrite peut paraître douteuse. Le résultat est un point de départ pour vérifier, pas une réponse.</p>
         </details>
       </section>

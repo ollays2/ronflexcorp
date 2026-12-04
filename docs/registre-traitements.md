@@ -79,7 +79,7 @@ Ce n'est pas un traitement de données personnelles au sens strict (aucun identi
 | Base légale | Consentement (art. 6.1.a RGPD) : case « Utiliser l'IA », décochée par défaut, placée juste au-dessus du bouton « Analyser », avec une phrase qui dit où part le texte. Sans la case, l'analyse se fait dans le navigateur et rien n'est envoyé. Retrait : décocher la case. |
 | Catégories de données | Texte collé par le visiteur (5 000 caractères au plus ; peut contenir des données personnelles si le visiteur en met : la page lui conseille de ne pas le faire). |
 | Personnes concernées | Visiteurs qui utilisent l'outil avec l'IA ; personnes éventuellement citées dans le texte. |
-| Destinataires | Fonction `api/analyse.js` ; Anthropic (API Claude). |
+| Destinataires | Fonction `api/analyse.js` ; Anthropic (API d'IA). |
 | Sous-traitants (lieu) | Vercel Inc. (fonction à Paris, `cdg1`). Anthropic : Anthropic Ireland, Limited pour les clients de l'EEE (conditions commerciales d'Anthropic), société mère Anthropic, PBC (San Francisco, États-Unis) ; traitement aux États-Unis. |
 | Transferts hors UE | Oui (Anthropic, États-Unis) : clauses contractuelles types 2021/914 (modules 2 et 3) intégrées à l'accord de traitement des données d'Anthropic (https://www.anthropic.com/legal/data-processing-addendum). |
 | Durée de conservation | Chez nous : aucune (texte gardé en mémoire le temps de la requête, jamais enregistré ni journalisé ; résultat non stocké, même dans le navigateur). Chez Anthropic : selon ses conditions ; pas d'entraînement des modèles sur les données de l'API (« Anthropic may not train models on Customer Content from Services », conditions commerciales). |
