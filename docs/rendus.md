@@ -21,7 +21,7 @@ Les PDF ne sont jamais commités : ils sont produits en local dans `rendus/` (ig
 - **URL racine :** https://ronflexcorp.vercel.app/
 - **Les 3 commandes curl, dans l'ordre :**
   1. `curl -sL --max-time 10 https://ronflexcorp.vercel.app/`
-  2. `curl -sL --max-time 10 https://ronflexcorp.vercel.app/salle/espace`
+  2. `curl -sL --max-time 10 https://ronflexcorp.vercel.app/espace`
   3. `curl -d "id=espace-2041" --max-time 10 https://ronflexcorp.vercel.app/souvenir`
 - **Nom d'équipe :** RonflexCorp
 - **Contact :** maelhp17@gmail.com
