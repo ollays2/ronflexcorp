@@ -29,7 +29,7 @@
       <header>
         <p class="surtitre">Tes données</p>
         <h1>Confidentialité</h1>
-        <p>Dernière mise à jour : 3 décembre 2026, d'après le code du site à cette date.</p>
+        <p>Dernière mise à jour : 4 décembre 2026, d'après le code du site à cette date.</p>
       </header>
 
       <section aria-labelledby="t-bref">
@@ -49,6 +49,7 @@
         <h3>1. Les journaux techniques de l'hébergeur</h3>
         <p>Pour t'envoyer chaque page, le serveur de notre hébergeur, Vercel, reçoit ta demande : ton adresse IP, le nom de ton navigateur (User-Agent), l'adresse de la page demandée et l'heure. C'est le cas de tout site web. Vercel s'en sert pour faire fonctionner et protéger le service.</p>
         <p>Nous pouvons consulter les journaux des fonctions du site pendant 1 heure : le projet utilise l'offre gratuite « Hobby » de Vercel, qui ne garde ces journaux qu'une heure. Vercel garde aussi ses propres données selon sa <a href="https://vercel.com/legal/privacy-policy">politique de confidentialité</a>. Notre code n'écrit jamais ton adresse IP ni ton navigateur dans ces journaux.</p>
+        <p>La version terminal du musée (<code>curl</code>) regarde seulement si le nom du navigateur ressemble à un terminal (curl, wget, HTTPie), pour choisir entre texte en couleurs et texte simple. Ce nom n'est ni gardé, ni écrit nulle part.</p>
 
         <h3>2. La mesure d'audience</h3>
         <p>Pour savoir quelles salles intéressent les visiteurs, le site compte les pages vues avec un outil fait maison. À chaque page vue, le script <code>js/audience.js</code> envoie à notre serveur (<code>api/hit.js</code>) <strong>une seule information : le nom de la page</strong> (par exemple <code>salle-3</code>). Le serveur ajoute 1 au compteur de cette page pour le mois en cours.</p>
@@ -61,12 +62,12 @@
         </ul>
 
         <h3>3. La mémoire collective</h3>
-        <p>Quand tu cliques sur « Restaurer ce souvenir pour tous » (ou que tu le fais depuis un terminal avec <code>curl</code>), le serveur ajoute 1 au compteur total et 1 au compteur de cette page. Seul l'identifiant de la page est enregistré (par exemple <code>espace-2041</code>) : ni adresse IP, ni date, ni identifiant de visiteur. Ces compteurs sont gardés dans la base Redis d'Upstash, en Europe, tant que le musée est en ligne.</p>
+        <p>Quand tu cliques sur « Restaurer ce souvenir pour tous » (ou que tu le fais depuis un terminal avec <code>curl</code>), le serveur ajoute 1 au compteur total et 1 au compteur de cette page. Seul l'identifiant de la page est enregistré (par exemple <code>espace-2041</code>) : ni adresse IP, ni date, ni identifiant de visiteur. Ces compteurs sont gardés dans la base Redis d'Upstash, à Francfort (Union européenne), tant que le musée est en ligne.</p>
 
         <h3>4. Ta progression et ton thème (dans ton navigateur)</h3>
         <p>Pour que la jauge de mémoire et la fin du musée suivent ta visite, ton navigateur garde, dans son <code>sessionStorage</code> :</p>
         <ul>
-          <li><code>musee-progression</code> : la liste des pages que tu as ouvertes et des énigmes du parcours que tu as résolues (par exemple <code>enigme:physique-2015</code>) ; ta réponse à une énigme est vérifiée dans ton navigateur et n'est ni gardée ni envoyée ;</li>
+          <li><code>musee-progression</code> : la liste des pages que tu as ouvertes (c'est elle qui ouvre la fiche suivante de chaque frise ; les souvenirs rendus par le Cyber Escape y sont ajoutés) et des énigmes du parcours que tu as résolues (par exemple <code>enigme:physique-2015</code>) ; ta réponse à une énigme est vérifiée dans ton navigateur et n'est ni gardée ni envoyée ;</li>
           <li><code>musee-theme</code> : le thème clair ou sombre, seulement si tu as utilisé le bouton ;</li>
           <li><code>musee-escape</code> : les numéros des énigmes du Cyber Escape que tu as résolues (par exemple 1 et 2), seulement si tu y joues.</li>
         </ul>
@@ -139,7 +140,7 @@
               <tr><td>Journaux des fonctions chez Vercel</td><td>1 heure (offre Hobby)</td></tr>
               <tr><td>Compteurs d'audience</td><td>25 mois après le début du mois compté, puis effacement automatique</td></tr>
               <tr><td>Compteurs de la mémoire collective</td><td>Tant que le musée est en ligne (ils ne concernent personne)</td></tr>
-              <tr><td>Progression et thème (sessionStorage)</td><td>Jusqu'à la fermeture de l'onglet</td></tr>
+              <tr><td>Progression, thème et Cyber Escape (sessionStorage)</td><td>Jusqu'à la fermeture de l'onglet</td></tr>
               <tr><td>Réponses du Cyber Escape</td><td>Aucune conservation : vérifiées puis oubliées</td></tr>
               <tr><td>Textes analysés par Info ou intox</td><td>Aucune conservation chez nous ; chez Anthropic (seulement avec « Utiliser l'IA »), selon ses conditions</td></tr>
             </tbody>

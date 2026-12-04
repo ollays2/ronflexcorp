@@ -5,7 +5,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -73,5 +73,31 @@ test('le code du site ne dépose aucun cookie et ne garde rien hors de sessionSt
   for (const fichier of fichiers) {
     const code = lire(fichier);
     assert.ok(!/document\.cookie|localStorage|indexedDB/.test(code), `${fichier} : stockage persistant`);
+  }
+});
+
+test('aucun cookie ni stockage persistant dans tout le code (navigateur et serveur)', () => {
+  const dossiers = ['js', 'js/composants', 'escape', 'info-intox', 'api', 'api/escape', 'lib', 'lib/escape', 'lib/terminal'];
+  for (const dossier of dossiers) {
+    for (const nom of readdirSync(join(RACINE, dossier)).filter((f) => f.endsWith('.js'))) {
+      const fichier = `${dossier}/${nom}`;
+      // Les commentaires peuvent citer ces mots pour dire qu'ils ne sont pas utilisés
+      const code = lire(fichier).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+      assert.ok(!/document\.cookie|localStorage|indexedDB|set-cookie/i.test(code), `${fichier} : cookie ou stockage persistant`);
+    }
+  }
+});
+
+test('les fonctions servies par les routes posent les mêmes en-têtes de sécurité que vercel.json', async () => {
+  const config = JSON.parse(lire('vercel.json'));
+  const attendus = Object.fromEntries(config.headers[0].headers.map(({ key, value }) => [key, value]));
+  const { EN_TETES_SECURITE } = await import('../lib/securite.js');
+  assert.deepEqual(EN_TETES_SECURITE, attendus);
+  for (const module of ['../api/terminal.js', '../api/escape/reserve.js']) {
+    const { default: fonction } = await import(module);
+    const entetes = {};
+    const reponse = { statusCode: 0, setHeader(cle, valeur) { entetes[cle] = valeur; }, end() {} };
+    await fonction({ method: 'GET', url: '/?vue=aide', headers: { 'user-agent': 'curl/8.5.0', accept: '*/*' } }, reponse);
+    for (const [cle, valeur] of Object.entries(attendus)) assert.equal(entetes[cle], valeur, `${module} : ${cle}`);
   }
 });
