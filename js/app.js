@@ -24,6 +24,7 @@
      corruption.js   effet « le futur s'efface »
      theme.js        thème clair / sombre
      progression.js  pages déjà ouvertes (sessionStorage)
+     chronologie.js  parcours chronologique obligatoire (2006 → 2046)
 
    Sommaire
      1. Configuration et état
@@ -44,6 +45,7 @@ import { dire, initialiserGuide } from './composants/guide.js';
 import { chargerCollective, majJauge, memoireCollective, restaurerPourTous } from './composants/jauge.js';
 import { creerMenu } from './composants/menu.js';
 import { $, creer, creerDecoratif, estFutur, pluriel, separateur, ANNEE_PRESENT } from './composants/outils.js';
+import { etatChronologique, prochaineFiche } from './composants/chronologie.js';
 import { creerPlan } from './composants/plan.js';
 import { ecrireProgression, effacerProgression, lireProgression } from './composants/progression.js';
 import { initialiserTheme } from './composants/theme.js';
@@ -108,6 +110,24 @@ const pagesDeSalle = (numero) =>
   etat.listePages
     .filter((page) => page.salle === numero && page.type !== 'salle') // la page d'entrée n'est pas une archive
     .sort((a, b) => a.annee - b.annee);
+
+/**
+ * Parcours chronologique : la fiche est-elle verrouillée ?
+ * Renvoie null si elle est ouverte (ou hors frise : hall, page cachée,
+ * entrée de salle), sinon { cle, prochaine } : la fiche à restaurer juste
+ * avant celle-ci, et la prochaine fiche ouverte de la salle.
+ */
+function verrou(page) {
+  if (!page || page.type === 'salle' || !salleNumero(page.salle)) return null;
+  const fiches = pagesDeSalle(page.salle);
+  const infos = etatChronologique(fiches, etat.visitees).get(page.id);
+  if (!infos || infos.ouverte) return null;
+  return { cle: infos.cle, prochaine: prochaineFiche(fiches, etat.visitees) };
+}
+
+/** Texte court expliquant un verrou (lu tel quel par les lecteurs d'écran). */
+const raisonVerrou = (infos) =>
+  `Verrouillé : restaure d'abord le souvenir précédent (${infos.cle.annee})`;
 
 /** Pourcentage de mémoire du visiteur. */
 const pourcentage = () => majJauge(
@@ -252,6 +272,7 @@ function vueAccueil() {
     creerTitre('Le retour', 'Hall du musée · 2026'),
     creer('p', 'accueil-texte', 'Une IA t\'a projeté en 2046, puis ramené en 2026. Tes souvenirs du futur s\'effacent déjà. Ce musée garde la trace de 40 ans de réussites de l\'Humanité, en 7 salles.'),
     creer('p', 'accueil-texte', 'Chaque archive que tu ouvres restaure un souvenir et fait monter ta jauge de mémoire. La fin de la visite en dépend.'),
+    creer('p', 'accueil-texte', 'Ta mémoire se reconstruit dans l\'ordre : dans chaque salle, tu commences par les premières années (2006) et chaque souvenir restauré ouvre le suivant, jusqu\'à 2046.'),
   );
 
   const nbVues = etat.listePages.filter((page) => etat.visitees.has(page.id)).length;
@@ -266,7 +287,7 @@ function vueAccueil() {
 
   vue.append(intro, menu);
   dire(nbVues === 0
-    ? 'Bienvenue au musée. Je suis le Voyageur, revenu de 2046 comme toi. Ouvre le plan et choisis une salle : je te guiderai entre 2006 et 2046.'
+    ? 'Bienvenue au musée. Je suis le Voyageur, revenu de 2046 comme toi. Ouvre le plan et choisis une salle : on remonte d\'abord en 2006, puis on avance année après année jusqu\'à 2046.'
     : `Te revoilà dans le hall. Tu as déjà restauré ${pluriel(nbVues, 'souvenir')}. Continue, ou termine la visite quand tu veux.`);
   return 'Le retour';
 }
@@ -315,12 +336,22 @@ function portailsDe(numero) {
   const futur = pages.filter((page) => estFutur(page.annee));
   const jusquA2026 = pages.filter((page) => page.annee <= ANNEE_PRESENT);
 
-  const portail = (label, page) => (page
-    ? { label, href: adressePour(page.id), detail: detailAnnee(page), portail: true, salle: numero }
-    : { label, desactive: 'Scellé : aucune archive pour l\'instant', salle: numero });
+  const portail = (label, page) => {
+    if (!page) return { label, desactive: 'Scellé : aucune archive pour l\'instant', salle: numero };
+    const infos = verrou(page);
+    if (infos) return { label, desactive: `Verrouillé : avance dans la frise jusqu'à ${infos.cle.annee}`, salle: numero };
+    return { label, href: adressePour(page.id), detail: detailAnnee(page), portail: true, salle: numero };
+  };
+
+  // Reprendre la frise là où le visiteur s'est arrêté (sauf au tout début)
+  const prochaine = prochaineFiche(pages, etat.visitees);
+  const reprendre = prochaine && prochaine !== pages[0]
+    ? [{ label: 'Reprendre la frise', href: adressePour(prochaine.id), detail: detailAnnee(prochaine), portail: true, salle: numero }]
+    : [];
 
   return [
-    portail('Remonter en 2006', passe[0]),
+    ...reprendre,
+    portail('Remonter en 2006', passe[0] ?? pages[0]),
     portail('Voir 2026', present[0] ?? jusquA2026[jusquA2026.length - 1]),
     portail('Portail vers 2046', futur[0]),
   ];
@@ -370,6 +401,7 @@ function vueSalle(numero) {
     creerTitre(salle.nom, `Salle ${numero} · 2006–2046`),
   );
   if (salle.resume) vue.append(creer('p', 'salle-resume', salle.resume));
+  if (pages.length > 0) vue.append(creer('p', 'salle-resume', texteFrise(pages)));
 
   vue.append(creerMenu({ titre: 'Portails temporels', elements: portailsDe(numero), classe: 'menu-portails' }));
 
@@ -379,13 +411,12 @@ function vueSalle(numero) {
     vue.append(creerMenu({
       titre: 'Toutes les archives de la salle',
       aide: false,
-      elements: pages.map((page) => ({
-        label: estFutur(page.annee) && !etat.visitees.has(page.id) ? 'Archive corrompue' : nomPage(page),
-        href: adressePour(page.id),
-        detail: detailAnnee(page),
-        portail: estFutur(page.annee),
-        salle: numero,
-      })),
+      elements: pages.map((page) => {
+        const label = estFutur(page.annee) && !etat.visitees.has(page.id) ? 'Archive corrompue' : nomPage(page);
+        const infos = verrou(page);
+        if (infos) return { label, desactive: `${page.annee}, ${raisonVerrou(infos)}`, salle: numero };
+        return { label, href: adressePour(page.id), detail: detailAnnee(page), portail: estFutur(page.annee), salle: numero };
+      }),
     }));
   } else {
     vue.append(creer('p', 'message', 'Cette salle est en restauration : ses archives arrivent bientôt.'));
@@ -393,8 +424,17 @@ function vueSalle(numero) {
 
   dire(pages.length === 0
     ? `La salle ${salle.nom} est encore en restauration. Reviens plus tard, ou explore une autre salle.`
-    : `Salle ${salle.nom}. Trois portails : remonte en 2006, regarde 2026, ou franchis le portail vers 2046… si ta mémoire tient le coup.`);
+    : `Salle ${salle.nom}. ${texteFrise(pages)}`);
   return salle.nom;
+}
+
+/** Où en est la frise d'une salle (texte affiché et dit par le guide). */
+function texteFrise(pages) {
+  const vues = pages.filter((page) => etat.visitees.has(page.id)).length;
+  const prochaine = prochaineFiche(pages, etat.visitees);
+  if (!prochaine) return `Frise complète : tu as restauré les ${pages.length} souvenirs de cette salle, de ${pages[0].annee} à ${pages[pages.length - 1].annee}.`;
+  if (vues === 0) return `La frise se restaure dans l'ordre : commence en ${prochaine.annee}, chaque souvenir ouvre le suivant jusqu'à ${pages[pages.length - 1].annee}.`;
+  return `Frise : ${pluriel(vues, 'souvenir')} sur ${pages.length} restauré${vues > 1 ? 's' : ''}. Prochain souvenir à restaurer : ${prochaine.annee}.`;
 }
 
 
@@ -405,6 +445,8 @@ function vuePage(id) {
   const page = etat.pages.get(id);
   if (!page) return vueIntrouvable(`Aucune page « ${id} » dans les archives. Ce souvenir s'est peut-être effacé…`);
   if (typeof page.fin === 'number') return vueFin(page);
+  const infos = verrou(page);
+  if (infos) return vueVerrouillee(page, infos);
 
   const vue = nouvelleVue('vue-page', page.salle);
   const nomSalle = salleNumero(page.salle) ? nomDeSalle(page.salle) : (page.titre ?? 'Hors salle'); // accueil, page cachée
@@ -452,6 +494,8 @@ function choixDe(page) {
     if (choix.vers === 'fin') return { label: choix.label, href: '#fin', detail: 'Fin de la visite' };
     const cible = etat.pages.get(choix.vers);
     if (!cible) return { label: choix.label, desactive: 'Souvenir introuvable' };
+    const infos = verrou(cible);
+    if (infos) return { label: choix.label, desactive: raisonVerrou(infos), salle: cible.salle };
     const portail = estFutur(cible.annee);
     const detail = creer('span', 'menu-annee');
     if (portail) detail.append(creer('span', 'portail-mention', 'Portail temporel'), separateur());
@@ -561,6 +605,30 @@ function vueFin(pageForcee) {
       ? 'Une partie du futur est sauvée. Le reste t\'attend encore dans les salles.'
       : 'Ta mémoire vacille… Mais rien n\'est perdu : les salles t\'attendent.');
   return fin.titre || 'Fin de la visite';
+}
+
+/**
+ * Vue d'une fiche encore verrouillée (lien direct, favori, adresse tapée) :
+ * jamais d'impasse, on explique la règle et on propose la bonne fiche.
+ */
+function vueVerrouillee(page, { cle, prochaine }) {
+  const vue = nouvelleVue('vue-introuvable', page.salle);
+  const nomSalle = nomDeSalle(page.salle);
+  vue.append(
+    creerOutils([
+      { label: 'Salle', href: adresseSalle(page.salle), icone: '◱' },
+      { label: 'Plan', href: '#plan', icone: '◰' },
+    ]),
+    creerTitre('Souvenir verrouillé', `${nomSalle} · ${page.annee}`),
+    creer('p', '', `Ce souvenir de ${page.annee} est encore verrouillé. Dans le musée, la mémoire se reconstruit dans l'ordre : chaque salle commence par les premières années, et chaque souvenir restauré ouvre le suivant.`),
+    creer('p', '', `Pour l'ouvrir, restaure d'abord le souvenir précédent de la salle ${nomSalle} : « ${nomPage(cle)} » (${cle.annee}).`),
+  );
+  const elements = [];
+  if (prochaine) elements.push({ label: `Reprendre la frise en ${prochaine.annee}`, href: adressePour(prochaine.id), detail: detailAnnee(prochaine), portail: true, salle: page.salle });
+  elements.push({ label: `Revenir à la salle ${nomSalle}`, href: adresseSalle(page.salle), detail: '◱ Salle' });
+  vue.append(creerMenu({ titre: 'Que faire ?', elements, classe: 'menu-choix' }));
+  dire(`Pas si vite : ${page.annee} est encore verrouillé. Reprenons la frise ${prochaine ? `en ${prochaine.annee}` : 'dans l\'ordre'}.`);
+  return `Souvenir verrouillé (${page.annee})`;
 }
 
 /** Vue d'erreur (adresse inconnue). */
