@@ -5,6 +5,7 @@
 
 import { test, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import souvenirs from '../api/souvenirs.js';
 import terminal from '../api/terminal.js';
 import { chargerArchives } from '../lib/pages.js';
@@ -72,6 +73,10 @@ test('toutes les routes : 80 colonnes, aucune balise, Content-Type texte', async
   const { salles, pages } = await chargerArchives();
   const routes = ['/', '/plan', '/aide', '/souvenir', '/salle/inconnue', '/page/inconnue',
     ...salles.flatMap((s) => [`/salle/${slugSalle(s)}`, `/salle/${s.numero}`]),
+    // Dossiers thématiques (repris de la pull request curl) et page cachée
+    ...salles.flatMap((s) => ['dossier', 'notions', 'frise', 'situation', 'jalons', 'scenographie', 'inconnue']
+      .map((section) => `/salle/${slugSalle(s)}/${section}`)),
+    '/salle/inconnue/dossier', '/insolite',
     ...pages.map((p) => `/page/${p.id}`)];
   for (const route of routes) {
     const reponse = await appeler(route);
@@ -95,6 +100,24 @@ test('parcours : vrai contenu sur chaque écran', async () => {
   assert.ok(plan.includes('\x1b[38;2;116;143;252m') && plan.includes('\x1b[38;2;255;169;77m'), 'couleurs des salles');
   assert.equal((await appeler('/salle/inconnue')).statusCode, 404);
   assert.equal((await appeler('/page/inconnue')).statusCode, 404);
+});
+
+test('dossier d\'une salle : contenu de docs/themes-musee.json et adresses du site', async () => {
+  const dossiers = JSON.parse(readFileSync(new URL('../docs/themes-musee.json', import.meta.url), 'utf8'));
+  const it = dossiers.salles.find((s) => s.numero === 5);
+  const jalons = sansAnsi((await appeler('/salle/it/jalons')).corps);
+  assert.ok(it.jalons_2026_2046.every((j) => jalons.includes(j.date)), 'toutes les dates de jalons');
+  assert.ok(jalons.includes('◇ ') && jalons.includes('Légende'));
+  const complet = sansAnsi((await appeler('/salle/it/dossier')).corps);
+  for (const titre of ['NOTIONS', 'FRISE 2006–2026', 'SITUATION FIN 2026', 'JALONS 2026–2046', 'IDÉES DE SCÉNOGRAPHIE']) assert.ok(complet.includes(titre), titre);
+  // Toutes les commandes pointent vers le site, en curl -sL (« https:// »
+  // peut être retiré pour tenir en 80 colonnes : curl -L suit la redirection)
+  const commandes = complet.match(/curl [^\n]*/g);
+  assert.ok(commandes.length > 5 && commandes.every((c) => /^curl -sL (https:\/\/)?ronflexcorp\.vercel\.app\//.test(c)), 'adresses du site');
+  assert.ok(sansAnsi((await appeler('/salle/it')).corps).includes('/salle/it/dossier'), 'lien depuis la salle');
+  assert.ok(sansAnsi((await appeler('/insolite')).corps).includes(dossiers.collection_insolite.objets[0].nom));
+  assert.equal((await appeler('/salle/it/inconnue')).statusCode, 404);
+  assert.equal((await appeler('/salle/inconnue/jalons')).statusCode, 404);
 });
 
 test('page du futur : corrompue mais lisible, puis plus nette après restaurations', async () => {
@@ -165,6 +188,8 @@ test('vercel.json : chaque chemin terminal mène à la bonne vue', () => {
   assert.equal(destination('/plan', {}), '/api/terminal?vue=plan');
   assert.equal(destination('/aide/', {}), '/api/terminal?vue=aide');
   assert.equal(destination('/salle/espace', {}), '/api/terminal?vue=salle&nom=espace');
+  assert.equal(destination('/salle/espace/jalons/', {}), '/api/terminal?vue=dossier&nom=espace&section=jalons');
+  assert.equal(destination('/insolite', {}), '/api/terminal?vue=insolite');
   assert.equal(destination('/page/espace-2012', {}), '/api/terminal?vue=page&id=espace-2012');
   assert.equal(destination('/souvenir', {}), '/api/terminal?vue=souvenir');
 });

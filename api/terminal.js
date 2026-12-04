@@ -5,6 +5,9 @@
      /               accueil (seulement pour un client terminal)
      /plan           plan ASCII du musée
      /salle/{nom}    une salle : portails 2006/2026/2046 et inventions
+     /salle/{nom}/dossier    dossier thématique de la salle (ou une section :
+                     notions, frise, situation, jalons, scenographie)
+     /insolite       collection insolite (page cachée)
      /page/{id}      une page du livre-jeu et ses choix
      /aide           toutes les commandes
      /souvenir       POST id={id} : restaure un souvenir (mémoire partagée)
@@ -14,12 +17,14 @@
    toujours appelé avec un délai court : la réponse arrive sous 10 s.
    ============================================================================= */
 
+import { chargerDossiers, dossierDeSalle } from '../lib/dossiers.js';
 import { chargerArchives, pageParId } from '../lib/pages.js';
 import { lireMemoireSiPossible, MemoireIndisponible, restaurerSouvenir } from '../lib/souvenirs.js';
 import { sansAnsi } from '../lib/terminal/ansi.js';
 import { trouverSalle } from '../lib/terminal/commun.js';
 import { ecranAccueil } from '../lib/terminal/ecran-accueil.js';
 import { ecranAide } from '../lib/terminal/ecran-aide.js';
+import { ecranDossier, ecranInsolite, ecranSectionInconnue, sectionConnue } from '../lib/terminal/ecran-dossier.js';
 import { ecranPage } from '../lib/terminal/ecran-page.js';
 import { ecranPlan } from '../lib/terminal/ecran-plan.js';
 import { ecranSalle, ecranSalleInconnue } from '../lib/terminal/ecran-salle.js';
@@ -42,7 +47,8 @@ export function resoudreVue(requete) {
   let morceaux;
   if ((morceaux = chemin.match(/^\/page\/([^/]+)$/))) return { ...parametres, vue: 'page', id: morceaux[1] };
   if ((morceaux = chemin.match(/^\/salle\/([^/]+)$/))) return { ...parametres, vue: 'salle', nom: morceaux[1] };
-  if (chemin === '/plan' || chemin === '/aide' || chemin === '/souvenir') return { ...parametres, vue: chemin.slice(1) };
+  if ((morceaux = chemin.match(/^\/salle\/([^/]+)\/([^/]+)$/))) return { ...parametres, vue: 'dossier', nom: morceaux[1], section: morceaux[2] };
+  if (chemin === '/plan' || chemin === '/aide' || chemin === '/souvenir' || chemin === '/insolite') return { ...parametres, vue: chemin.slice(1) };
   return { ...parametres, vue: 'accueil' };
 }
 
@@ -137,6 +143,19 @@ export default async function terminal(requete, reponse) {
         else [statut, ecran] = [404, ecranSalleInconnue(archives, parametres.nom ?? '')];
         break;
       }
+      case 'dossier': {
+        // Dossier thématique (repris de la pull request curl) : docs/themes-musee.json
+        const salle = trouverSalle(archives.salles, parametres.nom);
+        const section = decodeURIComponent(String(parametres.section ?? 'dossier')).toLowerCase();
+        if (!salle) [statut, ecran] = [404, ecranSalleInconnue(archives, parametres.nom ?? '')];
+        else if (!sectionConnue(section)) [statut, ecran] = [404, ecranSectionInconnue(salle, section)];
+        else {
+          const dossiers = await chargerDossiers();
+          ecran = ecranDossier(archives, dossiers, salle, dossierDeSalle(dossiers, salle.numero), section);
+        }
+        break;
+      }
+      case 'insolite': ecran = ecranInsolite(await chargerDossiers()); break;
       case 'plan': ecran = ecranPlan(archives); break;
       case 'aide': ecran = ecranAide(archives); break;
       case 'souvenir': [statut, ecran] = await souvenir(requete, archives, parametres); break;
