@@ -59,6 +59,13 @@
         <p class="surtitre">Salle 5 · IT · porte blindée</p>
         <h1 id="page-titre" tabindex="-1">Cyber Escape Challenge</h1>
         <p>La salle IT est verrouillée. Derrière la porte, <strong>3 souvenirs sont corrompus</strong>. Chaque énigme résolue en restaure un et fait monter ta jauge de mémoire. Résous les trois pour ouvrir la salle.</p>
+        <h2 class="escape-intertitre">Comment jouer</h2>
+        <ul class="escape-regles">
+          <li>Les 3 énigmes s'ouvrent l'une après l'autre. Chacune te dit <strong>ce que tu cherches</strong>, <strong>où chercher</strong> et <strong>comment faire</strong>.</li>
+          <li>Un navigateur suffit : le musée te prête ses outils (décodeur, lecteur de métadonnées). Un terminal reste possible pour aller plus loin.</li>
+          <li>Bloqué ? Chaque énigme a <strong>3 indices</strong>, du plus léger au plus précis. Ils ne coûtent rien.</li>
+          <li>Les majuscules, les accents, les espaces et la ponctuation ne comptent pas dans tes réponses.</li>
+        </ul>
         <p class="escape-terminal">Depuis un terminal aussi : <code>curl -d "enigme=1&amp;reponse=…" https://ronflexcorp.vercel.app/api/escape/verifier</code></p>
       </section>
 
@@ -75,16 +82,37 @@
         <p class="surtitre">Énigme 1 · Cryptographie · <span class="enigme-etat" data-role="etat">ouverte</span></p>
         <h2 id="titre-enigme-1" tabindex="-1">La fiche chiffrée de 2013</h2>
         <div class="enigme-contenu">
-          <p>Cette fiche d'archive de la salle IT parle des révélations d'Edward Snowden. Le conservateur l'a chiffrée avec le <strong>chiffre de Vigenère</strong>.</p>
+          <p>Cette fiche d'archive parle des révélations d'Edward Snowden. Le conservateur l'a chiffrée avec le <strong>chiffre de Vigenère</strong>. Une fois déchiffrée, elle donne elle-même le mot de passe.</p>
+          <dl class="enigme-consignes biseau">
+            <dt>Ce que tu cherches</dt>
+            <dd>Le <strong>mot de passe</strong> écrit à la fin du message, une fois déchiffré (un seul mot).</dd>
+            <dt>Où trouver la clé</dt>
+            <dd>Dans la salle 1 du musée, sur la fiche <a href="../#page=physique-2026-ia">« Des IA qui démontrent » (2026)</a>. La clé est le <strong>nom de famille du mathématicien</strong> cité dans la fiche : <strong>5 lettres</strong>, en majuscules, sans accent.</dd>
+            <dt>Comment faire</dt>
+            <dd>Tape la clé dans le décodeur ci-dessous : le message s'affiche en clair. Si le texte reste illisible, la clé n'est pas la bonne.</dd>
+          </dl>
           <figure class="chiffre biseau">
             <figcaption>Fiche d'archive · Salle 5 · 2013 · chiffrée</figcaption>
-            <pre lang="zxx">HVXL EMCOS LVVLNW. IUZOJH JQCOHVQ FWZVOS DE JXFNIZOZSRTH RW QRVGW. GFGS VI CD DJIDLSJI GRFLI : MLUAPRQQW.</pre>
+            <pre lang="zxx" id="message-chiffre">HVXL EMCOS LVVLNW. IUZOJH JQCOHVQ FWZVOS DE JXFNIZOZSRTH RW QRVGW. GFGS VI CD DJIDLSJI GRFLI : MLUAPRQQW.</pre>
           </figure>
-          <p>La clé ? Je l'avais notée… dans une autre salle. <a href="../#salle=1">Salle 1, Physique et maths</a> : c'est le nom du mathématicien dont des IA ont résolu des problèmes en 2026. En majuscules, sans accent.</p>
-          <details class="enigme-indice">
-            <summary>Un indice ?</summary>
-            <p>Vigenère : chaque lettre de la clé décale une lettre du message (A = 0, B = 1, C = 2…). La clé se répète. Les espaces et la ponctuation ne comptent pas. Pour déchiffrer, on recule au lieu d'avancer.</p>
-          </details>
+          <form class="outil biseau" id="outil-vigenere" novalidate>
+            <p class="outil-titre">Décodeur de Vigenère du musée</p>
+            <label for="cle-vigenere">Clé (lettres seulement)</label>
+            <div class="enigme-saisie">
+              <input id="cle-vigenere" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" aria-describedby="aide-vigenere">
+              <button class="bouton bouton-secondaire biseau" type="submit">Déchiffrer</button>
+            </div>
+            <p class="outil-aide" id="aide-vigenere">Le décodeur recule chaque lettre du message de la valeur de la lettre de clé correspondante (A = 0, B = 1…).</p>
+            <output class="outil-resultat" id="resultat-vigenere" for="cle-vigenere" aria-live="polite"></output>
+          </form>
+          <div class="enigme-indices" data-role="indices">
+            <ol class="indices-liste">
+              <li hidden tabindex="-1"><strong>Indice 1.</strong> Ouvre la fiche « Des IA qui démontrent » dans un autre onglet : elle parle de « problèmes de … » posés par un mathématicien hongrois.</li>
+              <li hidden tabindex="-1"><strong>Indice 2.</strong> Le nom s'écrit avec un accent sur le o. Retire l'accent et passe tout en majuscules : 5 lettres, qui commencent par E.</li>
+              <li hidden tabindex="-1"><strong>Indice 3.</strong> Avec la bonne clé, le message commence par « DEUX MILLE TREIZE ». Le mot de passe est le dernier mot, après « CODE DE LA PREMIERE PORTE : ».</li>
+            </ol>
+            <button type="button" class="bouton-mini" data-role="indice-suivant">Afficher l'indice 1 sur 3</button>
+          </div>
         </div>
         <form class="enigme-formulaire" data-enigme="1" novalidate>
           <label for="reponse-1">Mot de passe de la première porte</label>
@@ -102,18 +130,34 @@
         <h2 id="titre-enigme-2" tabindex="-1">Le cliché d'exposition</h2>
         <p class="enigme-scellee" data-role="scellee">Scellée : résous d'abord l'énigme 1.</p>
         <div class="enigme-contenu" hidden>
-          <p>Ce cliché d'exposition a perdu sa légende. Mais une photo numérique bavarde : elle garde des informations sur elle-même, invisibles à l'écran.</p>
+          <p>Ce cliché d'exposition a perdu sa légende. Mais une photo numérique bavarde : le fichier garde des <strong>métadonnées EXIF</strong>, des informations cachées sur lui-même (appareil, date, auteur, et parfois l'endroit exact de la prise de vue).</p>
+          <dl class="enigme-consignes biseau">
+            <dt>Ce que tu cherches</dt>
+            <dd>Le <strong>nom du lieu</strong> où la photo a été prise (deux mots).</dd>
+            <dt>Où chercher</dt>
+            <dd>Pas dans l'image elle-même : dans ses métadonnées. Lis la <strong>description</strong> et les <strong>coordonnées GPS</strong> cachées dans le fichier.</dd>
+            <dt>Comment faire</dt>
+            <dd>Clique sur « Inspecter les métadonnées » (ou télécharge le cliché et lance <code>exiftool escape-cliche.jpg</code>). Copie ensuite les coordonnées dans une carte (OpenStreetMap, Google Maps…) pour voir où tu tombes.</dd>
+          </dl>
           <figure class="page-image enigme-image">
             <img src="../images/escape-cliche.jpg" width="960" height="600" alt="Cliché d'exposition 5-02 : trois armoires de calcul, des rangées de lampes et un lecteur de bande perforée, dans une salle sombre.">
           </figure>
-          <p><a class="bouton bouton-secondaire biseau" href="../images/escape-cliche.jpg" download>Télécharger le cliché</a></p>
-          <details class="enigme-indice">
-            <summary>Un indice ?</summary>
-            <p>Cherche les <strong>métadonnées EXIF</strong> du fichier : <code>exiftool escape-cliche.jpg</code> ou <code>identify -verbose escape-cliche.jpg</code>. Des coordonnées GPS, ça se place sur une carte.</p>
-          </details>
+          <p class="escape-actions">
+            <button type="button" class="bouton bouton-secondaire biseau" id="outil-exif" aria-controls="resultat-exif">Inspecter les métadonnées</button>
+            <a class="bouton bouton-secondaire biseau" href="../images/escape-cliche.jpg" download>Télécharger le cliché</a>
+          </p>
+          <div class="outil-resultat" id="resultat-exif" aria-live="polite"></div>
+          <div class="enigme-indices" data-role="indices">
+            <ol class="indices-liste">
+              <li hidden tabindex="-1"><strong>Indice 1.</strong> Dans les métadonnées, la ligne « Description » te dit exactement quoi répondre. Les lignes « Latitude » et « Longitude » te disent où chercher.</li>
+              <li hidden tabindex="-1"><strong>Indice 2.</strong> Tape les coordonnées en degrés décimaux dans la barre de recherche d'une carte, par exemple <code>51.9978, -0.7408</code>. Le signe moins veut dire « Ouest ».</li>
+              <li hidden tabindex="-1"><strong>Indice 3.</strong> Tu tombes en Angleterre, près de Milton Keynes, sur un domaine célèbre : les briseurs de codes de la Seconde Guerre mondiale (dont Alan Turing) y travaillaient. Réponds avec le nom de ce domaine.</li>
+            </ol>
+            <button type="button" class="bouton-mini" data-role="indice-suivant">Afficher l'indice 1 sur 3</button>
+          </div>
         </div>
         <form class="enigme-formulaire" data-enigme="2" novalidate hidden>
-          <label for="reponse-2">Code de la deuxième porte</label>
+          <label for="reponse-2">Code de la deuxième porte : le nom du lieu</label>
           <div class="enigme-saisie">
             <input id="reponse-2" name="reponse" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" required aria-describedby="retour-2">
             <button class="bouton biseau" type="submit">Proposer</button>
@@ -130,13 +174,38 @@
         <p class="enigme-scellee" data-role="scellee">Scellée : résous d'abord l'énigme 2.</p>
         <div class="enigme-contenu" hidden>
           <p>La réserve du musée est fermée, et son mot de passe s'est effacé. Le conservateur de 2046 était distrait : il laissait des notes partout… même dans le code de cette page.</p>
-          <details class="enigme-indice">
-            <summary>Un indice ?</summary>
-            <p>Affiche le code source de la page (<kbd>Ctrl</kbd> + <kbd>U</kbd>). Ensuite, ce que dit un serveur ne se trouve pas toujours dans la page : regarde les <strong>en-têtes HTTP</strong> (<code>curl -I</code>, ou l'onglet Réseau des outils de développement).</p>
-          </details>
+          <dl class="enigme-consignes biseau">
+            <dt>Ce que tu cherches</dt>
+            <dd>Le <strong>nom d'un ordinateur</strong> historique (un seul mot) : c'est le mot de passe de la réserve.</dd>
+            <dt>Le chemin, en 3 étapes</dt>
+            <dd>
+              <ol class="etapes">
+                <li><strong>Lis le code source</strong> de cette page (<kbd>Ctrl</kbd> + <kbd>U</kbd>, puis <kbd>Ctrl</kbd> + <kbd>F</kbd> « Conservateur ») : une note y donne l'adresse d'une page cachée.</li>
+                <li><strong>Interroge cette adresse</strong> et regarde les <strong>en-têtes HTTP</strong> de la réponse, pas le texte de la page : <code>curl -I https://ronflexcorp.vercel.app/…</code>, ou <kbd>F12</kbd> → onglet Réseau → recharge → clique sur la requête → En-têtes. Un en-tête commence par <code>X-</code>.</li>
+                <li><strong>Décode</strong> sa valeur : elle est en <strong>base64</strong>. Colle-la dans le décodeur ci-dessous, puis réponds à la question qu'elle pose.</li>
+              </ol>
+            </dd>
+          </dl>
+          <form class="outil biseau" id="outil-base64" novalidate>
+            <p class="outil-titre">Décodeur base64 du musée</p>
+            <label for="texte-base64">Texte en base64 (avec ou sans le préfixe <code>base64:</code>)</label>
+            <div class="enigme-saisie">
+              <input id="texte-base64" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="400">
+              <button class="bouton bouton-secondaire biseau" type="submit">Décoder</button>
+            </div>
+            <output class="outil-resultat" id="resultat-base64" for="texte-base64" aria-live="polite"></output>
+          </form>
+          <div class="enigme-indices" data-role="indices">
+            <ol class="indices-liste">
+              <li hidden tabindex="-1"><strong>Indice 1.</strong> La note du conservateur est juste au-dessus de l'énigme 3 dans le code source. L'adresse cachée est <code>/reserve</code>.</li>
+              <li hidden tabindex="-1"><strong>Indice 2.</strong> Lance <code>curl -I https://ronflexcorp.vercel.app/reserve</code> et copie la valeur de l'en-tête <code>X-Gardien</code> dans le décodeur base64.</li>
+              <li hidden tabindex="-1"><strong>Indice 3.</strong> Le lieu est celui de l'énigme 2. L'ordinateur y a été construit en 1943–1944 ; son nom anglais évoque un géant, comme le célèbre colosse de Rhodes.</li>
+            </ol>
+            <button type="button" class="bouton-mini" data-role="indice-suivant">Afficher l'indice 1 sur 3</button>
+          </div>
         </div>
         <form class="enigme-formulaire" data-enigme="3" novalidate hidden>
-          <label for="reponse-3">Mot de passe de la réserve</label>
+          <label for="reponse-3">Mot de passe de la réserve : le nom de l'ordinateur</label>
           <div class="enigme-saisie">
             <input id="reponse-3" name="reponse" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" required aria-describedby="retour-3">
             <button class="bouton biseau" type="submit">Proposer</button>

@@ -12,11 +12,16 @@ Dans la salle 5 (IT) du Musée du progrès, une porte blindée est verrouillée.
 
 | # | Domaine | Ce qu'on a sous les yeux | Compétence |
 | --- | --- | --- | --- |
-| 1 | Cryptographie | Une fiche d'archive de 2013 (révélations d'Edward Snowden) chiffrée avec le chiffre de Vigenère. La clé se trouve dans une autre salle du musée. | Explorer le musée, déchiffrer un Vigenère |
+| 1 | Cryptographie | Une fiche d'archive de 2013 (révélations d'Edward Snowden) chiffrée avec le chiffre de Vigenère. La clé est un nom de famille de 5 lettres, sur une fiche de la salle 1 dont le lien est donné. | Explorer le musée, déchiffrer un Vigenère |
 | 2 | Forensique | Un cliché d'exposition (`images/escape-cliche.jpg`). L'indice est dans ses **métadonnées EXIF**, invisibles à l'écran. | Lire des métadonnées, exploiter des coordonnées |
 | 3 | Web | La réserve du musée. Un commentaire HTML oublié dans le code de la page mène à une route cachée, qui répond par un **en-tête HTTP**. | Lire le code source, inspecter les en-têtes HTTP, décoder |
 
-Les énigmes s'ouvrent l'une après l'autre. Chaque énigme propose un indice (« Un indice ? »).
+Les énigmes s'ouvrent l'une après l'autre. Le jeu est pensé pour un public large : un navigateur suffit.
+
+- **Consignes guidées** : chaque énigme dit en clair *ce que tu cherches*, *où chercher* et *comment faire* (pour l'énigme 3, le chemin en 3 étapes : code source → en-têtes HTTP → base64).
+- **3 indices progressifs** par énigme (bouton « Afficher l'indice 1 sur 3 »), du plus léger au plus précis. Aucun ne donne la réponse en clair.
+- **Outils du musée** intégrés à la page : décodeur de Vigenère (énigme 1, on saisit la clé), lecteur des métadonnées EXIF du cliché avec conversion des coordonnées en degrés décimaux (énigme 2), décodeur base64 (énigme 3). Les joueurs avancés peuvent toujours passer par `exiftool`, `curl -I` et `base64 -d`.
+- Ces outils ne font qu'appliquer une transformation à ce que le joueur saisit ou au fichier public de l'énigme : `escape/escape.js` ne contient toujours ni réponse ni empreinte.
 
 ## Proposer une réponse
 
@@ -56,7 +61,7 @@ Aucune. La réponse et le numéro d'énigme sont vérifiés puis oubliés : rien
 
 ## Accessibilité
 
-Tout se joue au clavier (Tab, Entrée) ; après une bonne réponse, le focus passe au titre de l'énigme suivante, puis à l'écran de victoire. Les résultats sont annoncés aux lecteurs d'écran (`role="status"`). Le texte corrompu des souvenirs n'est pas lu (le vrai texte l'est). Le décodage respecte `prefers-reduced-motion`. Contrôle axe-core : aucune violation, en thème sombre comme en thème clair.
+Tout se joue au clavier (Tab, Entrée) ; un indice dévoilé reçoit le focus et est lu ; les résultats des outils sont annoncés (`aria-live`) ; après une bonne réponse, le focus passe au titre de l'énigme suivante, puis à l'écran de victoire. Les résultats sont annoncés aux lecteurs d'écran (`role="status"`). Le texte corrompu des souvenirs n'est pas lu (le vrai texte l'est). Le décodage respecte `prefers-reduced-motion`. Contrôle axe-core : aucune violation, en thème sombre comme en thème clair.
 
 ## Fichiers
 

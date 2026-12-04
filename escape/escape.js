@@ -35,8 +35,8 @@ const GUIDE = {
     3: 'La réserve s\'ouvre !',
   },
   faux: [
-    'Accès refusé. Pas grave : on réessaie.',
-    'Toujours fermé. Relis l\'indice, il aide vraiment.',
+    'Accès refusé. Pas grave : on réessaie. Relis « Ce que tu cherches ».',
+    'Toujours fermé. Les indices sont gratuits : clique sur « Afficher l\'indice ».',
     'Hmm. Vérifie l\'orthographe : les accents et les espaces ne comptent pas.',
   ],
   victoire: 'Les trois souvenirs sont restaurés et la salle IT est ouverte. Merci ! Tu as une âme de hackeuse ou de hacker… éthique.',
@@ -152,7 +152,7 @@ function majEnigmes() {
     const scellee = $('[data-role="scellee"]', section);
     if (scellee) scellee.hidden = ouverte;
     $('.enigme-contenu', section).hidden = !ouverte;
-    const formulaire = $('form', section);
+    const formulaire = $('.enigme-formulaire', section);
     formulaire.hidden = !ouverte;
     for (const champ of formulaire.querySelectorAll('input, button')) champ.disabled = resolue;
     if (resolue) {
@@ -236,6 +236,182 @@ function brancherFormulaire(formulaire) {
   });
 }
 
+/* --- Indices progressifs ------------------------------------------------------ */
+/** Chaque clic dévoile l'indice suivant ; le focus va sur l'indice dévoilé. */
+function brancherIndices(bloc) {
+  const indices = [...bloc.querySelectorAll('.indices-liste li')];
+  const bouton = $('[data-role="indice-suivant"]', bloc);
+  const total = indices.length;
+  bouton.addEventListener('click', () => {
+    const suivant = indices.find((li) => li.hidden);
+    if (!suivant) return;
+    suivant.hidden = false;
+    suivant.focus();
+    const reste = indices.filter((li) => li.hidden).length;
+    if (reste === 0) {
+      bouton.hidden = true;
+    } else {
+      bouton.textContent = `Afficher l'indice ${total - reste + 1} sur ${total}`;
+    }
+  });
+}
+
+/* --- Outils du musée ------------------------------------------------------------ */
+/* Ils ne font qu'appliquer une transformation à ce que le joueur saisit ou au
+   fichier public de l'énigme : aucune réponse n'est écrite dans ce fichier. */
+
+/** Déchiffre un texte Vigenère (lettres A–Z ; le reste est recopié tel quel). */
+export function dechiffrerVigenere(texte, cle) {
+  const decalages = [...cle.toUpperCase().normalize('NFD').replace(/[^A-Z]/g, '')].map((c) => c.charCodeAt(0) - 65);
+  if (!decalages.length) return '';
+  let i = 0;
+  return [...texte].map((c) => {
+    const code = c.charCodeAt(0);
+    if (code < 65 || code > 90) return c;
+    const lettre = String.fromCharCode(((code - 65 - decalages[i % decalages.length] + 26) % 26) + 65);
+    i += 1;
+    return lettre;
+  }).join('');
+}
+
+function brancherVigenere() {
+  const formulaire = $('#outil-vigenere');
+  const champ = $('#cle-vigenere');
+  const sortie = $('#resultat-vigenere');
+  formulaire.addEventListener('submit', (evenement) => {
+    evenement.preventDefault();
+    const texte = dechiffrerVigenere($('#message-chiffre').textContent, champ.value);
+    sortie.textContent = texte
+      ? `Message avec la clé « ${champ.value.toUpperCase()} » : ${texte}`
+      : 'Écris d\'abord une clé (des lettres).';
+  });
+}
+
+/** Décode du base64 (accepte le préfixe « base64: »). */
+export function decoderBase64(texte) {
+  const propre = texte.trim().replace(/^base64:/i, '').replace(/\s+/g, '');
+  const octets = Uint8Array.from(window.atob(propre), (c) => c.charCodeAt(0));
+  return new TextDecoder('utf-8', { fatal: true }).decode(octets);
+}
+
+function brancherBase64() {
+  const formulaire = $('#outil-base64');
+  const champ = $('#texte-base64');
+  const sortie = $('#resultat-base64');
+  formulaire.addEventListener('submit', (evenement) => {
+    evenement.preventDefault();
+    if (!champ.value.trim()) {
+      sortie.textContent = 'Colle d\'abord la valeur de l\'en-tête.';
+      return;
+    }
+    try {
+      sortie.textContent = `Texte décodé : ${decoderBase64(champ.value)}`;
+    } catch {
+      sortie.textContent = 'Ce n\'est pas du base64 valide. Copie toute la valeur, sans espace ni guillemet.';
+    }
+  });
+}
+
+/** Lit les champs EXIF utiles (IFD0 et GPS) d'un JPEG. */
+export function lireExif(tampon) {
+  const vue = new DataView(tampon);
+  if (vue.getUint16(0) !== 0xffd8) throw new Error('pas un JPEG');
+  let pos = 2;
+  while (pos + 4 < vue.byteLength) {
+    const marqueur = vue.getUint16(pos);
+    const longueur = vue.getUint16(pos + 2);
+    if (marqueur === 0xffe1 && vue.getUint32(pos + 4) === 0x45786966) {
+      return lireTiff(vue, pos + 10);
+    }
+    if (marqueur === 0xffda) break; // début de l'image : plus de métadonnées
+    pos += 2 + longueur;
+  }
+  throw new Error('aucune métadonnée EXIF');
+}
+
+function lireTiff(vue, debut) {
+  const petit = vue.getUint16(debut) === 0x4949;
+  const u16 = (o) => vue.getUint16(debut + o, petit);
+  const u32 = (o) => vue.getUint32(debut + o, petit);
+  const TAILLES = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8 };
+  function lireIfd(decalage) {
+    const champs = {};
+    const nombre = u16(decalage);
+    for (let n = 0; n < nombre; n += 1) {
+      const e = decalage + 2 + n * 12;
+      const tag = u16(e);
+      const type = u16(e + 2);
+      const compte = u32(e + 4);
+      const taille = (TAILLES[type] ?? 1) * compte;
+      const ou = taille > 4 ? u32(e + 8) : e + 8;
+      if (type === 2) {
+        let texte = '';
+        for (let k = 0; k < compte; k += 1) {
+          const c = vue.getUint8(debut + ou + k);
+          if (c === 0) break;
+          texte += String.fromCharCode(c);
+        }
+        champs[tag] = texte;
+      } else if (type === 5) {
+        champs[tag] = Array.from({ length: compte }, (_, k) => u32(ou + k * 8) / u32(ou + k * 8 + 4));
+      } else if (type === 4) {
+        champs[tag] = u32(ou);
+      } else if (type === 3) {
+        champs[tag] = u16(ou);
+      }
+    }
+    return champs;
+  }
+  const ifd0 = lireIfd(u32(4));
+  const gps = ifd0[0x8825] ? lireIfd(ifd0[0x8825]) : {};
+  return { ifd0, gps };
+}
+
+function coordonnee(dms, ref) {
+  if (!Array.isArray(dms) || dms.length < 3) return null;
+  const decimal = (dms[0] + dms[1] / 60 + dms[2] / 3600) * (ref === 'S' || ref === 'W' ? -1 : 1);
+  return { texte: `${dms[0]}° ${dms[1]}′ ${Math.round(dms[2])}″ ${ref}`, decimal: decimal.toFixed(4) };
+}
+
+function brancherExif() {
+  const bouton = $('#outil-exif');
+  const zone = $('#resultat-exif');
+  bouton.addEventListener('click', async () => {
+    zone.textContent = 'Lecture des métadonnées…';
+    try {
+      const reponse = await fetch('../images/escape-cliche.jpg', { cache: 'no-cache' });
+      if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+      const { ifd0, gps } = lireExif(await reponse.arrayBuffer());
+      const lat = coordonnee(gps[2], gps[1]);
+      const lon = coordonnee(gps[4], gps[3]);
+      const lignes = [
+        ['Description', ifd0[0x010e]],
+        ['Auteur', ifd0[0x013b]],
+        ['Date', ifd0[0x0132]],
+        ['Latitude', lat && `${lat.texte} (soit ${lat.decimal})`],
+        ['Longitude', lon && `${lon.texte} (soit ${lon.decimal})`],
+      ].filter(([, valeur]) => valeur);
+      const tableau = creer('table', 'exif-tableau');
+      tableau.append(creer('caption', '', 'Métadonnées EXIF de escape-cliche.jpg'));
+      const corps = creer('tbody');
+      for (const [nom, valeur] of lignes) {
+        const ligne = creer('tr');
+        const entete = creer('th', '', nom);
+        entete.scope = 'row';
+        ligne.append(entete, creer('td', '', String(valeur)));
+        corps.append(ligne);
+      }
+      tableau.append(corps);
+      const suite = lat && lon
+        ? creer('p', '', `À placer sur une carte : ${lat.decimal}, ${lon.decimal}`)
+        : creer('p', '', 'Pas de coordonnées GPS dans ce fichier.');
+      zone.replaceChildren(tableau, suite);
+    } catch {
+      zone.textContent = 'Impossible de lire les métadonnées ici. Télécharge le cliché et utilise exiftool.';
+    }
+  });
+}
+
 function recommencer() {
   etat.resolues.clear();
   ecrireResolues();
@@ -247,6 +423,10 @@ async function demarrer() {
   initialiserTheme();
   initialiserGuide();
   document.querySelectorAll('.enigme-formulaire').forEach(brancherFormulaire);
+  document.querySelectorAll('[data-role="indices"]').forEach(brancherIndices);
+  brancherVigenere();
+  brancherExif();
+  brancherBase64();
   $('#recommencer').addEventListener('click', recommencer);
   majEnigmes();
 
