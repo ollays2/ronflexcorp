@@ -16,7 +16,7 @@ Mentions légales : <https://ronflexcorp.vercel.app/mentions-legales.html> · Po
 
 ## 2. Registre des traitements (art. 30 RGPD)
 
-Responsable : équipe RonflexCorp (projet étudiant), maelhp17@gmail.com. Pas de DPO (non obligatoire). Registre complet : `docs/registre-traitements.md`.
+Responsable : équipe RonflexCorp (projet étudiant), maelhp17@gmail.com ; directeur de la publication : Heusicom--Papinot Mael. Pas de DPO (non obligatoire). Registre complet : `docs/registre-traitements.md`.
 
 | Traitement | Finalité et base légale | Données | Sous-traitants, lieu | Conservation |
 |---|---|---|---|---|
