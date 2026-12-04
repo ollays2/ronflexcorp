@@ -1,0 +1,362 @@
+[
+  {
+    "id": "physique-2015",
+    "salle": 1,
+    "avant": "physique-2015",
+    "source": "physique-2014",
+    "phrase": "Maryam __________, mathématicienne iranienne de l'université Stanford, reçoit la médaille Fields.",
+    "initiale": "M",
+    "lettres": 10,
+    "empreinte": "95a911144e69934bc250be2bb81b1ecdba7462a702e586242bbb06197e1796ed"
+  },
+  {
+    "id": "physique-2024",
+    "salle": 1,
+    "avant": "physique-2024",
+    "source": "physique-2022",
+    "phrase": "La même année, le Français Alain Aspect reçoit le prix Nobel de physique, avec John Clauser et Anton _________, pour leurs expériences sur l'intrication quantique.",
+    "initiale": "Z",
+    "lettres": 9,
+    "empreinte": "7b72f2f217d431ef4b168f60519cf202b4f6794707904496e27ed9e8c42c0bc1"
+  },
+  {
+    "id": "physique-2030",
+    "salle": 1,
+    "avant": "physique-2030",
+    "source": "physique-2028",
+    "phrase": "l'Europe doit décider si elle construit le ______ collisionneur circulaire, le FCC : un anneau d'environ 91 km, plus de trois fois le LHC.",
+    "initiale": "F",
+    "lettres": 5,
+    "empreinte": "c2a66f0a51af60ed16a21ca34e1b785fdeb5d0f7b5794557f45af16bec822c39"
+  },
+  {
+    "id": "physique-2039",
+    "salle": 1,
+    "avant": "physique-2039",
+    "source": "physique-2038",
+    "phrase": "Les premières observations de l'Einstein _________, un détecteur européen d'ondes gravitationnelles 10 fois plus sensible que Virgo.",
+    "initiale": "T",
+    "lettres": 9,
+    "empreinte": "77bbc347edd90668efb8a00964f7753bd743b969cbe9f3a97c65bbe245bffbbb"
+  },
+  {
+    "id": "physique-2046-ia",
+    "salle": 1,
+    "avant": "physique-2046-ia",
+    "source": "physique-2045",
+    "phrase": "Le ______ collisionneur circulaire, le FCC-ee, démarre au CERN…",
+    "initiale": "F",
+    "lettres": 5,
+    "empreinte": "16f3a7d00ebca0368ceb3a6dc4964e96ca1876b4b590d99d51cc5e04374f94fb"
+  },
+  {
+    "id": "biologie-2014",
+    "salle": 2,
+    "avant": "biologie-2014",
+    "source": "biologie-2012",
+    "phrase": "Emmanuelle ___________ et Jennifer Doudna publient CRISPR-Cas9 : des « ciseaux moléculaires » qui coupent l'ADN à un endroit précis.",
+    "initiale": "C",
+    "lettres": 11,
+    "empreinte": "1fc91e2b4dedb85d63e7fd11e569d108a5883898a058fcaa3292121c2d448805"
+  },
+  {
+    "id": "biologie-2022",
+    "salle": 2,
+    "avant": "biologie-2022",
+    "source": "biologie-2020",
+    "phrase": "La même année, une IA, _________, prédit la forme des protéines.",
+    "initiale": "A",
+    "lettres": 9,
+    "empreinte": "3b056dd57de4724ceba7cab054bb4b404316c92fd2b305b9171a40b1c95fca55"
+  },
+  {
+    "id": "biologie-2026-mer",
+    "salle": 2,
+    "avant": "biologie-2026-mer",
+    "source": "biologie-2026",
+    "phrase": "Moderna et ______ annoncent que leur vaccin personnalisé à ARN contre le mélanome a atteint ses objectifs en phase 3, sur plus de 1 100 patients.",
+    "initiale": "M",
+    "lettres": 5,
+    "empreinte": "c75ae690f008fd7177eccef294bf763ec0cc2cf198b047f38c16662d9be36fed"
+  },
+  {
+    "id": "biologie-2030-arn",
+    "salle": 2,
+    "avant": "biologie-2030-arn",
+    "source": "biologie-2030",
+    "phrase": "L'objectif « 30 × 30 » : 30 % des terres et des mers _________ dans le monde.",
+    "initiale": "P",
+    "lettres": 9,
+    "empreinte": "88d50cfac2045d508217b583e4496a9505d3da4666b17e561a47665207286d3b"
+  },
+  {
+    "id": "biologie-2039",
+    "salle": 2,
+    "avant": "biologie-2039",
+    "source": "biologie-2037",
+    "phrase": "C'est la même étude du ______ : décès des moins de 5 ans divisés par 2 d'ici 2050.",
+    "initiale": "L",
+    "lettres": 6,
+    "empreinte": "4db99c6559b23f6f5fddaf82220ba6d96ca43891f72b819af995b80fa4946817"
+  },
+  {
+    "id": "politique-2013",
+    "salle": 3,
+    "avant": "politique-2013",
+    "source": "politique-2012",
+    "phrase": "François Hollande est élu président de la __________, au second tour face à Nicolas Sarkozy.",
+    "initiale": "R",
+    "lettres": 10,
+    "empreinte": "a8ee1e3f47842db4ba7362ee57d0b85ee07cb451368fa031258e831dd9667932"
+  },
+  {
+    "id": "politique-2019",
+    "salle": 3,
+    "avant": "politique-2019",
+    "source": "politique-2017",
+    "phrase": "Emmanuel Macron est élu président de la __________ avec 66,10 % des voix exprimées, face à Marine Le Pen.",
+    "initiale": "R",
+    "lettres": 10,
+    "empreinte": "9f10692a3d50b9153f5b052ddd5b65a572d80c0cc073718b759ed15d3c5cf798"
+  },
+  {
+    "id": "politique-2025",
+    "salle": 3,
+    "avant": "politique-2025",
+    "source": "politique-2024",
+    "phrase": "Après les élections européennes, Emmanuel Macron dissout l'_________ nationale.",
+    "initiale": "A",
+    "lettres": 9,
+    "empreinte": "d46af506c757ce45d6860aeaa07031ba2f7050d3197072c8a727d440c8aee6f5"
+  },
+  {
+    "id": "politique-2028-usa",
+    "salle": 3,
+    "avant": "politique-2028-usa",
+    "source": "politique-2028",
+    "phrase": "Le __________ pourrait devenir le 28e État membre de l'Union européenne.",
+    "initiale": "M",
+    "lettres": 10,
+    "empreinte": "3dc52928433523f8674f18bb9f345db47f1d99f7afcf38c699ddf1018aefea97"
+  },
+  {
+    "id": "politique-2035",
+    "salle": 3,
+    "avant": "politique-2035",
+    "source": "politique-2034",
+    "phrase": "C'est un calendrier théorique, qui suit le rythme fixé par les traités européens et la ____________ américaine.",
+    "initiale": "C",
+    "lettres": 12,
+    "empreinte": "b85a4efc4609347a4ccde9861f5ee6afb03f17c0b2385ca48bd1010c3bd55aa1"
+  },
+  {
+    "id": "culture-2012",
+    "salle": 4,
+    "avant": "culture-2012",
+    "source": "culture-2011",
+    "phrase": "Twitch est lancé, issu du site ______.tv : une plateforme pour regarder des gens jouer aux jeux vidéo, en direct.",
+    "initiale": "J",
+    "lettres": 6,
+    "empreinte": "cccf753c660035bc31fa384f2c241c2ec59542dee349471bf6dc328242c334e1"
+  },
+  {
+    "id": "culture-2020",
+    "salle": 4,
+    "avant": "culture-2020",
+    "source": "culture-2018",
+    "phrase": "La France bat la _______ 4 à 2 et devient championne du monde de football, vingt ans après 1998.",
+    "initiale": "C",
+    "lettres": 7,
+    "empreinte": "e29455703f4b4257d9374c102585cd4262dea3841ce8e05fd1d6a529af7f8a19"
+  },
+  {
+    "id": "culture-2028",
+    "salle": 4,
+    "avant": "culture-2028",
+    "source": "culture-2026-musique",
+    "phrase": "En France, des sociétés d'artistes, l'Adami et la ________, contestent ces accords.",
+    "initiale": "S",
+    "lettres": 8,
+    "empreinte": "02ec7273b8b515ba23173777ff388b502998974bf95adfea2dd88a5640faf7c4"
+  },
+  {
+    "id": "culture-2034",
+    "salle": 4,
+    "avant": "culture-2034",
+    "source": "culture-2032",
+    "phrase": "Les Jeux olympiques d'été à Brisbane, en _________.",
+    "initiale": "A",
+    "lettres": 9,
+    "empreinte": "508d6baa29fdedfbbe2324fa233a73dbc145d28af64ee8d33411ea789ba5a8f8"
+  },
+  {
+    "id": "culture-2042",
+    "salle": 4,
+    "avant": "culture-2042",
+    "source": "culture-2040",
+    "phrase": "Munich, en _________, est candidate pour 2036, 2040 ou 2044.",
+    "initiale": "A",
+    "lettres": 9,
+    "empreinte": "86461f5e404ebe13d47b537c1aefa11446261925b13cfd788cc203c34ec0735e"
+  },
+  {
+    "id": "it-2013",
+    "salle": 5,
+    "avant": "it-2013",
+    "source": "it-2012",
+    "phrase": "La même année, le réseau de neurones _______ écrase un concours de reconnaissance d'images.",
+    "initiale": "A",
+    "lettres": 7,
+    "empreinte": "b433a3f7fdd67bae7647cf6b8749144d98b0faf23fb54a4d75253673d7795cd9"
+  },
+  {
+    "id": "it-2019",
+    "salle": 5,
+    "avant": "it-2019",
+    "source": "it-2018",
+    "phrase": "Le RGPD, le règlement général sur la protection des données, entre en application dans toute l'______ européenne.",
+    "initiale": "U",
+    "lettres": 5,
+    "empreinte": "8f55a236eea63d2abca534437a531c585f7a07bf98832afa68523ee9491ca724"
+  },
+  {
+    "id": "it-2026-robots",
+    "salle": 5,
+    "avant": "it-2026-robots",
+    "source": "it-2026",
+    "phrase": "Les ___________ pour les IA à haut risque (recrutement, éducation, justice…) passent au 2 décembre 2027.",
+    "initiale": "O",
+    "lettres": 11,
+    "empreinte": "a823a290a8cf06b492633af10226804b9e9c019a8d29c2555ed7bc79d717949c"
+  },
+  {
+    "id": "it-2029",
+    "salle": 5,
+    "avant": "it-2029",
+    "source": "it-2028",
+    "phrase": "Les règles de l'AI Act pour l'IA intégrée dans des produits, comme les machines ou les jouets, doivent s'_________.",
+    "initiale": "A",
+    "lettres": 9,
+    "empreinte": "8a1558a1228a3009887630de248051c3b49644ea84b65bd8d9734df6fdc65c2c"
+  },
+  {
+    "id": "it-2033",
+    "salle": 5,
+    "avant": "it-2033",
+    "source": "it-2031",
+    "phrase": "Place à la _____________ post-quantique.",
+    "initiale": "C",
+    "lettres": 13,
+    "empreinte": "d105163e17ba944f1ffbaa4f298fcbf26b74ed1d96213465d0674c6237510d71"
+  },
+  {
+    "id": "it-2042",
+    "salle": 5,
+    "avant": "it-2042",
+    "source": "it-2040",
+    "phrase": "Le « Q-Day » probable : un __________ quantique capable de casser RSA-2048 en moins de 24 heures.",
+    "initiale": "O",
+    "lettres": 10,
+    "empreinte": "68e7c61447df8fef26d10a09fa9ff5e84b9e553f6a249cd3588ef11286bd06a7"
+  },
+  {
+    "id": "espace-2014",
+    "salle": 6,
+    "avant": "espace-2014",
+    "source": "espace-2012",
+    "phrase": "La même année, Felix ___________ saute en parachute depuis la stratosphère.",
+    "initiale": "B",
+    "lettres": 11,
+    "empreinte": "8392011f1b21e76dcec0c483234412c8c61f84098a133274363e3423d2632cc6"
+  },
+  {
+    "id": "espace-2020",
+    "salle": 6,
+    "avant": "espace-2020",
+    "source": "espace-2019",
+    "phrase": "Un satellite relais, _______, transmet donc ses messages.",
+    "initiale": "Q",
+    "lettres": 7,
+    "empreinte": "fc9e62dc6822f85c44cef1d51cdfa87d5130324be8f70cb3bbc16d20bec6b53d"
+  },
+  {
+    "id": "espace-2027",
+    "salle": 6,
+    "avant": "espace-2027",
+    "source": "espace-2026",
+    "phrase": "Puis l'équipage amerrit sans problème dans le _________.",
+    "initiale": "P",
+    "lettres": 9,
+    "empreinte": "f8de0c14d908614af2e79a517db51847e38628857a1cf28b9653c8b0caad7686"
+  },
+  {
+    "id": "espace-2030-chine",
+    "salle": 6,
+    "avant": "espace-2030-chine",
+    "source": "espace-2030",
+    "phrase": "La Station spatiale internationale doit être désorbitée au-dessus du _________.",
+    "initiale": "P",
+    "lettres": 9,
+    "empreinte": "3a3f84430bfdc7b320cacb0b55273ad675b120936e22988285aeaf2443409db1"
+  },
+  {
+    "id": "espace-2035",
+    "salle": 6,
+    "avant": "espace-2035",
+    "source": "espace-2034",
+    "phrase": "Le drone _________, de la NASA avec le CNES, doit arriver sur Titan, la plus grande lune de Saturne.",
+    "initiale": "D",
+    "lettres": 9,
+    "empreinte": "8f5fd41667956999fca74f3169e2cecdbeeaa8cd8b6327d1af5d3a7c70236808"
+  },
+  {
+    "id": "energie-2011",
+    "salle": 7,
+    "avant": "energie-2011",
+    "source": "energie-2010",
+    "phrase": "La tempête Xynthia, avec de grandes marées, provoque des submersions marines exceptionnelles en Vendée et en ________-Maritime.",
+    "initiale": "C",
+    "lettres": 8,
+    "empreinte": "39f5ca7c0fe31e9d756ff8143216a40926be51555cbc8fab7ca14b27ae56cf47"
+  },
+  {
+    "id": "energie-2019",
+    "salle": 7,
+    "avant": "energie-2019",
+    "source": "energie-2018",
+    "phrase": "Le ____________ renonce à une nouvelle hausse de la taxe carbone.",
+    "initiale": "G",
+    "lettres": 12,
+    "empreinte": "a70e3b6d1d74e11b462b937b1007e07658adf628b826ae8129e63f8498597fcb"
+  },
+  {
+    "id": "energie-2026",
+    "salle": 7,
+    "avant": "energie-2026",
+    "source": "energie-2024",
+    "phrase": "Le 21 décembre, l'EPR de ___________ est raccordé au réseau, avec douze ans de retard.",
+    "initiale": "F",
+    "lettres": 11,
+    "empreinte": "248efed448aa7938dbf6757f77683b7aa06f81e516ca0fb83565c7ff98b43bcd"
+  },
+  {
+    "id": "energie-2032",
+    "salle": 7,
+    "avant": "energie-2032",
+    "source": "energie-2030-seuil",
+    "phrase": "L'accord de ______ cherchait à l'éviter.",
+    "initiale": "P",
+    "lettres": 5,
+    "empreinte": "d64062661e6f37c0ea71e30a39a729b102fd1a98d0ceb91c3bc551e62235fbbb"
+  },
+  {
+    "id": "energie-2040-ue",
+    "salle": 7,
+    "avant": "energie-2040-ue",
+    "source": "energie-2040",
+    "phrase": "Une bonne nouvelle : en 1987, le protocole de ________ a organisé l'arrêt des gaz qui la détruisaient.",
+    "initiale": "M",
+    "lettres": 8,
+    "empreinte": "aaa4d702af04a9206bbd2d74ea286bc64318defc9edaaa4d449757b970702976"
+  }
+]

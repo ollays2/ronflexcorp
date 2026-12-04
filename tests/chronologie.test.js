@@ -5,10 +5,12 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { etatChronologique, prochaineFiche } from '../js/composants/chronologie.js';
+import { PAS, empreinteReponse, marqueEnigme } from '../js/composants/enigmes.js';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = JSON.parse(readFileSync(join(RACINE, 'data/pages.json'), 'utf8'));
@@ -61,4 +63,58 @@ test('chaque « Année suivante » mène à la fiche que le verrou ouvre', () =>
 test('une salle entièrement restaurée n\'a plus de prochaine fiche', () => {
   const fiches = fichesDe(1);
   assert.equal(prochaineFiche(fiches, new Set(fiches.map((f) => f.id))), null);
+});
+
+/* --- Énigmes du parcours (data/enigmes.json) --------------------------- */
+
+const ENIGMES = JSON.parse(readFileSync(join(RACINE, 'data/enigmes.json'), 'utf8'));
+const enigmesDe = (salle) => new Map(ENIGMES.filter((e) => e.salle === salle).map((e) => [e.avant, e]));
+
+test('une énigme garde le passage tous les 5 souvenirs, puis l\'ouvre une fois résolue', () => {
+  const fiches = fichesDe(1);
+  const enigmes = enigmesDe(1);
+  const gardee = fiches[PAS];
+  const enigme = enigmes.get(gardee.id);
+  assert.ok(enigme, `${gardee.id} est gardée par une énigme`);
+  const vues = new Set(fiches.slice(0, PAS).map((f) => f.id));
+  let infos = etatChronologique(fiches, vues, enigmes).get(gardee.id);
+  assert.equal(infos.ouverte, false);
+  assert.equal(infos.enigme, enigme);
+  assert.equal(prochaineFiche(fiches, vues, enigmes), gardee, 'la prochaine fiche mène à l\'énigme');
+  vues.add(marqueEnigme(enigme.id));
+  infos = etatChronologique(fiches, vues, enigmes).get(gardee.id);
+  assert.equal(infos.ouverte, true);
+});
+
+test('les énigmes sont sur des fiches que le visiteur vient de lire, sans réponse en clair', async () => {
+  const brut = readFileSync(join(RACINE, 'data/enigmes.json'), 'utf8');
+  assert.ok(ENIGMES.length >= 7 * 3, `${ENIGMES.length} énigmes`);
+  for (const enigme of ENIGMES) {
+    const fiches = fichesDe(enigme.salle);
+    const index = fiches.findIndex((f) => f.id === enigme.avant);
+    assert.ok(index > 0 && index % PAS === 0, `${enigme.id} : position ${index}`);
+    const lues = fiches.slice(index - PAS, index).map((f) => f.id);
+    assert.ok(lues.includes(enigme.source), `${enigme.id} : la source ${enigme.source} vient d'être lue`);
+    assert.match(enigme.phrase, /_{6,}/);
+    assert.match(enigme.empreinte, /^[0-9a-f]{64}$/);
+    assert.equal(Object.hasOwn(enigme, 'reponse'), false);
+    // La phrase de la fiche, trou rempli, redonne l'empreinte (énigme soluble)
+    const source = PAGES.find((p) => p.id === enigme.source);
+    const [avant, apres] = enigme.phrase.split(/_{6,}/);
+    const debut = source.texte.indexOf(avant);
+    assert.ok(debut >= 0, `${enigme.id} : phrase trouvée dans la fiche`);
+    const reste = source.texte.slice(debut + avant.length);
+    const mot = reste.slice(0, reste.indexOf(apres === '' ? reste.slice(enigme.lettres) : apres));
+    assert.equal(mot.length, enigme.lettres, `${enigme.id} : longueur du mot`);
+    assert.equal(await empreinteReponse(enigme.id, mot), enigme.empreinte, `${enigme.id} : empreinte`);
+    assert.equal(await empreinteReponse(enigme.id, ` ${mot.toUpperCase()} `), enigme.empreinte, 'casse et espaces ignorés');
+    assert.ok(!brut.includes(`"${mot}"`), `${enigme.id} : réponse absente du fichier`);
+  }
+});
+
+test('data/enigmes.json est à jour avec data/pages.json (npm run enigmes)', () => {
+  const avant = readFileSync(join(RACINE, 'data/enigmes.json'), 'utf8');
+  execFileSync(process.execPath, [join(RACINE, 'scripts/generer-enigmes.js')], { stdio: 'ignore' });
+  const apres = readFileSync(join(RACINE, 'data/enigmes.json'), 'utf8');
+  assert.equal(apres, avant, 'relancer npm run enigmes et commiter data/enigmes.json');
 });

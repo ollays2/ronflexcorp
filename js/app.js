@@ -25,6 +25,7 @@
      theme.js        thème clair / sombre
      progression.js  pages déjà ouvertes (sessionStorage)
      chronologie.js  parcours chronologique obligatoire (2006 → 2046)
+     enigmes.js      énigmes qui gardent l'année suivante (data/enigmes.json)
 
    Sommaire
      1. Configuration et état
@@ -46,6 +47,7 @@ import { chargerCollective, majJauge, memoireCollective, restaurerPourTous } fro
 import { creerMenu } from './composants/menu.js';
 import { $, creer, creerDecoratif, estFutur, pluriel, separateur, ANNEE_PRESENT } from './composants/outils.js';
 import { etatChronologique, prochaineFiche } from './composants/chronologie.js';
+import { empreinteReponse, marqueEnigme } from './composants/enigmes.js';
 import { creerPlan } from './composants/plan.js';
 import { ecrireProgression, effacerProgression, lireProgression } from './composants/progression.js';
 import { initialiserTheme } from './composants/theme.js';
@@ -56,6 +58,7 @@ import { initialiserTheme } from './composants/theme.js';
    ----------------------------------------------------------------------------- */
 const CHEMIN_PAGES = 'data/pages.json';
 const CHEMIN_SALLES = 'data/salles.json';
+const CHEMIN_ENIGMES = 'data/enigmes.json';
 const NOM_SITE = 'Musée du progrès 2006–2046';
 
 /** Identifiants spéciaux utilisables dans "vers". */
@@ -98,6 +101,8 @@ const etat = {
   fins: [],
   /** Pages déjà ouvertes (gardées en sessionStorage). */
   visitees: lireProgression(),
+  /** Énigmes du parcours : id de la fiche gardée → énigme. */
+  enigmes: new Map(),
   /** Chemin suivi dans le livre (liste d'id), rangé dans history.state. */
   parcours: [],
 };
@@ -114,18 +119,21 @@ const pagesDeSalle = (numero) =>
 /**
  * Parcours chronologique : la fiche est-elle verrouillée ?
  * Renvoie null si elle est ouverte (ou hors frise : hall, page cachée,
- * entrée de salle), sinon { cle, prochaine } : la fiche à restaurer juste
- * avant celle-ci, et la prochaine fiche ouverte de la salle.
+ * entrée de salle), sinon { cle, enigme, prochaine } : la fiche à restaurer
+ * juste avant celle-ci (ou null), l'énigme qui garde son entrée (ou null),
+ * et la prochaine fiche à restaurer de la salle.
+ * Une fiche gardée par une énigme reste cliquable : la vue pose l'énigme.
  */
 function verrou(page) {
   if (!page || page.type === 'salle' || !salleNumero(page.salle)) return null;
   const fiches = pagesDeSalle(page.salle);
-  const infos = etatChronologique(fiches, etat.visitees).get(page.id);
+  const infos = etatChronologique(fiches, etat.visitees, etat.enigmes).get(page.id);
   if (!infos || infos.ouverte) return null;
-  return { cle: infos.cle, prochaine: prochaineFiche(fiches, etat.visitees) };
+  return { cle: infos.cle, enigme: infos.enigme, prochaine: prochaineFiche(fiches, etat.visitees, etat.enigmes) };
 }
 
 /** Texte court expliquant un verrou (lu tel quel par les lecteurs d'écran). */
+const ENIGME = 'Énigme à résoudre pour entrer';
 const raisonVerrou = (infos) =>
   `Verrouillé : restaure d'abord le souvenir précédent (${infos.cle.annee})`;
 
@@ -154,6 +162,13 @@ async function chargerDonnees() {
   etat.fins = pages.filter((page) => typeof page.fin === 'number').sort((a, b) => a.fin - b.fin);
   etat.listePages = pages.filter((page) => typeof page.fin !== 'number');
   verifierPages(pages);
+  // Énigmes : facultatives (sans elles, le parcours reste seulement chronologique)
+  try {
+    const enigmes = await chargerListe(CHEMIN_ENIGMES);
+    etat.enigmes = new Map(enigmes.map((enigme) => [enigme.avant, enigme]));
+  } catch (erreur) {
+    console.warn('[musée] Énigmes indisponibles :', erreur);
+  }
 }
 
 /**
@@ -339,12 +354,13 @@ function portailsDe(numero) {
   const portail = (label, page) => {
     if (!page) return { label, desactive: 'Scellé : aucune archive pour l\'instant', salle: numero };
     const infos = verrou(page);
+    if (infos?.enigme) return { label, href: adressePour(page.id), detail: ENIGME, portail: true, salle: numero };
     if (infos) return { label, desactive: `Verrouillé : avance dans la frise jusqu'à ${infos.cle.annee}`, salle: numero };
     return { label, href: adressePour(page.id), detail: detailAnnee(page), portail: true, salle: numero };
   };
 
   // Reprendre la frise là où le visiteur s'est arrêté (sauf au tout début)
-  const prochaine = prochaineFiche(pages, etat.visitees);
+  const prochaine = prochaineFiche(pages, etat.visitees, etat.enigmes);
   const reprendre = prochaine && prochaine !== pages[0]
     ? [{ label: 'Reprendre la frise', href: adressePour(prochaine.id), detail: detailAnnee(prochaine), portail: true, salle: numero }]
     : [];
@@ -414,6 +430,7 @@ function vueSalle(numero) {
       elements: pages.map((page) => {
         const label = estFutur(page.annee) && !etat.visitees.has(page.id) ? 'Archive corrompue' : nomPage(page);
         const infos = verrou(page);
+        if (infos?.enigme) return { label, href: adressePour(page.id), detail: `${page.annee}, ${ENIGME}`, salle: numero };
         if (infos) return { label, desactive: `${page.annee}, ${raisonVerrou(infos)}`, salle: numero };
         return { label, href: adressePour(page.id), detail: detailAnnee(page), portail: estFutur(page.annee), salle: numero };
       }),
@@ -431,7 +448,7 @@ function vueSalle(numero) {
 /** Où en est la frise d'une salle (texte affiché et dit par le guide). */
 function texteFrise(pages) {
   const vues = pages.filter((page) => etat.visitees.has(page.id)).length;
-  const prochaine = prochaineFiche(pages, etat.visitees);
+  const prochaine = prochaineFiche(pages, etat.visitees, etat.enigmes);
   if (!prochaine) return `Frise complète : tu as restauré les ${pages.length} souvenirs de cette salle, de ${pages[0].annee} à ${pages[pages.length - 1].annee}.`;
   if (vues === 0) return `La frise se restaure dans l'ordre : commence en ${prochaine.annee}, chaque souvenir ouvre le suivant jusqu'à ${pages[pages.length - 1].annee}.`;
   return `Frise : ${pluriel(vues, 'souvenir')} sur ${pages.length} restauré${vues > 1 ? 's' : ''}. Prochain souvenir à restaurer : ${prochaine.annee}.`;
@@ -446,6 +463,7 @@ function vuePage(id) {
   if (!page) return vueIntrouvable(`Aucune page « ${id} » dans les archives. Ce souvenir s'est peut-être effacé…`);
   if (typeof page.fin === 'number') return vueFin(page);
   const infos = verrou(page);
+  if (infos?.enigme) return vueEnigme(page, infos.enigme);
   if (infos) return vueVerrouillee(page, infos);
 
   const vue = nouvelleVue('vue-page', page.salle);
@@ -460,6 +478,11 @@ function vuePage(id) {
     { label: 'Plan', href: '#plan', icone: '◰' },
   ]));
 
+  // Le souvenir est restauré dès maintenant : la fiche suivante s'ouvre
+  // (parcours chronologique) avant que les choix ne soient calculés
+  etat.visitees.add(page.id);
+  ecrireProgression(etat.visitees);
+
   const lecteur = creer('div', 'lecteur');
   const colonne = creer('div', 'lecteur-principal');
   const { element: fiche, aRestaurer } = creerFiche(page, { nomSalle, corrompue });
@@ -472,9 +495,7 @@ function vuePage(id) {
   lecteur.append(colonne, creerParcours());
   vue.append(lecteur);
 
-  // Le souvenir est restauré : on le note, puis on lance le décodage
-  etat.visitees.add(page.id);
-  ecrireProgression(etat.visitees);
+  // Le souvenir est noté (plus haut) : jauge, puis décodage
   pourcentage();
   aRestaurer.forEach((bloc, index) => restaurer(bloc, { delai: 400 + index * 120 }));
 
@@ -495,6 +516,7 @@ function choixDe(page) {
     const cible = etat.pages.get(choix.vers);
     if (!cible) return { label: choix.label, desactive: 'Souvenir introuvable' };
     const infos = verrou(cible);
+    if (infos?.enigme) return { label: choix.label, href: adressePour(cible.id), detail: ENIGME, salle: cible.salle };
     if (infos) return { label: choix.label, desactive: raisonVerrou(infos), salle: cible.salle };
     const portail = estFutur(cible.annee);
     const detail = creer('span', 'menu-annee');
@@ -629,6 +651,123 @@ function vueVerrouillee(page, { cle, prochaine }) {
   vue.append(creerMenu({ titre: 'Que faire ?', elements, classe: 'menu-choix' }));
   dire(`Pas si vite : ${page.annee} est encore verrouillé. Reprenons la frise ${prochaine ? `en ${prochaine.annee}` : 'dans l\'ordre'}.`);
   return `Souvenir verrouillé (${page.annee})`;
+}
+
+/**
+ * Vue d'une énigme qui garde l'année suivante.
+ * Phrase à trou tirée d'une fiche déjà lue ; la réponse est comparée à son
+ * empreinte (SHA-256), jamais écrite en clair. Indices progressifs, et
+ * « Passer l'énigme » après 3 essais : jamais de blocage définitif.
+ */
+function vueEnigme(page, enigme) {
+  const vue = nouvelleVue('vue-enigme', page.salle);
+  const nomSalle = nomDeSalle(page.salle);
+  const source = etat.pages.get(enigme.source);
+  vue.append(
+    creerOutils([
+      { label: 'Retour', action: retour, icone: '←' },
+      { label: 'Salle', href: adresseSalle(page.salle), icone: '◱' },
+      { label: 'Plan', href: '#plan', icone: '◰' },
+    ]),
+    creerTitre(`Énigme : le passage vers ${page.annee}`, `${nomSalle} · ${page.annee}`),
+  );
+
+  const panneau = creer('section', 'enigme panneau biseau');
+  panneau.setAttribute('aria-labelledby', 'page-titre');
+  panneau.append(
+    creer('p', '', `Le passage vers ${page.annee} est gardé. Pour l'ouvrir, retrouve le mot qui manque dans cette phrase, tirée d'une archive que tu viens de restaurer :`),
+  );
+  const citation = creer('blockquote', 'enigme-phrase');
+  // Le trou est lu « mot manquant » par les lecteurs d'écran
+  const [avant, apres] = enigme.phrase.split(/_{3,}/);
+  const trou = creer('span', 'enigme-trou');
+  trou.append(creerDecoratif('span', '', '______'), creer('span', 'sr-only', '(mot manquant)'));
+  citation.append(avant ?? '', trou, apres ?? '');
+  panneau.append(citation);
+
+  const formulaire = creer('form', 'enigme-formulaire');
+  formulaire.noValidate = true;
+  const etiquette = creer('label', '', `Le mot manquant (${enigme.lettres} lettres)`);
+  etiquette.htmlFor = 'enigme-reponse';
+  const champ = creer('input', 'enigme-champ');
+  Object.assign(champ, { id: 'enigme-reponse', type: 'text', autocomplete: 'off', spellcheck: false, required: true });
+  champ.setAttribute('autocapitalize', 'off');
+  champ.setAttribute('aria-describedby', 'enigme-etat');
+  const valider = creer('button', 'bouton biseau', 'Valider');
+  valider.type = 'submit';
+  formulaire.append(etiquette, champ, valider);
+
+  const etatTexte = creer('p', 'enigme-etat', '');
+  etatTexte.id = 'enigme-etat';
+  etatTexte.setAttribute('role', 'status');
+
+  const indices = creer('div', 'enigme-indices');
+  const listeIndices = creer('ul', 'enigme-liste-indices');
+  const boutonIndice = creer('button', 'bouton bouton-secondaire biseau', 'Un indice');
+  boutonIndice.type = 'button';
+  const passer = creer('button', 'bouton bouton-secondaire biseau', 'Passer l\'énigme');
+  passer.type = 'button';
+  passer.hidden = true;
+  indices.append(boutonIndice, listeIndices, passer);
+
+  let indicesVus = 0;
+  boutonIndice.addEventListener('click', () => {
+    indicesVus += 1;
+    const element = creer('li');
+    if (indicesVus === 1) {
+      element.textContent = `Le mot commence par « ${enigme.initiale} » et compte ${enigme.lettres} lettres.`;
+    } else {
+      element.append(`Il se trouve dans l'archive de ${source?.annee ?? '?'} de cette salle. `);
+      if (source) {
+        const lien = creer('a', '', `Relire l'archive de ${source.annee}`);
+        lien.href = adressePour(source.id);
+        element.append(lien);
+      }
+      boutonIndice.hidden = true;
+    }
+    listeIndices.append(element);
+    etatTexte.textContent = `Indice ${indicesVus} : ${element.textContent}`;
+  });
+
+  const ouvrir = (message) => {
+    etat.visitees.add(marqueEnigme(enigme.id));
+    ecrireProgression(etat.visitees);
+    surNavigation(); // même adresse : la fiche s'affiche maintenant
+    $('#page-titre')?.focus({ preventScroll: true });
+    dire(message);
+  };
+  passer.addEventListener('click', () => ouvrir(`Énigme passée. Le passage vers ${page.annee} est ouvert.`));
+
+  let essais = 0;
+  formulaire.addEventListener('submit', async (evenement) => {
+    evenement.preventDefault();
+    if (champ.value.trim() === '') {
+      etatTexte.textContent = 'Écris un mot avant de valider.';
+      champ.focus();
+      return;
+    }
+    let juste;
+    try {
+      juste = (await empreinteReponse(enigme.id, champ.value)) === enigme.empreinte;
+    } catch {
+      juste = true; // navigateur sans chiffrement (page non sécurisée) : on ne bloque jamais
+    }
+    if (juste) {
+      ouvrir(`Bonne réponse ! Le passage vers ${page.annee} s'ouvre.`);
+      return;
+    }
+    essais += 1;
+    etatTexte.textContent = essais >= 3
+      ? 'Ce n\'est pas ça. Demande un indice, ou passe l\'énigme si tu préfères.'
+      : `Ce n'est pas ça (essai ${essais}). Relis bien la phrase, ou demande un indice.`;
+    if (essais >= 3) passer.hidden = false;
+    champ.select();
+  });
+
+  panneau.append(formulaire, etatTexte, indices);
+  vue.append(panneau);
+  dire(`Un passage gardé ! Retrouve le mot qui manque pour aller en ${page.annee}. Je peux te donner un indice.`);
+  return `Énigme : le passage vers ${page.annee}`;
 }
 
 /** Vue d'erreur (adresse inconnue). */
