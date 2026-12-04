@@ -49,6 +49,7 @@ Variables d'environnement facultatives (même noms que sur Vercel) : `KV_REST_AP
 | --- | --- |
 | `npm test` | Tests (terminal, pages, audience, Cyber Escape, grille de fiabilité) |
 | `npm run valider` | Contrôle de `data/pages.json` |
+| `npm run enigmes` | Régénère `data/enigmes.json` (à lancer après toute modification de `data/pages.json`) |
 | `bash scripts/verifier.sh [URL]` | Contrôle du site déployé (terminal, navigateur, mémoire collective, ressources externes) |
 
 Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le moteur y signale les erreurs de contenu.
@@ -61,7 +62,8 @@ Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le mot
 | `css/style.css` | Direction artistique « Archives de 2046 » (variables des deux thèmes, biseaux, effet « le futur s'efface », accessibilité) |
 | `css/composants.css` | Guide, menu à sélecteur, fiche d'archive, plan, porte, fin |
 | `js/app.js` | Le moteur et le routeur : `#accueil`, `#plan`, `#salle=N`, `#page=id`, `#fin` |
-| `js/composants/` | Composants : guide, menu, fiche, jauge, plan, corruption, thème, progression |
+| `js/composants/` | Composants : guide, menu, fiche, jauge, plan, corruption, thème, progression, parcours chronologique (`chronologie.js`), énigmes (`enigmes.js`) |
+| `data/enigmes.json` | Énigmes du parcours (empreintes SHA-256 des réponses, jamais les réponses), produit par `npm run enigmes` |
 | `mentions-legales.html`, `confidentialite.html` | Informations légales et politique de confidentialité (défi 1) |
 | `docs/registre-traitements.md`, `docs/choix-conformite.md` | Registre des traitements et justification des choix (partage, audience, stockage) |
 | `escape/`, `api/escape/`, `lib/escape/` | Cyber Escape Challenge (défi 3) : jeu, vérification serveur, empreintes (voir `docs/cyber-escape.md`) |
@@ -72,11 +74,13 @@ Après avoir modifié `data/pages.json`, ouvre la console du navigateur : le mot
 | `data/salles.json` | Les 7 salles (numéro, nom, couleur), lues par le site et par le serveur |
 | `api/terminal.js` | Fonction Vercel : le musée en texte pour `curl`, `wget` et HTTPie (défi 2) |
 | `lib/pages.js` | Lecture de `data/` côté serveur, partagée par toutes les fonctions |
+| `lib/dossiers.js`, `docs/themes-musee.json` | Dossiers thématiques des salles lus en terminal (`/{salle}/dossier`) |
+| `lib/securite.js` | En-têtes de sécurité posés par les fonctions (CSP, `Referrer-Policy`…) |
 | `lib/souvenirs.js` | Mémoire collective (compteur Upstash Redis, délai court) |
 | `api/souvenirs.js` | `GET /api/souvenirs` : la mémoire collective en JSON |
 | `docs/rendu-defi2.md` | Rendu du défi 2 : URL et commandes pour le jury |
 | `lib/terminal/` | Mise en forme terminal : couleurs ANSI, largeur visible, cadres, titre, écrans |
-| `scripts/` | Serveur de développement et reproduction locale des routes de `vercel.json` |
+| `scripts/` | Serveur de développement, reproduction locale des routes de `vercel.json`, validateur, générateurs (énigmes, empreintes du Cyber Escape, EXIF) |
 | `tests/` | Tests `npm test` (aucune balise, 80 colonnes, Content-Type, routage, audience, Cyber Escape, fiabilité) |
 | `js/audience.js`, `api/hit.js`, `api/stats.js`, `lib/audience.js`, `stats.html` | Mesure d'audience sans cookie et statistiques publiques (voir `docs/audience.md`) |
 | `scripts/verifier.sh` | Contrôle du site déployé |
@@ -156,8 +160,8 @@ Chaque critère renvoie son poids, ses points, une explication en une phrase et 
 
 ### Rôle exact de l'IA
 
-- **Facultative** : la case « Utiliser l'IA » est **décochée par défaut**. Décochée, tout se passe dans le navigateur, sans aucun appel réseau. Cochée, la page dit où part le texte : notre serveur (Vercel, Paris) puis l'API Claude d'**Anthropic (États-Unis)**, pour cette seule analyse.
-- **Ce qu'elle fait** (`api/analyse.js`, modèle Claude Opus 5.5, sortie JSON imposée par un schéma) : extraire les affirmations vérifiables (extrait, type, ce qu'il faudrait vérifier) et qualifier le ton (catégorie et mots qui jouent sur l'émotion).
+- **Facultative** : la case « Utiliser l'IA » est **décochée par défaut**. Décochée, tout se passe dans le navigateur, sans aucun appel réseau. Cochée, la page dit où part le texte : notre serveur (Vercel, Paris) puis l'API d'**Anthropic (États-Unis)**, pour cette seule analyse.
+- **Ce qu'elle fait** (`api/analyse.js`, modèle d'Anthropic, sortie JSON imposée par un schéma) : extraire les affirmations vérifiables (extrait, type, ce qu'il faudrait vérifier) et qualifier le ton (catégorie et mots qui jouent sur l'émotion).
 - **Ce qu'elle ne fait jamais** : donner un score ou un verdict. Ses extraits sont revérifiés (ils doivent figurer mot pour mot dans le texte, sinon ils sont ignorés), puis comptés par la grille avec les mêmes règles : ils remplacent la liste d'affirmations du critère « affirmations » et ajoutent des signaux au critère « ton ». Les critères concernés portent l'étiquette « avec l'IA ».
 - **Repli** : sans clé (`ANTHROPIC_API_KEY`), en cas d'erreur, de délai dépassé (25 s) ou de refus, le serveur renvoie la grille seule, et la page affiche « Mode : grille seule » avec la raison. Si le modèle est surchargé, l'API d'Anthropic bascule d'elle-même sur un modèle de secours (option `fallbacks: "default"`).
 - **Données** : le texte n'est ni stocké ni journalisé, ni par notre serveur ni dans le navigateur (pas de sessionStorage). Il est conseillé de ne pas coller de données personnelles.
@@ -197,10 +201,12 @@ Chaque page de `data/pages.json` suit ce format :
 - `image` : `null` si pas d'image. Le texte alternatif `alt` est obligatoire.
 - `choix` : `vers` contient l'`id` de la page cible, ou `accueil`.
 
-Champs facultatifs : `titre`, `statut` (`verifie` ou `annonce`), `source` (texte ou `{ "texte", "url" }`). Une page avec `"fin": 40` est une fin, affichée si la jauge atteint 40 % (voir CLAUDE.md).
+Champs facultatifs : `titre`, `type` (`accueil`, `salle`, `fiche`, `cachee`, `fin`), `statut` (`verifie`, `annonce` ou `a-verifier`), `source` (texte ou `{ "texte", "url" }`). Fiches après 2026 : `prevision` (`prevu`, `objectif`, `prevision`, `scenario`, `incertain`, `question_ouverte`, `en_cours`, affiché dans le badge) et `base` (sur quoi repose la date). Une page avec `"fin": 40` est une fin, affichée si la jauge atteint 40 % (voir `docs/notes-equipe.md`).
 
 Chaque salle a 3 portails : « Remonter en 2006 » (sa page la plus ancienne), « Voir 2026 », « Portail vers 2046 » (sa première page après 2026). Une salle sans page s'affiche « En restauration ».
 Chaque page a sa propre adresse : `/#page=espace-2012`. La progression reste dans `sessionStorage` (onglet courant, aucun identifiant).
+
+**Parcours chronologique (site web).** Dans chaque salle, la visite part de 2006 : chaque fiche ouvre la suivante de la frise (`js/composants/chronologie.js`). Tous les 5 souvenirs, une énigme (une phrase d'une fiche lue, avec un mot caché) garde le passage à l'année suivante ; la réponse est vérifiée dans le navigateur par empreinte. La version terminal n'est pas verrouillée : le jury peut tout lire.
 
 ## Règles du projet
 
