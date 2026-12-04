@@ -39,6 +39,14 @@
       "dest": "/api/terminal?vue=salle&nom=$1"
     },
     {
+      "src": "^/salle/([^/]+)/([^/]+)/?$",
+      "dest": "/api/terminal?vue=dossier&nom=$1&section=$2"
+    },
+    {
+      "src": "^/insolite/?$",
+      "dest": "/api/terminal?vue=insolite"
+    },
+    {
       "src": "^/page/([^/]+)/?$",
       "dest": "/api/terminal?vue=page&id=$1"
     },
@@ -72,7 +80,7 @@
   ],
   "functions": {
     "api/*.js": {
-      "includeFiles": "data/**",
+      "includeFiles": "{data/**,docs/themes-musee.json}",
       "maxDuration": 30
     },
     "api/escape/*.js": {
