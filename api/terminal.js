@@ -5,9 +5,11 @@
      /               accueil (seulement pour un client terminal) : les salles
                      et leurs dossiers, présentation reprise de la PR #15
      /plan           plan ASCII du musée
-     /salle/{nom}    une salle : portails 2006/2026/2046 et inventions
-     /salle/{nom}/dossier    dossier thématique de la salle (ou une section :
+     /{salle}        une salle : portails 2006/2026/2046 et inventions
+     /{salle}/{id}   un module : une page de la salle
+     /{salle}/dossier        dossier thématique de la salle (ou une section :
                      notions, frise, situation, jalons, scenographie)
+     (les anciennes adresses /salle/{nom}… restent acceptées)
      /insolite       collection insolite (page cachée)
      /page/{id}      une page du livre-jeu et ses choix
      /aide           toutes les commandes
@@ -51,6 +53,11 @@ export function resoudreVue(requete) {
   if ((morceaux = chemin.match(/^\/salle\/([^/]+)$/))) return { ...parametres, vue: 'salle', nom: morceaux[1] };
   if ((morceaux = chemin.match(/^\/salle\/([^/]+)\/([^/]+)$/))) return { ...parametres, vue: 'dossier', nom: morceaux[1], section: morceaux[2] };
   if (chemin === '/plan' || chemin === '/aide' || chemin === '/souvenir' || chemin === '/insolite') return { ...parametres, vue: chemin.slice(1) };
+  // Adresses courtes : /{salle} et /{salle}/{section ou id}
+  if ((morceaux = chemin.match(/^\/(physique|biologie|politique|culture|it|espace|energie)(?:\/([^/]+))?$/))) {
+    const [, nom, section] = morceaux;
+    return section ? { ...parametres, vue: 'dossier', nom, section } : { ...parametres, vue: 'salle', nom };
+  }
   return { ...parametres, vue: 'accueil' };
 }
 
@@ -151,7 +158,12 @@ export default async function terminal(requete, reponse) {
         const salle = trouverSalle(archives.salles, parametres.nom);
         const section = decodeURIComponent(String(parametres.section ?? 'dossier')).toLowerCase();
         if (!salle) [statut, ecran] = [404, ecranSalleInconnue(archives, parametres.nom ?? '')];
-        else if (!sectionConnue(section)) [statut, ecran] = [404, ecranSectionInconnue(salle, section)];
+        else if (!sectionConnue(section)) {
+          // Pas une section : peut-être l'identifiant d'un module
+          const page = pageParId(archives, section);
+          if (page) ecran = ecranPage(archives, page, await lireMemoireSiPossible());
+          else [statut, ecran] = [404, ecranSectionInconnue(salle, section)];
+        }
         else {
           const dossiers = await chargerDossiers();
           ecran = ecranDossier(archives, dossiers, salle, dossierDeSalle(dossiers, salle.numero), section);

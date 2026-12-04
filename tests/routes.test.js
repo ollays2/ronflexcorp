@@ -92,7 +92,7 @@ test('parcours : vrai contenu sur chaque écran', async () => {
   const { pages } = await chargerArchives();
   const page = sansAnsi((await appeler(`/page/${pages[0].id}`)).corps);
   assert.ok(page.includes(pages[0].choix[0].label), 'choix affiché');
-  assert.ok(page.includes(`[1]`) && page.includes(`/page/${pages[0].choix[0].vers}`), 'choix numéroté avec sa commande');
+  assert.ok(page.includes(`[1]`) && page.includes(pages[0].choix[0].vers), 'choix numéroté avec sa commande');
   const salle = sansAnsi((await appeler('/salle/espace')).corps);
   for (const annee of ['PORTAIL 2006', 'PORTAIL 2026', 'PORTAIL 2046']) assert.ok(salle.includes(annee));
   assert.ok(salle.includes('┬') && pages.filter((p) => p.salle === 6 && p.type !== 'salle').every((p) => salle.includes(p.id)) && !salle.includes('salle-espace'), 'tableau des inventions (sans la page d\'entrée de la salle)');
@@ -114,10 +114,30 @@ test('dossier d\'une salle : contenu de docs/themes-musee.json et adresses du si
   // peut être retiré pour tenir en 80 colonnes : curl -L suit la redirection)
   const commandes = complet.match(/curl [^\n]*/g);
   assert.ok(commandes.length > 5 && commandes.every((c) => /^curl -sL (https:\/\/)?ronflexcorp\.vercel\.app\//.test(c)), 'adresses du site');
-  assert.ok(sansAnsi((await appeler('/salle/it')).corps).includes('/salle/it/dossier'), 'lien depuis la salle');
+  assert.ok(sansAnsi((await appeler('/salle/it')).corps).includes('.app/it/dossier'), 'lien depuis la salle');
   assert.ok(sansAnsi((await appeler('/insolite')).corps).includes(dossiers.collection_insolite.objets[0].nom));
   assert.equal((await appeler('/salle/it/inconnue')).statusCode, 404);
   assert.equal((await appeler('/salle/inconnue/jalons')).statusCode, 404);
+});
+
+test('adresses courtes : /{salle} et /{salle}/{module}', async () => {
+  const { salles, pages } = await chargerArchives();
+  for (const salle of salles) {
+    const slug = slugSalle(salle);
+    assert.equal(destination(`/${slug}`, {}), `/api/terminal?vue=salle&nom=${slug}`);
+    assert.equal((await appeler(`/${slug}`)).statusCode, 200, slug);
+  }
+  for (const page of pages) {
+    const salle = salles.find((s) => s.numero === page.salle);
+    if (!salle) continue;
+    const reponse = await appeler(`/${slugSalle(salle)}/${page.id}`);
+    verifierEcran(reponse, page.id);
+    assert.equal(reponse.statusCode, 200, page.id);
+  }
+  assert.ok(sansAnsi((await appeler('/espace')).corps).includes('.app/espace/{identifiant}'));
+  assert.equal((await appeler('/espace/inconnue')).statusCode, 404);
+  // Les dossiers du site restent servis en fichiers
+  for (const chemin of ['/escape/', '/info-intox/', '/css/style.css', '/js/app.js']) assert.equal(destination(chemin, {}), null, chemin);
 });
 
 test('page du futur : corrompue mais lisible, puis plus nette après restaurations', async () => {

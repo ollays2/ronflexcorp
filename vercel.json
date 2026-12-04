@@ -43,6 +43,14 @@
       "dest": "/api/terminal?vue=dossier&nom=$1&section=$2"
     },
     {
+      "src": "^/(physique|biologie|politique|culture|it|espace|energie)/?$",
+      "dest": "/api/terminal?vue=salle&nom=$1"
+    },
+    {
+      "src": "^/(physique|biologie|politique|culture|it|espace|energie)/([^/]+)/?$",
+      "dest": "/api/terminal?vue=dossier&nom=$1&section=$2"
+    },
+    {
       "src": "^/insolite/?$",
       "dest": "/api/terminal?vue=insolite"
     },
