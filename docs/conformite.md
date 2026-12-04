@@ -3,8 +3,9 @@ lang: fr
 pagetitle: "Conformité CNIL/RGPD · RonflexCorp"
 ---
 
-**Site : <https://ronflexcorp.vercel.app/>**\
-Mentions légales : <https://ronflexcorp.vercel.app/mentions-legales.html> · Politique de confidentialité : <https://ronflexcorp.vercel.app/confidentialite.html>
+::: {.premiere-ligne}
+**Site : <https://ronflexcorp.vercel.app/>** · Mentions légales : [/mentions-legales.html](https://ronflexcorp.vercel.app/mentions-legales.html) · Confidentialité : [/confidentialite.html](https://ronflexcorp.vercel.app/confidentialite.html)
+:::
 
 **Conformité CNIL/RGPD · Musée du progrès 2006–2046.** Nuit de l'Info 2026, défi 1. Équipe RonflexCorp, contact : maelhp17@gmail.com. Document établi le 3 décembre 2026 et relu le 4 décembre 2026 d'après le code de `main` (dépôt `ollays2/ronflexcorp`).
 

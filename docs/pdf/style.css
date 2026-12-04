@@ -14,3 +14,4 @@ pre { background: #f4f6f8; border: 1px solid #ddd; padding: 4pt 6pt; font-size: 
 pre code { font-size: 7.6pt; }
 a { color: #0a5566; }
 header#title-block-header { margin: 0; }
+.premiere-ligne p { font-size: 8pt; white-space: nowrap; margin: 0 0 4pt; } /* conformite.md : URL du site et liens légaux en première ligne */
