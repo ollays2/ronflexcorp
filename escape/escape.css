@@ -217,3 +217,124 @@ kbd {
   flex-wrap: wrap;
   gap: var(--e2);
 }
+
+/* --- Guidage : consignes, indices progressifs, outils du musée ------------------ */
+.escape-regles {
+  max-width: 70ch;
+  margin: 0 0 var(--e2);
+  padding-left: var(--e3);
+}
+
+.escape-regles li + li {
+  margin-top: var(--e1);
+}
+
+.enigme-consignes {
+  margin: var(--e2) 0;
+  padding: var(--e2);
+  background: var(--panneau-clair);
+  border-left: 4px solid var(--accent);
+}
+
+.enigme-consignes dt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texte-doux);
+}
+
+.enigme-consignes dd {
+  margin: 0 0 var(--e2);
+}
+
+.enigme-consignes dd:last-child {
+  margin-bottom: 0;
+}
+
+.etapes {
+  margin: var(--e1) 0 0;
+  padding-left: var(--e3);
+}
+
+.etapes li + li {
+  margin-top: var(--e1);
+}
+
+.outil {
+  margin: var(--e2) 0;
+  padding: var(--e2);
+  border: 1px dashed var(--accent);
+}
+
+.outil-titre {
+  margin: 0 0 var(--e1);
+  font-weight: 700;
+}
+
+.outil label {
+  display: block;
+  margin-bottom: var(--e1);
+}
+
+.outil-aide {
+  margin: var(--e1) 0 0;
+  font-size: 0.875rem;
+  color: var(--texte-doux);
+}
+
+.outil-resultat {
+  display: block;
+  margin-top: var(--e2);
+  font-family: 'JetBrains Mono', monospace;
+  overflow-wrap: anywhere;
+}
+
+.outil-resultat:empty {
+  display: none;
+}
+
+.exif-tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.exif-tableau caption {
+  margin-bottom: var(--e1);
+  text-align: left;
+  color: var(--texte-doux);
+}
+
+.exif-tableau th,
+.exif-tableau td {
+  padding: var(--e1);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--accent);
+}
+
+.exif-tableau th {
+  white-space: nowrap;
+}
+
+.enigme-indices {
+  margin: var(--e2) 0;
+}
+
+.indices-liste {
+  margin: 0 0 var(--e1);
+  padding: 0;
+  list-style: none;
+}
+
+.indices-liste li {
+  margin-bottom: var(--e1);
+  padding: var(--e1) var(--e2);
+  background: var(--panneau-clair);
+}
+
+.indices-liste li:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
