@@ -530,6 +530,64 @@ a.menu-element:focus-visible .menu-repere {
   justify-self: start;
 }
 
+/* Énigme du parcours chronologique (passage vers l'année suivante) */
+.enigme {
+  display: grid;
+  gap: var(--e2);
+}
+.enigme p {
+  max-width: 68ch;
+  margin: 0;
+}
+.enigme-phrase {
+  margin: 0;
+  padding: var(--e2) var(--e3);
+  border-left: 3px solid var(--accent);
+  background: var(--panneau-clair);
+  font-size: 1.125rem;
+}
+.enigme-trou {
+  font-family: var(--police-date);
+  letter-spacing: 0.1em;
+}
+.enigme-formulaire {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e1) var(--e2);
+}
+.enigme-formulaire label {
+  flex-basis: 100%;
+  font-weight: 700;
+}
+.enigme-champ {
+  min-width: 0;
+  flex: 1 1 16rem;
+  max-width: 24rem;
+  padding: var(--e1) var(--e2);
+  border: 2px solid var(--accent);
+  background: var(--fond);
+  color: var(--texte);
+  font: inherit;
+  font-family: var(--police-date);
+}
+.enigme-etat {
+  min-height: 1.5em;
+  color: var(--texte-doux);
+}
+.enigme-indices {
+  display: grid;
+  gap: var(--e1);
+  justify-items: start;
+}
+.enigme-liste-indices {
+  margin: 0;
+  padding-left: var(--e3);
+}
+.enigme-liste-indices a {
+  color: var(--cyan);
+}
+
 /* Accueil */
 .accueil-intro {
   display: grid;
